@@ -1,0 +1,89 @@
+{
+  "step": 84,
+  "val_bpb": 0.43284567822040065,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "dummy",
+    "device_type": "",
+    "source": "base",
+    "model_tag": "d12",
+    "model_step": null,
+    "output_tag": "d12",
+    "load_optimizer": 1,
+    "num_iterations": 84,
+    "fixed_steps": true,
+    "max_seq_len": null,
+    "device_batch_size": 32,
+    "batch_size": 512,
+    "embedding_lr": null,
+    "unembedding_lr": null,
+    "matrix_lr": null,
+    "init_lr_frac": 0.8,
+    "warmup_ratio": 0.0,
+    "warmdown_ratio": 0.5,
+    "final_lr_frac": 0.0,
+    "eval_every": 200,
+    "eval_tokens": 5242880,
+    "val_every": 0,
+    "val_max_problems": 400,
+    "val_suite": "data/val",
+    "save_every": -1,
+    "mixture": "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1"
+  },
+  "max_seq_len": 1024,
+  "device_batch_size": 32,
+  "batch_size": 512,
+  "total_batch_size": 524288,
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "1e6fa0c5f0b74f9089c65e538a3fccd9",
+        "stage": "base_train",
+        "flops": 1.0224174872553062e+18,
+        "finished_at": "2026-12-03T03:59:51+00:00",
+        "run": "dummy",
+        "model_tag": "d12",
+        "step": 2520,
+        "tokens": 1321205760,
+        "mixture": {
+          "fineweb": 1.0
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+          }
+        }
+      },
+      {
+        "uid": "b7fab7b0e31e49f691d786a989415802",
+        "stage": "sft",
+        "flops": 3.408058290851021e+16,
+        "finished_at": "2026-12-03T04:05:07+00:00",
+        "run": "dummy",
+        "model_tag": "d12",
+        "step": 84,
+        "tokens": 44040192,
+        "mixture": "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+        "parent": "base:d12:None",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "43de51a8a38ac33bfb14b5d566c893bc031a7ac620902ba3e3d7d7c81ec7f29a",
+            "smoltalk": "68317451f44f37d45d52f12f55f98c65e91dac25763859561b9896b30c74a0bb"
+          }
+        }
+      }
+    ],
+    "train_flops": 1.0564980701638164e+18
+  }
+}

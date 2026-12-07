@@ -1,5 +1,13 @@
 # CS-433 Project 2, Option A: Compute-Limited LLM Training for Math & Code
 
+## Team research
+
+Which pretraining choices improve math and code scores after supervised fine-tuning? Start with the [research questions and findings](results/pretraining/README.md), including the matched comparison under Marin's SFT recipe.
+
+[Training recipes](results/pretraining/methods.md) · [Evaluation index](results/pretraining/runs.csv) · [Base checkpoint index](results/pretraining/checkpoints.csv)
+
+## Course project
+
 You get a fixed compute budget, counted in FLOPs, and an empty model. With that budget you train a small
 language model **from scratch**, to score as high as possible on a **hidden** suite of grade-school math and basic
 Python programming problems. Every model is evaluated the same way: one greedy answer per problem.

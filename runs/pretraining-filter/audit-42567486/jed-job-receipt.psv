@@ -1,0 +1,4 @@
+JobID|Partition|State|ExitCode|Elapsed|AllocCPUS|AllocTRES|MaxRSS|NodeList
+42567486|academic|COMPLETED|0:0|00:01:38|12|billing=12,cpu=12,mem=24G,node=1||jst289
+42567486.batch||COMPLETED|0:0|00:01:38|12|cpu=12,mem=24G,node=1|3953852K|jst289
+42567486.extern||COMPLETED|0:0|00:01:38|12|billing=12,cpu=12,mem=24G,node=1|0|jst289

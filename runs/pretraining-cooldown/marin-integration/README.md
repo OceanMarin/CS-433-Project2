@@ -1,0 +1,11 @@
+# Marin 192-token SFT integration
+
+The comparison runs team commit `9796ab994331a7eabc27792091aedb5c76e2dd2d` on the 20/40/40 cooldown base and the archived pre2394 base. Each arm uses one Kuma L40S and follows `sft_run.slurm` through its full evaluation and `analyze.py` output. The SFT cap is 1,120 updates, the context is 192, the optimizer starts fresh, and the mixture is `gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5`.
+
+The bche checkpoint archive resides at `/scratch/bche/results/checkpoints/bche_fm40_cp40_cd25_pre2457`. It contains one base model, base-only metadata, its tokenizer, the cooldown ablation report, and a SHA-256 manifest. The source paths and sharing verification are in `../marin-share.sh`.
+
+Stage this directory under `/scratch/bche/cs433-marin-integration-9796ab9`. Export the verified team commit using `git -c core.autocrlf=false archive` on Windows so the archive contains the original LF blobs. Extract the archive into `repo/`, record its commit in `team-commit`, and link `repo/.venv` to the existing bche course environment specified by `setup.sh`. `bash submit.sh` verifies both base archives and computes the upper budget before queueing work. If the prepared inputs are absent, it first queues the data build on a MIG partition for CPU preprocessing. The SFT array uses L40S for training and evaluation.
+
+`sft-study.json` retains the four sources used by the recipe from Marin's shared work configuration. `verify.py inputs` checks the tokenizer and manifest identities, the course validation suite and its byte-equivalent CRLF representation, and Marin's recorded fingerprint prefixes. Both arms load the same prepared inputs. `bash collect.sh` verifies Slurm receipts and evaluation artifacts, then renders the English report and checksums.
+
+The frozen-base ranking adds the archived 60/40/0 matrix LR 0.01, 60/40/0 matrix LR 0.02, and 2,457-update FineWeb models under `ranking/`. With the original inputs ready, submit the latter two using `bash rank-submit.sh 1,2` and the 0.01 arm using `bash rank-submit.sh 0 pin`. The pin keeps the effective SFT matrix learning rate at 0.02 for all arms. `bash rank-collect.sh` compares the real optimizer groups, generates the old-to-new score table, and computes paired comparisons on the official validation items.

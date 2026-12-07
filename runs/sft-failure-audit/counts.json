@@ -1,0 +1,565 @@
+{
+  "kuma_tokenizer_sha256": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459",
+  "runs": {
+    "cooldown": {
+      "source": "/scratch/bche/cs433-pretraining-cooldown-a5c7c4a/runner/20-40-40/sft.predictions.jsonl",
+      "sha256": "077368f861b49d1bac9079df08597253754b90ac3cba9c45f4d00e87f562248b",
+      "score": 0.11705062794348507,
+      "token_cap_available": true,
+      "subsets": {
+        "arithmetic": {
+          "items": 200,
+          "correct": 8,
+          "failures": 192,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 5,
+          "at_limit_and_failed": 5,
+          "numeric": 200,
+          "wrong_numeric": 192,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 192
+        },
+        "gsm8k_easy": {
+          "items": 147,
+          "correct": 9,
+          "failures": 138,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 5,
+          "at_limit_and_failed": 5,
+          "numeric": 146,
+          "wrong_numeric": 137,
+          "nonempty_nonnumeric": 1,
+          "indeterminate": 137
+        },
+        "python_math": {
+          "items": 200,
+          "correct": 69,
+          "failures": 131,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 3,
+          "at_limit_and_failed": 3,
+          "parseable_python": 199,
+          "failed_no_top_level_entrypoint": 0,
+          "parseable_failed": 130,
+          "invalid_python": 1,
+          "cap_incomplete_python": 0,
+          "indeterminate": 130
+        },
+        "mbpp_easy": {
+          "items": 91,
+          "correct": 2,
+          "failures": 89,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 3,
+          "at_limit_and_failed": 3,
+          "parseable_python": 87,
+          "failed_no_top_level_entrypoint": 3,
+          "parseable_failed": 85,
+          "invalid_python": 4,
+          "cap_incomplete_python": 0,
+          "indeterminate": 85
+        }
+      }
+    },
+    "matrix_lr": {
+      "source": "/scratch/bche/cs433-pretraining-matrix-lr-a5c7c4a/lr-001/sft.predictions.jsonl",
+      "sha256": "e146bccf64e5a54fdcdad4f7a71c002693cfae02303516b6dcb8892501a5f0e6",
+      "score": 0.11699306645735216,
+      "token_cap_available": true,
+      "subsets": {
+        "arithmetic": {
+          "items": 200,
+          "correct": 5,
+          "failures": 195,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 16,
+          "at_limit_and_failed": 16,
+          "numeric": 200,
+          "wrong_numeric": 195,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 195
+        },
+        "gsm8k_easy": {
+          "items": 147,
+          "correct": 10,
+          "failures": 137,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 10,
+          "at_limit_and_failed": 10,
+          "numeric": 147,
+          "wrong_numeric": 137,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 137
+        },
+        "python_math": {
+          "items": 200,
+          "correct": 64,
+          "failures": 136,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 16,
+          "at_limit_and_failed": 16,
+          "invalid_python": 8,
+          "cap_incomplete_python": 3,
+          "parseable_python": 192,
+          "failed_no_top_level_entrypoint": 0,
+          "parseable_failed": 128,
+          "indeterminate": 128
+        },
+        "mbpp_easy": {
+          "items": 91,
+          "correct": 5,
+          "failures": 86,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 3,
+          "at_limit_and_failed": 3,
+          "parseable_python": 68,
+          "failed_no_top_level_entrypoint": 2,
+          "parseable_failed": 63,
+          "invalid_python": 23,
+          "cap_incomplete_python": 0,
+          "indeterminate": 63
+        }
+      }
+    },
+    "math42": {
+      "source": "/scratch/bche/cs433-pretraining-seedcheck-a5c7c4a/runner/historical-60-40-0/sft.predictions.jsonl",
+      "sha256": "3080d89441df3602b6503e6a28e40de3e51d0d6d3c1880f25138b76a08e79040",
+      "score": 0.11340201465201465,
+      "token_cap_available": true,
+      "subsets": {
+        "arithmetic": {
+          "items": 200,
+          "correct": 9,
+          "failures": 191,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 22,
+          "at_limit_and_failed": 22,
+          "numeric": 200,
+          "wrong_numeric": 191,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 191
+        },
+        "gsm8k_easy": {
+          "items": 147,
+          "correct": 7,
+          "failures": 140,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 4,
+          "at_limit_and_failed": 4,
+          "numeric": 147,
+          "wrong_numeric": 140,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 140
+        },
+        "python_math": {
+          "items": 200,
+          "correct": 70,
+          "failures": 130,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 5,
+          "at_limit_and_failed": 5,
+          "parseable_python": 199,
+          "failed_no_top_level_entrypoint": 0,
+          "parseable_failed": 129,
+          "invalid_python": 1,
+          "cap_incomplete_python": 0,
+          "indeterminate": 129
+        },
+        "mbpp_easy": {
+          "items": 91,
+          "correct": 1,
+          "failures": 90,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 2,
+          "at_limit_and_failed": 2,
+          "parseable_python": 70,
+          "failed_no_top_level_entrypoint": 0,
+          "parseable_failed": 69,
+          "invalid_python": 21,
+          "cap_incomplete_python": 1,
+          "indeterminate": 69
+        }
+      }
+    },
+    "math123": {
+      "source": "/scratch/bche/cs433-pretraining-seedcheck-a5c7c4a/runner/60-40-0/sft.predictions.jsonl",
+      "sha256": "615e6995463255f0d4f61d49d5fa34fa26f3a3599de2ddb8baf993d462556693",
+      "score": 0.11209510727367869,
+      "token_cap_available": true,
+      "subsets": {
+        "arithmetic": {
+          "items": 200,
+          "correct": 1,
+          "failures": 199,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 10,
+          "at_limit_and_failed": 10,
+          "numeric": 200,
+          "wrong_numeric": 199,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 199
+        },
+        "gsm8k_easy": {
+          "items": 147,
+          "correct": 13,
+          "failures": 134,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 2,
+          "at_limit_and_failed": 2,
+          "numeric": 147,
+          "wrong_numeric": 134,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 134
+        },
+        "python_math": {
+          "items": 200,
+          "correct": 60,
+          "failures": 140,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 5,
+          "at_limit_and_failed": 5,
+          "parseable_python": 195,
+          "failed_no_top_level_entrypoint": 0,
+          "parseable_failed": 135,
+          "invalid_python": 5,
+          "cap_incomplete_python": 1,
+          "indeterminate": 135
+        },
+        "mbpp_easy": {
+          "items": 91,
+          "correct": 5,
+          "failures": 86,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 1,
+          "at_limit_and_failed": 1,
+          "parseable_python": 77,
+          "failed_no_top_level_entrypoint": 1,
+          "parseable_failed": 72,
+          "invalid_python": 14,
+          "cap_incomplete_python": 0,
+          "indeterminate": 72
+        }
+      }
+    },
+    "fineweb42": {
+      "source": "/scratch/bche/cs433-pretraining-seedcheck-a5c7c4a/runner/control/sft.predictions.jsonl",
+      "sha256": "6a865e72515091477f0f5bb29a8508c7dbc364d97dce1b362509fc568930784b",
+      "score": 0.09659994767137622,
+      "token_cap_available": true,
+      "subsets": {
+        "arithmetic": {
+          "items": 200,
+          "correct": 3,
+          "failures": 197,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 36,
+          "at_limit_and_failed": 36,
+          "numeric": 200,
+          "wrong_numeric": 197,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 197
+        },
+        "gsm8k_easy": {
+          "items": 147,
+          "correct": 8,
+          "failures": 139,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 7,
+          "at_limit_and_failed": 7,
+          "numeric": 147,
+          "wrong_numeric": 139,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 139
+        },
+        "python_math": {
+          "items": 200,
+          "correct": 59,
+          "failures": 141,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 12,
+          "at_limit_and_failed": 12,
+          "parseable_python": 191,
+          "failed_no_top_level_entrypoint": 0,
+          "parseable_failed": 132,
+          "invalid_python": 9,
+          "cap_incomplete_python": 1,
+          "indeterminate": 132
+        },
+        "mbpp_easy": {
+          "items": 91,
+          "correct": 2,
+          "failures": 89,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 10,
+          "at_limit_and_failed": 10,
+          "invalid_python": 30,
+          "cap_incomplete_python": 3,
+          "parseable_python": 61,
+          "failed_no_top_level_entrypoint": 3,
+          "parseable_failed": 59,
+          "indeterminate": 59
+        }
+      }
+    },
+    "fineweb123": {
+      "source": "/scratch/bche/cs433-pretraining-seedcheck-a5c7c4a/runner/100-0-0/sft.predictions.jsonl",
+      "sha256": "3d348cd902e785b9e3c6aa299fb51d3f5d1f9bb0237dc8fcc24563dbe0c48ef1",
+      "score": 0.08040816326530612,
+      "token_cap_available": true,
+      "subsets": {
+        "arithmetic": {
+          "items": 200,
+          "correct": 2,
+          "failures": 198,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 42,
+          "at_limit_and_failed": 42,
+          "numeric": 199,
+          "wrong_numeric": 197,
+          "nonempty_nonnumeric": 1,
+          "indeterminate": 197
+        },
+        "gsm8k_easy": {
+          "items": 147,
+          "correct": 12,
+          "failures": 135,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 10,
+          "at_limit_and_failed": 10,
+          "numeric": 147,
+          "wrong_numeric": 135,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 135
+        },
+        "python_math": {
+          "items": 200,
+          "correct": 46,
+          "failures": 154,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 12,
+          "at_limit_and_failed": 12,
+          "parseable_python": 188,
+          "failed_no_top_level_entrypoint": 0,
+          "parseable_failed": 142,
+          "invalid_python": 12,
+          "cap_incomplete_python": 1,
+          "indeterminate": 142
+        },
+        "mbpp_easy": {
+          "items": 91,
+          "correct": 0,
+          "failures": 91,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 7,
+          "at_limit_and_failed": 7,
+          "parseable_python": 62,
+          "failed_no_top_level_entrypoint": 1,
+          "parseable_failed": 62,
+          "invalid_python": 29,
+          "cap_incomplete_python": 1,
+          "indeterminate": 62
+        }
+      }
+    },
+    "baseline_replay": {
+      "source": "/scratch/bche/results/evaluations/coarse/pre2520_sft84/predictions.jsonl",
+      "sha256": "6e6a9ad9ecb63c302d1ae7fb83d1c990a886ab3fc1516ef960b12f3a1ef6254a",
+      "score": 0.06825680272108844,
+      "token_cap_available": true,
+      "subsets": {
+        "arithmetic": {
+          "items": 200,
+          "correct": 5,
+          "failures": 195,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 88,
+          "at_limit_and_failed": 86,
+          "numeric": 200,
+          "wrong_numeric": 195,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 195
+        },
+        "gsm8k_easy": {
+          "items": 147,
+          "correct": 10,
+          "failures": 137,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 16,
+          "at_limit_and_failed": 16,
+          "numeric": 147,
+          "wrong_numeric": 137,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 137
+        },
+        "python_math": {
+          "items": 200,
+          "correct": 36,
+          "failures": 164,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 37,
+          "at_limit_and_failed": 37,
+          "invalid_python": 22,
+          "cap_incomplete_python": 13,
+          "parseable_python": 178,
+          "failed_no_top_level_entrypoint": 0,
+          "parseable_failed": 142,
+          "indeterminate": 142
+        },
+        "mbpp_easy": {
+          "items": 91,
+          "correct": 0,
+          "failures": 91,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "at_limit": 13,
+          "at_limit_and_failed": 13,
+          "invalid_python": 25,
+          "cap_incomplete_python": 7,
+          "parseable_python": 66,
+          "failed_no_top_level_entrypoint": 1,
+          "parseable_failed": 66,
+          "indeterminate": 66
+        }
+      }
+    },
+    "sl192": {
+      "source": "team-main:sl192_outputs.jsonl",
+      "sha256": "41881a8b7a7cd7cc27d9088a4bae733ea89aa4580b341ece42a9de1e3ef71fc3",
+      "score": 0.26022108843537417,
+      "token_cap_available": false,
+      "subsets": {
+        "arithmetic": {
+          "items": 200,
+          "correct": 35,
+          "failures": 165,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "numeric": 200,
+          "wrong_numeric": 165,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 165
+        },
+        "gsm8k_easy": {
+          "items": 147,
+          "correct": 31,
+          "failures": 116,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "numeric": 147,
+          "wrong_numeric": 116,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 116
+        },
+        "python_math": {
+          "items": 200,
+          "correct": 131,
+          "failures": 69,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "parseable_python": 199,
+          "failed_no_top_level_entrypoint": 0,
+          "parseable_failed": 68,
+          "invalid_python": 1,
+          "cap_incomplete_python": 0,
+          "indeterminate": 68
+        },
+        "mbpp_easy": {
+          "items": 91,
+          "correct": 0,
+          "failures": 91,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "parseable_python": 47,
+          "failed_no_top_level_entrypoint": 4,
+          "parseable_failed": 47,
+          "invalid_python": 44,
+          "cap_incomplete_python": 0,
+          "indeterminate": 47
+        }
+      }
+    },
+    "sl192_s123": {
+      "source": "team-main:sl192_s123_outputs.jsonl",
+      "sha256": "6ca4b2c16e8c06538411c8385d39606386029e21fc95cfda7fd4791cdd7ad1ec",
+      "score": 0.24772108843537413,
+      "token_cap_available": false,
+      "subsets": {
+        "arithmetic": {
+          "items": 200,
+          "correct": 42,
+          "failures": 158,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "numeric": 200,
+          "wrong_numeric": 158,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 158
+        },
+        "gsm8k_easy": {
+          "items": 147,
+          "correct": 31,
+          "failures": 116,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "numeric": 147,
+          "wrong_numeric": 116,
+          "nonempty_nonnumeric": 0,
+          "indeterminate": 116
+        },
+        "python_math": {
+          "items": 200,
+          "correct": 114,
+          "failures": 86,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "parseable_python": 191,
+          "failed_no_top_level_entrypoint": 0,
+          "parseable_failed": 77,
+          "invalid_python": 9,
+          "cap_incomplete_python": 0,
+          "indeterminate": 77
+        },
+        "mbpp_easy": {
+          "items": 91,
+          "correct": 0,
+          "failures": 91,
+          "over_allowance": 0,
+          "blank_output": 0,
+          "parseable_python": 48,
+          "failed_no_top_level_entrypoint": 2,
+          "parseable_failed": 48,
+          "invalid_python": 43,
+          "cap_incomplete_python": 0,
+          "indeterminate": 48
+        }
+      }
+    }
+  }
+}

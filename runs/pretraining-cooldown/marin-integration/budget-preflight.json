@@ -1,0 +1,20 @@
+{
+  "arms": {
+    "cd25": {
+      "base_flops": 9.968570500739236e+17,
+      "max_sft_flops": 85201457271275520,
+      "max_total_flops": 1.0820585073451991e+18,
+      "positions_per_update": 98304,
+      "updates_in_old_envelope": 784
+    },
+    "pre2394": {
+      "base_flops": 9.712966128925409e+17,
+      "max_sft_flops": 85201457271275520,
+      "max_total_flops": 1.0564980701638164e+18,
+      "positions_per_update": 98304,
+      "updates_in_old_envelope": 1120
+    }
+  },
+  "course_budget": 3e+18,
+  "old_envelope": 1.0564980701638164e+18
+}

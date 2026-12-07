@@ -1,0 +1,8 @@
+{
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 300000},
+    "metamathqa": {"registry": "metamathqa"}
+  }
+}

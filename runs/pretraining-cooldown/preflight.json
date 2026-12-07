@@ -1,0 +1,151 @@
+{
+  "control_allocations": {
+    "5184157_147": "billing=8564,cpu=32,energy=8935259,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1",
+    "5221211_1": "billing=8564,cpu=32,energy=6941814,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1",
+    "5221211_2": "billing=8564,cpu=32,energy=114555,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1"
+  },
+  "controls": {
+    "20-40-40": {
+      "base": {
+        "aspect_ratio": 64,
+        "batch_size": 512,
+        "depth": 12,
+        "device_batch_size": 32,
+        "device_type": "",
+        "embedding_lr": 0.3,
+        "eval_every": 250,
+        "eval_tokens": 10485760,
+        "final_lr_frac": 0.05,
+        "fp8": false,
+        "fp8_recipe": "tensorwise",
+        "head_dim": 128,
+        "init_from": null,
+        "matrix_lr": 0.02,
+        "max_seq_len": 1024,
+        "mixture": "/scratch/bche/cs433-pretraining-mixture-a5c7c4a/runner/20-40-40.json",
+        "model_tag": "d12",
+        "num_iterations": 2457,
+        "resume_from_step": -1,
+        "run": "dummy",
+        "sample_every": 2000,
+        "save_every": -1,
+        "scalar_lr": 0.5,
+        "unembedding_lr": 0.008,
+        "warmdown_ratio": 0.65,
+        "warmup_steps": 40,
+        "weight_decay": 0.28,
+        "window_pattern": "L"
+      },
+      "sft": {
+        "batch_size": 512,
+        "device_batch_size": 32,
+        "device_type": "",
+        "embedding_lr": null,
+        "eval_every": 200,
+        "eval_tokens": 5242880,
+        "final_lr_frac": 0.0,
+        "fixed_steps": true,
+        "init_lr_frac": 0.8,
+        "load_optimizer": 1,
+        "matrix_lr": null,
+        "max_seq_len": null,
+        "mixture": "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+        "model_step": null,
+        "model_tag": "d12",
+        "num_iterations": 147,
+        "output_tag": "d12",
+        "run": "dummy",
+        "save_every": -1,
+        "source": "base",
+        "unembedding_lr": null,
+        "val_every": 0,
+        "val_max_problems": 400,
+        "val_suite": "data/val",
+        "warmdown_ratio": 0.5,
+        "warmup_ratio": 0.0
+      }
+    },
+    "fineweb": {
+      "base": {
+        "aspect_ratio": 64,
+        "batch_size": 512,
+        "depth": 12,
+        "device_batch_size": 32,
+        "device_type": "",
+        "embedding_lr": 0.3,
+        "eval_every": 250,
+        "eval_tokens": 10485760,
+        "final_lr_frac": 0.05,
+        "fp8": false,
+        "fp8_recipe": "tensorwise",
+        "head_dim": 128,
+        "init_from": null,
+        "matrix_lr": 0.02,
+        "max_seq_len": 1024,
+        "mixture": "configs/mixtures/baseline.json",
+        "model_tag": "d12",
+        "num_iterations": 2457,
+        "resume_from_step": -1,
+        "run": "dummy",
+        "sample_every": 2000,
+        "save_every": -1,
+        "scalar_lr": 0.5,
+        "unembedding_lr": 0.008,
+        "warmdown_ratio": 0.65,
+        "warmup_steps": 40,
+        "weight_decay": 0.28,
+        "window_pattern": "L"
+      },
+      "sft": {
+        "batch_size": 512,
+        "device_batch_size": 32,
+        "device_type": "",
+        "embedding_lr": null,
+        "eval_every": 200,
+        "eval_tokens": 5242880,
+        "final_lr_frac": 0.0,
+        "fixed_steps": true,
+        "init_lr_frac": 0.8,
+        "load_optimizer": 1,
+        "matrix_lr": null,
+        "max_seq_len": null,
+        "mixture": "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+        "model_step": null,
+        "model_tag": "d12",
+        "num_iterations": 147,
+        "output_tag": "d12",
+        "run": "dummy",
+        "save_every": -1,
+        "source": "base",
+        "unembedding_lr": null,
+        "val_every": 0,
+        "val_max_problems": 400,
+        "val_suite": "data/val",
+        "warmdown_ratio": 0.5,
+        "warmup_ratio": 0.0
+      }
+    }
+  },
+  "fingerprints": {
+    "pretrain": {
+      "codeparrot": "22f719bf4f29a0a958f22345d932714720bfa545559d970f3c5ac4220df5fa3d",
+      "finemath": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+      "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+    },
+    "sft": {
+      "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+      "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+      "smoltalk": "68317451f44f37d45d52f12f55f98c65e91dac25763859561b9896b30c74a0bb",
+      "tinygsm": "43de51a8a38ac33bfb14b5d566c893bc031a7ac620902ba3e3d7d7c81ec7f29a"
+    },
+    "tokenizer": {
+      "token_bytes.pt": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996",
+      "tokenizer.pkl": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459"
+    },
+    "validation": {
+      "code_val.jsonl": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1",
+      "math_val.jsonl": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+    }
+  },
+  "seed": 42
+}
