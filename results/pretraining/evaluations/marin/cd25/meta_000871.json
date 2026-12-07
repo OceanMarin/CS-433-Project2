@@ -1,0 +1,92 @@
+{
+  "step": 871,
+  "val_bpb": 0.17568533368436753,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "dummy",
+    "device_type": "",
+    "source": "base",
+    "model_tag": "bche_fm40_cp40_cd25_pre2457",
+    "model_step": 2457,
+    "output_tag": "cd25",
+    "load_optimizer": 0,
+    "num_iterations": 1120,
+    "max_seq_len": 192,
+    "device_batch_size": null,
+    "batch_size": null,
+    "embedding_lr": null,
+    "unembedding_lr": null,
+    "matrix_lr": null,
+    "init_lr_frac": 0.8,
+    "warmup_ratio": 0.0,
+    "warmdown_ratio": 0.5,
+    "final_lr_frac": 0.0,
+    "eval_every": 200,
+    "eval_tokens": 5242880,
+    "val_every": 0,
+    "val_max_problems": 400,
+    "val_suite": "data/val",
+    "save_every": 25,
+    "mixture": "gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5"
+  },
+  "max_seq_len": 192,
+  "device_batch_size": 32,
+  "batch_size": 512,
+  "total_batch_size": 98304,
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "cd243ecc59f64488804f18485711b5d7",
+        "stage": "base_train",
+        "flops": 9.968570500739236e+17,
+        "finished_at": "2026-12-07T11:36:39+00:00",
+        "run": "dummy",
+        "model_tag": "d12",
+        "step": 2457,
+        "tokens": 1288175616,
+        "mixture": {
+          "fineweb": 0.2,
+          "finemath": 0.4,
+          "codeparrot": 0.4
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+            "codeparrot": "22f719bf4f29a0a958f22345d932714720bfa545559d970f3c5ac4220df5fa3d"
+          }
+        }
+      },
+      {
+        "uid": "1fbfdb5969de40418d81e1fcb797309b",
+        "stage": "sft",
+        "flops": 6.625934757435802e+16,
+        "finished_at": "2026-12-07T14:37:10+00:00",
+        "run": "dummy",
+        "model_tag": "cd25",
+        "step": 871,
+        "tokens": 85622784,
+        "mixture": "gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5",
+        "parent": "base:bche_fm40_cp40_cd25_pre2457:2457",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98",
+            "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579"
+          }
+        }
+      }
+    ],
+    "train_flops": 1.0631163976482816e+18
+  }
+}

@@ -1,0 +1,3 @@
+5184157_147|COMPLETED|0:0|billing=8564,cpu=32,energy=8935259,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1
+5221211_2|COMPLETED|0:0|billing=8564,cpu=32,energy=114555,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1
+5225114_0|COMPLETED|0:0|billing=8564,cpu=32,energy=6001680,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1

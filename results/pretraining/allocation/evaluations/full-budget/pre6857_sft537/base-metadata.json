@@ -1,0 +1,95 @@
+{
+  "step": 6857,
+  "val_bpb": 0.9691692991141332,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "dummy",
+    "device_type": "",
+    "fp8": false,
+    "fp8_recipe": "tensorwise",
+    "mixture": "configs/mixtures/baseline.json",
+    "depth": 12,
+    "aspect_ratio": 64,
+    "head_dim": 128,
+    "max_seq_len": 1024,
+    "window_pattern": "L",
+    "init_from": null,
+    "num_iterations": 6857,
+    "device_batch_size": 32,
+    "batch_size": 512,
+    "embedding_lr": 0.3,
+    "unembedding_lr": 0.008,
+    "weight_decay": 0.28,
+    "matrix_lr": 0.02,
+    "scalar_lr": 0.5,
+    "warmup_steps": 40,
+    "warmdown_ratio": 0.65,
+    "final_lr_frac": 0.05,
+    "resume_from_step": -1,
+    "eval_every": 250,
+    "eval_tokens": 10485760,
+    "sample_every": 2000,
+    "save_every": -1,
+    "model_tag": "d12"
+  },
+  "device_batch_size": 32,
+  "max_seq_len": 1024,
+  "batch_size": 512,
+  "total_batch_size": 524288,
+  "dataloader_state_dict": {
+    "sources": {
+      "fineweb": {
+        "pq_idx": 18,
+        "rg_idx": 72,
+        "epoch": 2
+      }
+    },
+    "tokens": {
+      "fineweb": 1369661362
+    }
+  },
+  "mixture": {
+    "fineweb": 1.0
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "67040889cdf346d08efa279ca4c8d408",
+        "stage": "base_train",
+        "flops": 2.7820304405196964e+18,
+        "finished_at": "2026-12-03T21:25:34+00:00",
+        "run": "dummy",
+        "model_tag": "d12",
+        "step": 6857,
+        "tokens": 3595042816,
+        "mixture": {
+          "fineweb": 1.0
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+          }
+        }
+      }
+    ],
+    "train_flops": 2.7820304405196964e+18
+  },
+  "parent_ledger": {
+    "stages": [],
+    "train_flops": 0.0
+  },
+  "loop_state": {
+    "min_val_bpb": 0.9691692991141332,
+    "smooth_train_loss": 3.035991750937928,
+    "total_training_time": 6685.962078094482
+  }
+}

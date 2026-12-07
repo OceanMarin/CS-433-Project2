@@ -819,3 +819,8 @@ discussions on GitHub.
 *Acknowledgements: the code is adapted from [nanochat](https://github.com/karpathy/nanochat) (MIT license, © Andrej
 Karpathy). Evaluation data comes from the GPT-3 arithmetic tasks, GSM8K, MAWPS and MBPP/MBPP+. Please
 cite them if you use them in your report.*
+
+## Team pretraining experiments
+
+[Experiment design, hyperparameters, results and Kuma checkpoint index](results/pretraining/README.md)
+

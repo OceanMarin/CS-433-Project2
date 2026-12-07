@@ -1,0 +1,27 @@
+{
+  "source_fingerprint": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+  "tokenizer_sha256": {
+    "token_bytes.pt": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996",
+    "tokenizer.pkl": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459"
+  },
+  "verified_training_content_sha256": {
+    "part_00000.parquet": "be1d38c2bc55df48960eebd7ea57f121d96b6f27b5bed571f9859d4d5ae94536",
+    "part_00001.parquet": "4337e63e0bd50fb73d03ef857a73c384d9b80e48234505a43193f87685533e47",
+    "part_00002.parquet": "383d784e32462fa887f7f04272a62309076153865516eb4609cddfc2d6bab93c"
+  },
+  "population_documents": 521398,
+  "sample_documents": 8192,
+  "sample_tokens_with_bos": 13711254,
+  "sample_removed_documents": 77,
+  "sample_removed_tokens": 159115,
+  "document_fraction": 0.0093994140625,
+  "token_fraction": 0.01160470078083303,
+  "token_fraction_approx_95_interval": [
+    0.0076186404102631024,
+    0.015590761151402956
+  ],
+  "estimated_population_tokens_with_bos": 872683155.8950195,
+  "estimated_removed_population_tokens_with_bos": 10127226.900634766,
+  "exact_comparisons": 394230,
+  "passes_gate": false
+}
