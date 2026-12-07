@@ -1,5 +1,0 @@
-JobID|JobName|State|ExitCode|Start|End|Elapsed|NodeList|ReqTRES|AllocTRES
-5221209|cs433-mix-prepare|COMPLETED|0:0|2026-12-07T03:55:01|2026-12-07T04:02:17|00:07:16|kl006|cpu=8,gres/gpu=1,mem=47200M,node=1|billing=2141,cpu=8,energy=1061566,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=47200M,node=1
-5221211_0|cs433-pretrain-mix|COMPLETED|0:0|2026-12-07T04:02:17|2026-12-07T04:50:00|00:47:43|kl010|cpu=32,gres/gpu=4,mem=188800M,node=1|billing=8564,cpu=32,energy=7840633,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1
-5221211_1|cs433-pretrain-mix|COMPLETED|0:0|2026-12-07T04:02:17|2026-12-07T04:50:38|00:48:21|kl017|cpu=32,gres/gpu=4,mem=188800M,node=1|billing=8564,cpu=32,energy=6941814,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1
-5221211_2|cs433-pretrain-mix|COMPLETED|0:0|2026-12-07T04:02:17|2026-12-07T04:03:38|00:01:21|kl019|cpu=32,gres/gpu=4,mem=188800M,node=1|billing=8564,cpu=32,energy=114555,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1

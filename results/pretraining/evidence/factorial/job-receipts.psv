@@ -1,3 +1,0 @@
-JobID|JobName|State|ExitCode|Start|End|Elapsed|NodeList|ReqTRES|AllocTRES
-5225114_0|cs433-pretrain-2x2|COMPLETED|0:0|2026-12-07T11:05:38|2026-12-07T11:54:27|00:48:49|kl019|cpu=32,gres/gpu=4,mem=188800M,node=1|billing=8564,cpu=32,energy=6001680,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1
-5225114_1|cs433-pretrain-2x2|COMPLETED|0:0|2026-12-07T11:05:50|2026-12-07T11:54:26|00:48:36|kl017|cpu=32,gres/gpu=4,mem=188800M,node=1|billing=8564,cpu=32,energy=6879094,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1

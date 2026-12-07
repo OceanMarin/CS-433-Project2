@@ -1,5 +1,0 @@
-JobID|JobName|State|ExitCode|Start|End|Elapsed|NodeList|AllocTRES
-5225395_0|cs433-cooldown|FAILED|1:0|2026-12-07T11:54:26|2026-12-07T12:40:51|00:46:25|kl017|billing=8564,cpu=32,energy=6535578,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1
-5225395_1|cs433-cooldown|FAILED|1:0|2026-12-07T11:54:27|2026-12-07T12:40:51|00:46:24|kl019|billing=8564,cpu=32,energy=6773862,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1
-5225927_0|cs433-cooldown-eval|COMPLETED|0:0|2026-12-07T14:17:09|2026-12-07T14:19:17|00:02:08|kl019|billing=8564,cpu=32,energy=263814,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1
-5225927_1|cs433-cooldown-eval|COMPLETED|0:0|2026-12-07T14:19:17|2026-12-07T14:21:22|00:02:05|kl019|billing=8564,cpu=32,energy=277184,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1

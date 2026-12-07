@@ -19,7 +19,7 @@ Marin's archived sl192 scored 26.02%. Our replay on his earlier 2,394-step FineW
 
 ## How should a fixed training budget be split?
 
-The original baseline scored 7.86%. Under the fixed-step recipe, eight allocations at 2,604 total updates peaked at 9.66% with 147 SFT updates (5.65% of training FLOPs). At the full budget, three allocations at 7,394 updates peaked at 6.67% with 417 SFT updates (5.64%). These sweeps used the earlier SFT recipe. [Allocation figure](allocation/figures/validation-scores-by-allocation.png) · [All allocation scores](allocation/scores.csv)
+The original baseline scored 7.86%. Under the fixed-step recipe, eight allocations at 2,604 total updates peaked at 9.66% with 147 SFT updates (5.65% of training FLOPs). At the full budget, three allocations at 7,394 updates peaked at 6.67% with 417 SFT updates (5.64%). These sweeps used the earlier SFT recipe. [Allocation figure](figures/validation-scores-by-allocation.png) · [All allocation scores](runs.csv)
 
 ## Which training data help, and does the effect repeat?
 
@@ -42,3 +42,8 @@ The near-duplicate audit estimated that filtering affected 1.16% of FineMath tok
 ## Checkpoints and results
 
 Use [runs.csv](runs.csv) to find an evaluation by study, base and SFT recipe. Follow its repository-relative paths to the original summary and available predictions. Join its `base_id` to [checkpoints.csv](checkpoints.csv) for the Kuma weight directory, training metadata and SHA-256 digest. Base-only, fixed-147 and sl192 scores are separate evaluations. The archived team references are linked under their original filenames.
+
+
+## Adding a result
+
+For an existing base, add the evaluator summary, per-item outputs and (for SFT) final checkpoint metadata to its existing folder. Then run `python results/pretraining/build_index.py` and commit the files and regenerated tables. [Naming and new-base instructions](methods.md#adding-a-base-or-evaluation)

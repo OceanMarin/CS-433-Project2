@@ -35,6 +35,7 @@ def register(path, study, arm, shared):
     assert stage["stage"] == "base_train"
     cfg = meta["user_config"]
     uid = stage["uid"]
+    assert uid not in bases, f"Duplicate frozen base UID: {uid}"
     bases[uid] = dict(base_id=f"{study}/{arm}", ledger_uid=uid,
         kuma_directory=shared, weights=f"model_{stage['step']:06d}.pt", metadata=relative(path),
         weights_sha256=weight_hashes[f"{shared}/model_{stage['step']:06d}.pt"],
@@ -44,17 +45,6 @@ def register(path, study, arm, shared):
         pretrain_matrix_lr=cfg["matrix_lr"], cooldown_fraction=cfg["warmdown_ratio"],
         pretrain_initialization_seed=cfg.get("init_seed",42))
     return uid
-
-
-alloc = HERE / "allocation/evaluations"
-for path in sorted(alloc.glob("*/*/base-metadata.json")):
-    arm, study = path.parent.name, path.parent.parent.name
-    register(path, study, arm, f"{SHARED}/{study}/{arm}/base")
-
-evdir = HERE / "evaluations"
-for path in sorted(evdir.glob("*/*/base-meta_*.json")):
-    arm, study = path.parent.name, path.parent.parent.name
-    register(path, study, arm, f"{SHARED}/pretraining/{study}/{arm}")
 
 
 def record(study, name, path, pred, recipe, meta=None, uid=None):
@@ -91,26 +81,33 @@ def record(study, name, path, pred, recipe, meta=None, uid=None):
         predictions_path=relative(pred) if pred.is_file() else ""))
 
 
-for path in sorted(alloc.glob("*/*/evaluation.json")):
-    study = path.parent.parent.name
-    record(study,path.parent.name,path,path.with_name("predictions.jsonl"),
-        "original-baseline" if study=="baseline" else "fixed-allocation",
-        path.with_name("checkpoint-metadata.json"))
-
-for path in sorted(evdir.glob("*/*/*.json")):
-    if "summary" not in read(path):
-        continue
-    arm, study = path.parent.name, path.parent.parent.name
-    pred = path.with_name(path.stem+"_outputs.jsonl")
-    if study=="marin":
-        record(study,arm,path,pred,"marin-sl192",next(path.parent.glob("meta_*.json")))
-    elif arm=="control" and study=="mixture":
-        uid=next(k for k,b in bases.items() if b["base_id"]=="refinement/pre2457_sft147")
-        record(study,path.stem,path,pred,"base-only",uid=uid)
-    else:
-        phase=path.stem.rsplit("_",1)[-1]
-        record(study,path.stem,path,pred,"base-only" if phase=="base" else "fixed147",
-               next(path.parent.glob(phase+"-meta_*.json")))
+# The folder names match the study and arm in the Kuma weight manifest.
+for weight_path in sorted(weight_hashes):
+    location = Path(weight_path).relative_to(SHARED).parent
+    if location.name == "base":
+        location = location.parent
+    if location.parts[0] == "pretraining":
+        location = Path(*location.parts[1:])
+    study, arm = location.parts
+    folder = HERE / "bases" / location
+    uid = register(folder / "base-meta.json", study, arm, Path(weight_path).parent.as_posix())
+    for path in sorted(folder.glob("*.json")):
+        if path.name.endswith("-meta.json"):
+            continue
+        assert path.stem.startswith(arm + "_"), f"Unexpected evaluation name: {path}"
+        recipe = path.stem[len(arm) + 1:]
+        meta = None if recipe == "base" else path.with_name(path.stem+"-meta.json")
+        if meta:
+            assert read(meta)["compute_ledger"]["stages"][0]["uid"] == uid, path
+        else:
+            budget = read(path)["budget"]
+            assert budget["total_flops"] == budget["pretrain_flops"] == bases[uid]["pretrain_flops"], path
+        recipe_label = {"base":"base-only", "sl192":"marin-sl192"}.get(recipe, recipe)
+        record(study, f"{study}/{arm}/{recipe}", path, path.with_name(path.stem+"_outputs.jsonl"),
+               recipe_label, meta, uid)
+assert {relative(path) for path in (HERE/"bases").glob("*/*/base-meta.json")} == {
+    base["metadata"] for base in bases.values()
+}
 for name in ("sl192","sl192_s123"):
     record("team-reference",name,ROOT/(name+".json"),ROOT/(name+"_outputs.jsonl"),"marin-sl192")
 write_csv("checkpoints.csv",list(bases.values()))
