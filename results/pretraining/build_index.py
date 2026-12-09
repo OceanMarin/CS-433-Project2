@@ -15,10 +15,17 @@ bases = {}
 records = []
 with (HERE / "sft-weights.csv").open(encoding="utf-8", newline="") as stream:
     sft_weights = {}
+    sft_sources = {}
     for row in csv.DictReader(stream):
         name = row["run_id"]
         assert name not in sft_weights, f"Duplicate SFT weight entry: {name}"
         sft_weights[name] = row["kuma_sft_weights"]
+        # The original run directory keeps the trainer's model tag; the shared tree is a hard link to it.
+        sft_sources[name] = row.get("run_directory_weights") or row["kuma_sft_weights"]
+        if row.get("run_directory_weights"):
+            shared = PurePosixPath(row["kuma_sft_weights"])
+            assert shared.parent == PurePosixPath("/scratch/bche/results/checkpoints/sft", name), shared
+            assert shared.name == PurePosixPath(row["run_directory_weights"]).name, shared
 indexed_sft_weights = set()
 
 
@@ -75,7 +82,7 @@ def record(study, name, path, pred, recipe, meta=None, uid=None):
         budget = ev["budget"]
         assert budget["pretrain_flops"] == base["pretrain_flops"], path
         assert math.isclose(budget["sft_flops"], sum(stage["flops"] for stage in stages[1:])), path
-        weight_path = PurePosixPath(weights)
+        weight_path = PurePosixPath(sft_sources[name])
         assert weight_path.is_relative_to("/scratch/bche"), weights
         assert weight_path.name == f"model_{stages[-1]['step']:06d}.pt", weights
         kind, tag, *step = ev["model"].split(":")
