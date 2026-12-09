@@ -1,0 +1,15 @@
+86878362cff73d9c7f01bbac99d0216a3a192934e1b82a468e9da412573098dd  /scratch/bche/cs433-marin-integration-9796ab9/repo/scripts/base_train.py
+c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5  /scratch/bche/cs433-marin-integration-9796ab9/repo/scripts/chat_sft.py
+41f0629bf1e628a048d8fa534c2333a48bc793195e13441873b5a16f6f1930f5  /scratch/bche/cs433-marin-integration-9796ab9/repo/nanochat/gpt.py
+90789bfc628730b0a5249f7f0a0e50f5969d2424d3abc6008ca98a72126a5e73  /scratch/bche/cs433-pretrain-mixture-full-b151a71/shared/combo_reference.py
+3370d6e6f48291ac0d237a0c5f5d998c775fa8e7bc5af4bd7b70e7fc5f164145  /scratch/bche/cs433-pretrain-mixture-full-b151a71/shared/trainer.py
+8824c1ed60e17faf8404e5613ea42308a9c44f6ceb33248bc47cae55eaadf5a2  /scratch/bche/cs433-pretrain-mixture-full-b151a71/shared/w5-capture.py
+7af55c81a94b3f0a256947170dcc3f3b79084e911a036256a2a20a769560abd9  /scratch/bche/cs433-pretrain-mixture-full-b151a71/shared/w5-trainer.py
+5abf56832771634d644fe1023f288837ee06f7f1ac2d186d5365c44a75cbb226  /scratch/bche/cs433-pretrain-mixture-full-b151a71/runner/run.sh
+b18431705776117884e4de74a7c29eeadf15eebb09ce205d8229dec26d9d2ead  /scratch/bche/cs433-pretrain-mixture-full-b151a71/runner/setup.sh
+1880660918d5fb9fb49796b5f1f3c7a29b705e73f54265eb0dd84af1a8e20678  /scratch/bche/cs433-pretrain-mixture-full-b151a71/runner/submit.sh
+fe963e0248af37afeea5c571f251a264b08dfe724c15d478e03be5acf0efda14  /scratch/bche/cs433-pretrain-mixture-full-b151a71/runner/bpb.py
+9662cc48b1b920b4f14cd7e4dac134ab1673d6b2fb98630af7b0abc539a1fb22  /scratch/bche/cs433-pretrain-mixture-full-b151a71/runner/verify.py
+f2a3fdd428f4a918ed43699aa401c83aadd61092db187b346e955da2348bd0cb  /scratch/bche/cs433-pretrain-mixture-full-b151a71/runner/sft.sh
+d3b017405d60ff670f5b3fb530019a6433f9733f64a83c48fce793b6a0dd5730  /scratch/bche/cs433-pretrain-mixture-full-b151a71/runner/collect.sh
+6b9ec9586645a1ad5b6abf6af88037f825c4a9e60bc2f8d7b2ba03effcd12711  /scratch/bche/cs433-pretrain-mixture-full-b151a71/runner/report.py

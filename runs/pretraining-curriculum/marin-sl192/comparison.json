@@ -1,0 +1,84 @@
+{
+  "actual_updates": 871,
+  "base_uid": "1392dae3e5ff42fca3f8e4c69b38e4ce",
+  "bootstrap_seed": 42,
+  "comparisons": {
+    "20/40/40 cooldown 0.25": {
+      "delta_pp": -0.3095892203035061,
+      "interval_pp": [
+        -3.6296130952380947,
+        2.9754496991104036
+      ],
+      "job": "5226975_0",
+      "score": 0.2563710099424385
+    },
+    "FineWeb pre2394 replay": {
+      "delta_pp": -0.42425431711145994,
+      "interval_pp": [
+        -3.584250719518577,
+        2.65591804029303
+      ],
+      "job": "5226975_1",
+      "score": 0.2575176609105181
+    },
+    "Mixed 60/40/0 matrix LR 0.02": {
+      "delta_pp": -0.1641810570381999,
+      "interval_pp": [
+        -3.3097609236002095,
+        2.995748299319728
+      ],
+      "job": "5227196_1",
+      "score": 0.2549169283097854
+    }
+  },
+  "job": "5229172",
+  "ledger": {
+    "stages": [
+      {
+        "data": {
+          "pretrain": {
+            "finemath": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+          }
+        },
+        "finished_at": "2026-12-07T17:50:26+00:00",
+        "flops": 9.968570500739236e+17,
+        "init_from": null,
+        "mixture": {
+          "finemath": 0.4,
+          "fineweb": 0.6
+        },
+        "model_tag": "d12",
+        "run": "dummy",
+        "stage": "base_train",
+        "step": 2457,
+        "tokens": 1288175616,
+        "uid": "1392dae3e5ff42fca3f8e4c69b38e4ce"
+      },
+      {
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98"
+          }
+        },
+        "finished_at": "2026-12-07T19:37:14+00:00",
+        "flops": 6.625934757435802e+16,
+        "mixture": "gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5",
+        "model_tag": "curriculum-front",
+        "parent": "base:curriculum-front:2457",
+        "run": "dummy",
+        "stage": "sft",
+        "step": 871,
+        "tokens": 85622784,
+        "uid": "9fb9f97051b7483a813fa7be3cfd5a7c"
+      }
+    ],
+    "train_flops": 1.0631163976482816e+18
+  },
+  "paired_draws": 20000,
+  "requested_updates": 1120,
+  "score": 0.2532751177394035
+}

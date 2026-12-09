@@ -1,0 +1,67 @@
+{
+  "unique_eligible": 10408792,
+  "selected": 2602198,
+  "membership_sha256": "0cac50f3388a4d11dfad8762a1a22fedd72ab435c61dd687e0bdeb2d50a524fe",
+  "shards": [
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/0.parquet",
+      "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b",
+      "rows": 1048581,
+      "protected_rows": 2001
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/1.parquet",
+      "sha256": "6e08e6b25ed415c734c2b7e071afd6e62536f418afba0028c77c225218229c08",
+      "rows": 1046615,
+      "protected_rows": 1
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/2.parquet",
+      "sha256": "37f389ea51e8db23cab8943c1634bfaa9936f09beff25e06dfe173e5b49566ac",
+      "rows": 1046629,
+      "protected_rows": 0
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/3.parquet",
+      "sha256": "fa0fba42d6608dd650f8637cf27ea1362ce80ca8d2506fe1370e6c658455635f",
+      "rows": 1046605,
+      "protected_rows": 2
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/4.parquet",
+      "sha256": "c862bb4620c4a8037872b753e4520abdf2ec01a627bd9cab375f946cf7d21208",
+      "rows": 1040616,
+      "protected_rows": 2
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/5.parquet",
+      "sha256": "7e504858556b556547c79f7e4ed4b1a635a8ff0c7acaba4fc96293043be192fe",
+      "rows": 1046658,
+      "protected_rows": 0
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/6.parquet",
+      "sha256": "956467cb8120d5c4b0ddfb5e1fe2078f1f8bb21018c1e65caecf1c2d381743fd",
+      "rows": 1043663,
+      "protected_rows": 1
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/7.parquet",
+      "sha256": "0c6e3febbf7d56e51dac7594e6c94e7f786a59d4a0f33d5ab5e98aaa49ef32d0",
+      "rows": 1043647,
+      "protected_rows": 3
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/8.parquet",
+      "sha256": "84d7a5c4849034c3f454f5ae387639b1e4083c5554b65148bfc725d37dd64228",
+      "rows": 1034640,
+      "protected_rows": 1
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/9.parquet",
+      "sha256": "fbf1c8ceed24c754dc7be82df4c8a238b54a2865b0542af856662bb6c9f68cd8",
+      "rows": 1038640,
+      "protected_rows": 2
+    }
+  ]
+}

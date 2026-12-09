@@ -1,0 +1,88 @@
+{
+  "step": 1030,
+  "val_bpb": 0.23032436687268643,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "dummy",
+    "device_type": "",
+    "source": "base",
+    "model_tag": "pre6977_sft417",
+    "model_step": 6977,
+    "output_tag": "gsm16-s42",
+    "load_optimizer": 0,
+    "num_iterations": 1120,
+    "max_seq_len": 192,
+    "device_batch_size": 32,
+    "batch_size": 512,
+    "embedding_lr": 0.3,
+    "unembedding_lr": 0.008,
+    "matrix_lr": 0.02,
+    "init_lr_frac": 0.8,
+    "warmup_ratio": 0.0,
+    "warmdown_ratio": 0.5,
+    "final_lr_frac": 0.0,
+    "eval_every": 200,
+    "eval_tokens": 5242880,
+    "val_every": -1,
+    "val_max_problems": 400,
+    "val_suite": "data/val",
+    "save_every": 800,
+    "mixture": "gsm8k:16,mbpp:8,tinygsm:1,metamathqa:0.5"
+  },
+  "max_seq_len": 192,
+  "device_batch_size": 32,
+  "batch_size": 512,
+  "total_batch_size": 98304,
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "7582bd2ce5ed43759b2fd2d9576df13c",
+        "stage": "base_train",
+        "flops": 2.830716987531854e+18,
+        "finished_at": "2026-12-03T21:11:05+00:00",
+        "run": "dummy",
+        "model_tag": "d12",
+        "step": 6977,
+        "tokens": 3657957376,
+        "mixture": {
+          "fineweb": 1.0
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+          }
+        }
+      },
+      {
+        "uid": "76ce90960e0b4e108586b82e03d3392e",
+        "stage": "sft",
+        "flops": 7.835491159769088e+16,
+        "finished_at": "2026-12-07T21:19:11+00:00",
+        "run": "dummy",
+        "model_tag": "gsm16-s42",
+        "step": 1030,
+        "tokens": 101253120,
+        "mixture": "gsm8k:16,mbpp:8,tinygsm:1,metamathqa:0.5",
+        "parent": "base:pre6977_sft417:6977",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98",
+            "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579"
+          }
+        }
+      }
+    ],
+    "train_flops": 2.9090718991295447e+18
+  }
+}

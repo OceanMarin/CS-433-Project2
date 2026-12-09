@@ -1,0 +1,13 @@
+JobID|JobName|State|ExitCode|Submit|Start|End|Elapsed|NodeList|AllocTRES
+5235232_0|w18-pre-A-s42|COMPLETED|0:0|2026-12-08T13:06:48|2026-12-08T15:35:28|2026-12-08T17:31:09|01:55:41|kl009|billing=8564,cpu=32,energy=20125232,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1
+5235234_0|w18-sft-A-s42|COMPLETED|0:0|2026-12-08T13:06:48|2026-12-08T17:31:49|2026-12-08T18:03:54|00:32:05|kl001|billing=2141,cpu=8,energy=4325712,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5235234_1|w18-sft-A-s42|COMPLETED|0:0|2026-12-08T13:06:48|2026-12-08T17:31:49|2026-12-08T18:04:04|00:32:15|kl003|billing=2141,cpu=8,energy=5311491,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5235234_2|w18-sft-A-s42|COMPLETED|0:0|2026-12-08T13:06:48|2026-12-08T17:31:49|2026-12-08T18:03:44|00:31:55|kl007|billing=2141,cpu=8,energy=4227256,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5235234_3|w18-sft-A-s42|COMPLETED|0:0|2026-12-08T13:06:48|2026-12-08T18:04:07|2026-12-08T18:35:50|00:31:43|kl012|billing=2141,cpu=8,energy=4122590,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5235234_4|w18-sft-A-s42|COMPLETED|0:0|2026-12-08T13:06:48|2026-12-08T18:04:07|2026-12-08T18:35:14|00:31:07|kl015|billing=2141,cpu=8,energy=4300743,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5235236_0|w18-pre-B-s42|COMPLETED|0:0|2026-12-08T13:06:48|2026-12-08T15:46:51|2026-12-08T17:42:06|01:55:15|kl003|billing=8564,cpu=32,energy=18741904,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1
+5235238_0|w18-sft-B-s42|COMPLETED|0:0|2026-12-08T13:06:48|2026-12-08T17:44:57|2026-12-08T18:16:32|00:31:35|kl016|billing=2141,cpu=8,energy=6051441,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5235238_1|w18-sft-B-s42|COMPLETED|0:0|2026-12-08T13:06:48|2026-12-08T17:45:57|2026-12-08T18:16:58|00:31:01|kl016|billing=2141,cpu=8,energy=5941227,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5235238_2|w18-sft-B-s42|COMPLETED|0:0|2026-12-08T13:06:48|2026-12-08T17:45:57|2026-12-08T18:17:05|00:31:08|kl016|billing=2141,cpu=8,energy=5976451,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5235238_3|w18-sft-B-s42|COMPLETED|0:0|2026-12-08T13:06:48|2026-12-08T18:29:20|2026-12-08T19:01:18|00:31:58|kl016|billing=2141,cpu=8,energy=3163474,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5235238_4|w18-sft-B-s42|COMPLETED|0:0|2026-12-08T13:06:48|2026-12-08T18:31:21|2026-12-08T19:02:40|00:31:19|kl009|billing=2141,cpu=8,energy=5730208,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1

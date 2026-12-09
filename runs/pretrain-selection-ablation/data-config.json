@@ -1,0 +1,23 @@
+{
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "finemath_fullbudget": {"registry": "finemath", "num_shards": 10},
+    "codeparrot_fullbudget": {"registry": "codeparrot", "num_shards": 8},
+    "fineweb_selection_markers": {
+      "registry": "fineweb", "num_shards": 10, "filter": "membership:keep_markers", "data_flops": 0,
+      "notes": "Top quarter by the capped W10 math, code and formula marker term."
+    },
+    "fineweb_selection_quality": {
+      "registry": "fineweb", "num_shards": 10, "filter": "membership:keep_quality", "data_flops": 0,
+      "notes": "Top quarter by the W10 English confidence, length and digit/symbol terms."
+    },
+    "fineweb_selection_random": {
+      "registry": "fineweb", "num_shards": 10, "filter": "membership:keep_random", "data_flops": 0,
+      "notes": "Uniform quarter without replacement from the unique W10 candidate pool (PCG64 seed 43312)."
+    }
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"}, "mbpp": {"registry": "mbpp"},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 300000}, "metamathqa": {"registry": "metamathqa"}
+  }
+}

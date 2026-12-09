@@ -1,0 +1,12 @@
+{
+  "notes": "The standard course pipeline built and decontaminated the catalog sources. The fixed tokenizer uses four FineWeb shards. Randomly initialized d14 pretraining uses a nominal 20/40/40 FineWeb/FineMath/CodeParrot mixture before packing. Supervised fine-tuning uses two 192-token stages with fresh optimizers and a fixed training-mixture seed, followed by selection on the official validation suite. The submitted model is tail update 75. No RL or model-based data selection was used.",
+  "sources": [
+    {"name": "fineweb", "how_used": "Four shards of the fixed tokenizer corpus, also used for 20% of the nominal pretraining token mixture."},
+    {"name": "finemath_fullbudget", "how_used": "Ten shards of FineMath-4+ used for 40% of the nominal pretraining token mixture."},
+    {"name": "codeparrot_fullbudget", "how_used": "Eight shards of CodeParrot-clean used for 40% of the nominal pretraining token mixture."},
+    {"name": "gsm8k", "how_used": "Catalog conversations repeated 8 times when assembling the SFT parent mixture and 16 times for the tail."},
+    {"name": "mbpp", "how_used": "Catalog non-test conversations repeated 16 times when assembling the SFT parent mixture and 8 times for the tail."},
+    {"name": "tinygsm", "how_used": "Capped at 300,000 training conversations, repeated twice in the parent mixture and sampled at a 12.5% fraction in the tail mixture."},
+    {"name": "metamathqa", "how_used": "One copy of the built training source in the SFT parent mixture."}
+  ]
+}

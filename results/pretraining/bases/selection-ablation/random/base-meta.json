@@ -1,0 +1,113 @@
+{
+  "step": 6977,
+  "val_bpb": 0.8525545710572204,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "dummy",
+    "device_type": "",
+    "fp8": false,
+    "fp8_recipe": "tensorwise",
+    "mixture": "fineweb_selection_random:0.2,finemath_fullbudget:0.4,codeparrot_fullbudget:0.4",
+    "depth": 12,
+    "aspect_ratio": 64,
+    "head_dim": 128,
+    "max_seq_len": 1024,
+    "window_pattern": "L",
+    "init_from": null,
+    "num_iterations": 6977,
+    "device_batch_size": 32,
+    "batch_size": 512,
+    "embedding_lr": 0.3,
+    "unembedding_lr": 0.008,
+    "weight_decay": 0.28,
+    "matrix_lr": 0.02,
+    "scalar_lr": 0.5,
+    "warmup_steps": 40,
+    "warmdown_ratio": 0.25,
+    "final_lr_frac": 0.05,
+    "resume_from_step": -1,
+    "eval_every": 250,
+    "eval_tokens": 10485760,
+    "sample_every": 2000,
+    "save_every": 1000,
+    "model_tag": "random"
+  },
+  "device_batch_size": 32,
+  "max_seq_len": 1024,
+  "batch_size": 512,
+  "total_batch_size": 524288,
+  "dataloader_state_dict": {
+    "sources": {
+      "fineweb_selection_random": {
+        "pq_idx": 0,
+        "rg_idx": 144,
+        "epoch": 2
+      },
+      "finemath_fullbudget": {
+        "pq_idx": 1,
+        "rg_idx": 16,
+        "epoch": 3
+      },
+      "codeparrot_fullbudget": {
+        "pq_idx": 0,
+        "rg_idx": 0,
+        "epoch": 3
+      }
+    },
+    "tokens": {
+      "fineweb_selection_random": 480302793,
+      "finemath_fullbudget": 960775055,
+      "codeparrot_fullbudget": 961335426
+    }
+  },
+  "mixture": {
+    "fineweb_selection_random": 0.2,
+    "finemath_fullbudget": 0.4,
+    "codeparrot_fullbudget": 0.4
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "37fe2a4988ae464eb15acd158be272c1",
+        "stage": "base_train",
+        "flops": 2.830716987531854e+18,
+        "finished_at": "2026-12-08T16:16:56+00:00",
+        "run": "dummy",
+        "model_tag": "random",
+        "step": 6977,
+        "tokens": 3657957376,
+        "mixture": {
+          "fineweb_selection_random": 0.2,
+          "finemath_fullbudget": 0.4,
+          "codeparrot_fullbudget": 0.4
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb_selection_random": "9cfe96db6745a9a4ae2e9333414bcc3cab92771bab7472a21028ebd8bd4291a2",
+            "finemath_fullbudget": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27",
+            "codeparrot_fullbudget": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71"
+          }
+        }
+      }
+    ],
+    "train_flops": 2.830716987531854e+18
+  },
+  "parent_ledger": {
+    "stages": [],
+    "train_flops": 0.0
+  },
+  "loop_state": {
+    "min_val_bpb": 0.8525545710572204,
+    "smooth_train_loss": 2.01099819527259,
+    "total_training_time": 6780.862750530243
+  }
+}

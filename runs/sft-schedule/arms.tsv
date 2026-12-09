@@ -1,0 +1,6 @@
+arm	control	iterations	save_every	init_lr_frac	warmdown_ratio	mixture
+control	-	1120	25	0.8	0.50	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5
+double	control	2220	146	0.8	0.50	gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1
+extra	double	2220	182	0.8	0.50	gsm8k:10,mbpp:20,tinygsm:2.5,metamathqa:1.25
+lower-lr	double	2220	146	0.4	0.50	gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1
+long-warmdown	double	2220	146	0.8	0.75	gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1

@@ -1,0 +1,136 @@
+{
+  "selected": {
+    "counts": {
+      "raw": 387350,
+      "empty": 0,
+      "filtered": 363395,
+      "duplicates": 300,
+      "contaminated": 0,
+      "train": 21655,
+      "val": 2000
+    },
+    "fingerprint": "243577dca1766e81679d384c042a0f9fedb365d2a8cf55dab143067f6e255734",
+    "data_flops": 0.0,
+    "splits": {
+      "train": {
+        "documents": 21655,
+        "bpe_tokens": 23689695,
+        "bpe_tokens_with_bos": 23711350,
+        "capped_positions_at_1025": 18210104
+      },
+      "val": {
+        "documents": 2000,
+        "bpe_tokens": 2217998,
+        "bpe_tokens_with_bos": 2219998,
+        "capped_positions_at_1025": 1697156
+      }
+    },
+    "excluded_matches": 0,
+    "normalized_holdouts": 6000,
+    "inputs": [
+      {
+        "catalog_parts": [
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/0.parquet",
+            "sha256": null
+          },
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/1.parquet",
+            "sha256": null
+          },
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/2.parquet",
+            "sha256": null
+          },
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/3.parquet",
+            "sha256": null
+          },
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/4.parquet",
+            "sha256": null
+          },
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/5.parquet",
+            "sha256": null
+          },
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/6.parquet",
+            "sha256": null
+          },
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/7.parquet",
+            "sha256": null
+          }
+        ]
+      }
+    ]
+  },
+  "unfiltered": {
+    "counts": {
+      "raw": 387350,
+      "empty": 0,
+      "filtered": 4480,
+      "duplicates": 3542,
+      "contaminated": 0,
+      "train": 377328,
+      "val": 2000
+    },
+    "fingerprint": "ca0cf765ef0ab3a7f4dc6f1db820ba7c104abed03e38693734bb6abe5c9f223e",
+    "data_flops": 0.0,
+    "splits": {
+      "train": {
+        "documents": 377328,
+        "bpe_tokens": 1871675817,
+        "bpe_tokens_with_bos": 1872053145,
+        "capped_positions_at_1025": 355225661
+      },
+      "val": {
+        "documents": 2000,
+        "bpe_tokens": 10122974,
+        "bpe_tokens_with_bos": 10124974,
+        "capped_positions_at_1025": 1888506
+      }
+    },
+    "excluded_matches": 0,
+    "normalized_holdouts": 6000,
+    "inputs": [
+      {
+        "catalog_parts": [
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/0.parquet",
+            "sha256": null
+          },
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/1.parquet",
+            "sha256": null
+          },
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/2.parquet",
+            "sha256": null
+          },
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/3.parquet",
+            "sha256": null
+          },
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/4.parquet",
+            "sha256": null
+          },
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/5.parquet",
+            "sha256": null
+          },
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/6.parquet",
+            "sha256": null
+          },
+          {
+            "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/7.parquet",
+            "sha256": null
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "equivalent_crlf_validation_hashes": {
+    "code_val.jsonl": "f3238825c9dde6e5f2d4498e6ccd29e78cf80ed243bd5f6f838c5bf185051be3",
+    "math_val.jsonl": "a445664d1854803d06ae3081086c29e1fe67df3ab38019aec8f3d1e3f6ff20dd"
+  },
+  "sft": {
+    "gsm8k": {
+      "counts": {
+        "contaminated": 0,
+        "duplicates": 0,
+        "empty": 0,
+        "filtered": 0,
+        "raw": 7473,
+        "train": 7100,
+        "val": 373
+      },
+      "fingerprint": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+      "inputs": [
+        {
+          "desc": "GSM8K train (7.5K problems, calculator tool calls, answer after ####)",
+          "registry": "gsm8k"
+        }
+      ],
+      "manifest_validation_hashes": {
+        "code_val.jsonl": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1",
+        "math_val.jsonl": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+      },
+      "marin_build_prefix": "041b5f20507a",
+      "matches_marin_build_prefix": true,
+      "spec": {
+        "registry": "gsm8k"
+      }
+    },
+    "mbpp": {
+      "counts": {
+        "contaminated": 5,
+        "duplicates": 0,
+        "empty": 0,
+        "filtered": 0,
+        "raw": 474,
+        "train": 446,
+        "val": 23
+      },
+      "fingerprint": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+      "inputs": [
+        {
+          "desc": "MBPP train/prompt/validation splits (474 problems, never the test split)",
+          "registry": "mbpp"
+        }
+      ],
+      "manifest_validation_hashes": {
+        "code_val.jsonl": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1",
+        "math_val.jsonl": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+      },
+      "marin_build_prefix": "b141a30b4cec",
+      "matches_marin_build_prefix": true,
+      "spec": {
+        "registry": "mbpp"
+      }
+    },
+    "metamathqa": {
+      "counts": {
+        "contaminated": 0,
+        "duplicates": 6291,
+        "empty": 0,
+        "filtered": 0,
+        "raw": 240000,
+        "train": 233209,
+        "val": 500
+      },
+      "fingerprint": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579",
+      "inputs": [
+        {
+          "desc": "MetaMathQA, GSM8K-derived subset (~240K; LLM-generated)",
+          "registry": "metamathqa"
+        }
+      ],
+      "manifest_validation_hashes": {
+        "code_val.jsonl": "f3238825c9dde6e5f2d4498e6ccd29e78cf80ed243bd5f6f838c5bf185051be3",
+        "math_val.jsonl": "a445664d1854803d06ae3081086c29e1fe67df3ab38019aec8f3d1e3f6ff20dd"
+      },
+      "marin_build_prefix": "1fdb072cdec5",
+      "matches_marin_build_prefix": true,
+      "spec": {
+        "registry": "metamathqa"
+      }
+    },
+    "tinygsm": {
+      "counts": {
+        "contaminated": 1,
+        "duplicates": 17197,
+        "empty": 0,
+        "filtered": 0,
+        "raw": 696830,
+        "train": 300000,
+        "val": 500
+      },
+      "fingerprint": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98",
+      "inputs": [
+        {
+          "desc": "TinyGSM, first shard (~700K problems with Python solutions, python_math format; LLM-generated)",
+          "registry": "tinygsm"
+        }
+      ],
+      "manifest_validation_hashes": {
+        "code_val.jsonl": "f3238825c9dde6e5f2d4498e6ccd29e78cf80ed243bd5f6f838c5bf185051be3",
+        "math_val.jsonl": "a445664d1854803d06ae3081086c29e1fe67df3ab38019aec8f3d1e3f6ff20dd"
+      },
+      "marin_build_prefix": "d9fe02320b57",
+      "matches_marin_build_prefix": true,
+      "spec": {
+        "max_docs": 300000,
+        "registry": "tinygsm"
+      }
+    }
+  },
+  "tokenizer": {
+    "token_bytes.pt": "39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996",
+    "tokenizer.pkl": "38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459"
+  },
+  "validation": {
+    "code_val.jsonl": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1",
+    "math_val.jsonl": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+  }
+}

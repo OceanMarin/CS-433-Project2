@@ -1,0 +1,37 @@
+{
+  "rank": 2,
+  "init_seed": 123,
+  "reference_init_seed": 42,
+  "seed42_parameters": "251a3bb488b20c4bf2a60efde2ba40a7e38dafb13692298528daee994fa4f6d6",
+  "reference_post_init_rng": "5caf152b0bd5c738629583916d9633f5e5eacbdd2d036b79757aa46043e1ffe0",
+  "embedding_dtype_before_init": "torch.float32",
+  "initial_parameters": "74e647cb72767e5a81bb32b2f2846ba0c4e6db4cd46dd68a71ebf1786f47a74e",
+  "restored_post_init_rng": "5caf152b0bd5c738629583916d9633f5e5eacbdd2d036b79757aa46043e1ffe0",
+  "first_forward_parameters": "74e647cb72767e5a81bb32b2f2846ba0c4e6db4cd46dd68a71ebf1786f47a74e",
+  "first_batch": "5752e53f434f4965512d03fb034f4490e0fc21a1c425aec1b6b2bb41194badac",
+  "first_batch_data_state": {
+    "sources": {
+      "fineweb_selection_rule": {
+        "pq_idx": 0,
+        "rg_idx": 2,
+        "epoch": 1
+      },
+      "finemath_fullbudget": {
+        "pq_idx": 0,
+        "rg_idx": 2,
+        "epoch": 1
+      },
+      "codeparrot_fullbudget": {
+        "pq_idx": 0,
+        "rg_idx": 2,
+        "epoch": 1
+      }
+    },
+    "tokens": {
+      "fineweb_selection_rule": 352445,
+      "finemath_fullbudget": 801696,
+      "codeparrot_fullbudget": 1022546
+    }
+  },
+  "first_update_parameters": "3730ba31da6742dbf14a9bbfbfb8926541c38e462cfe3a006fbcb8af2f8018f3"
+}

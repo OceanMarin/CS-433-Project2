@@ -1,0 +1,16 @@
+arm	context	sequences	microbatch	iterations	seed	mixture
+context384	384	256	16	1120	42	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5
+less-metamath	192	512	32	1120	42	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.125
+more-mbpp	192	512	32	1120	42	gsm8k:4,mbpp:32,tinygsm:1,metamathqa:0.5
+double-pass	192	512	32	2220	42	gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1
+control-seed123	192	512	32	1120	123	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5
+double-pass-s1	192	512	32	2220	1	gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1
+double-pass-s2	192	512	32	2220	2	gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1
+less-metamath-s1	192	512	32	1120	1	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.125
+less-metamath-s2	192	512	32	1120	2	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.125
+context384-s1	384	256	16	1120	1	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5
+context384-s2	384	256	16	1120	2	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5
+more-mbpp-s1	192	512	32	1120	1	gsm8k:4,mbpp:32,tinygsm:1,metamathqa:0.5
+more-mbpp-s2	192	512	32	1120	2	gsm8k:4,mbpp:32,tinygsm:1,metamathqa:0.5
+control-s1	192	512	32	1120	1	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5
+control-s2	192	512	32	1120	2	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+runner=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+root=$(dirname "$runner")
+w2=/scratch/bche/cs433-fullbudget-pretrain-a5c7c4a
+final=/scratch/bche/cs433-sft-final-d14-9796ab9
+marin=/scratch/bche/cs433-marin-integration-9796ab9
+repo=$marin/repo
+venv=$repo/.venv
+python=$venv/bin/python
+corpus=$w2/corpus
+base=$w2/d14/nanochat/base_checkpoints/d14
+probe_steps=100
+parent_steps=1416
+parent_mix=gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1
+tail_mix=gsm8k:16,mbpp:8,tinygsm:0.125
+export HF_HUB_OFFLINE=1 WANDB_MODE=disabled PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONPATH="$repo:$final/shared"
+test "$(cat "$marin/team-commit")" = 9796ab994331a7eabc27792091aedb5c76e2dd2d
+test -x "$python"
+cd "$repo"

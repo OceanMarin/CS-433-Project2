@@ -1,0 +1,4 @@
+JOBID|NAME|STATE|START_TIME|TIME_LIMIT|NODELIST(REASON)|DEPENDENCY
+5237123|w24-paired-pre|PENDING|2026-12-08T18:19:55|10:00:00|(BeginTime)|(null)
+5237127_[0-2%3]|w24-fresh-sft|PENDING|N/A|1:30:00|(Dependency)|afterok:5237123(unfulfilled)
+5237125_[0-2%3]|w24-control-sft|PENDING|N/A|1:30:00|(Dependency)|afterok:5237123(unfulfilled)

@@ -1,0 +1,15 @@
+2026-12-08T17:48:32+01:00
+JOBID NAME STATE START_TIME NODELIST(REASON)
+5238677_0 w31-pre PENDING 2026-12-08T20:51:00 (Priority)
+5238677_1 w31-pre PENDING 2026-12-08T20:51:00 (Priority)
+5238677_2 w31-pre PENDING 2026-12-08T20:51:00 (Priority)
+5238679_0 w31-sft PENDING N/A (Dependency)
+5238679_1 w31-sft PENDING N/A (Dependency)
+5238679_2 w31-sft PENDING N/A (Dependency)
+5238679_3 w31-sft PENDING N/A (Dependency)
+5238679_4 w31-sft PENDING N/A (Dependency)
+5238679_5 w31-sft PENDING N/A (Dependency)
+5238679_6 w31-sft PENDING N/A (Dependency)
+5238679_7 w31-sft PENDING N/A (Dependency)
+5238679_8 w31-sft PENDING N/A (Dependency)
+JobId=5238679 ArrayJobId=5238679 ArrayTaskId=0-8%3 ArrayTaskThrottle=3 JobName=w31-sft UserId=bche(336251) GroupId=in-h-unit(30233) MCS_label=N/A Priority=6897 Nice=0 Account=cs-433 QOS=academic JobState=PENDING Reason=Dependency Dependency=afterok:5238677_*(unfulfilled) Requeue=0 Restarts=0 BatchFlag=1

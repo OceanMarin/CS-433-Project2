@@ -1,0 +1,11 @@
+{
+  "sft": {
+    "magicoder_broad": {
+      "registry": "magicoder",
+      "filter": "broad_filter:python_function",
+      "seed": 1337,
+      "data_flops": 0,
+      "notes": "Select original solutions containing a parsable top-level Python function. Require the full rendered conversation to fit 385 tokens and either 16 assistant targets at sl192 or a complete answer at sl192. Text is unchanged."
+    }
+  }
+}

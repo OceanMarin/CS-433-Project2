@@ -1,0 +1,107 @@
+{
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 14,
+    "n_head": 7,
+    "n_kv_head": 7,
+    "n_embd": 896,
+    "window_pattern": "L"
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "ba4016ab8a5d412baee432c237bf89ef",
+        "stage": "base_train",
+        "flops": 2.830116177932452e+18,
+        "finished_at": "2026-12-08T19:15:58+00:00",
+        "run": "dummy",
+        "model_tag": "control",
+        "step": 4737,
+        "tokens": 2483552256,
+        "mixture": {
+          "fineweb": 0.2,
+          "finemath_fullbudget": 0.4,
+          "codeparrot_fullbudget": 0.4
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath_fullbudget": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27",
+            "codeparrot_fullbudget": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71"
+          }
+        },
+        "mixture_schedule": [
+          {
+            "updates": 4737,
+            "source_weights": {
+              "fineweb": 0.2,
+              "finemath_fullbudget": 0.4,
+              "codeparrot_fullbudget": 0.4
+            }
+          }
+        ]
+      },
+      {
+        "uid": "0879815a09d04a7ca677c1303a93c4a1",
+        "stage": "sft",
+        "flops": 1.5862272434896896e+17,
+        "finished_at": "2026-12-08T20:17:10+00:00",
+        "run": "dummy",
+        "model_tag": "double-s42",
+        "step": 1416,
+        "tokens": 139198464,
+        "mixture": "gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1",
+        "parent": "base:control:4737",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98",
+            "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579"
+          }
+        }
+      },
+      {
+        "uid": "695767be6f164e0cbb1d9f49798b61c8",
+        "stage": "sft",
+        "flops": 2800542449664000.0,
+        "finished_at": "2026-12-08T20:20:29+00:00",
+        "run": "dummy",
+        "model_tag": "t-s42",
+        "step": 25,
+        "tokens": 2457600,
+        "mixture": "gsm8k:16,mbpp:8,tinygsm:0.125",
+        "parent": "sft:double-s42:1416",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98"
+          }
+        }
+      },
+      {
+        "uid": "68fdb8d3c81145a0aeda2e2ab279662f",
+        "stage": "rl",
+        "flops": 7564963781082224.0,
+        "finished_at": "2026-12-08T21:40:15+00:00",
+        "run": "dummy",
+        "model_tag": "t-s42",
+        "step": 99,
+        "rollout_flops": 1403770391821424.0,
+        "math_tokens": 0.0,
+        "code_tokens": 5016893.0,
+        "data": {
+          "rl": {
+            "tinygsm": "063b14ebd41271d7864b6ee92792b0f76bc4bb74729040fb49559e7cb0309eac",
+            "mbpp": "8261ef1acc2f7790fd286425fe61614cc118791fea6c8a88fb424415e6da0f82"
+          }
+        },
+        "parent": "sft:t-s42:25"
+      }
+    ],
+    "train_flops": 2.999104408512167e+18
+  }
+}

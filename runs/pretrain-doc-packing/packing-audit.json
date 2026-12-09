@@ -1,0 +1,320 @@
+{
+  "ranks": [
+    {
+      "sources": {
+        "fineweb": {
+          "pq_idx": 0,
+          "rg_idx": 8,
+          "epoch": 1
+        },
+        "finemath_fullbudget": {
+          "pq_idx": 0,
+          "rg_idx": 4,
+          "epoch": 1
+        },
+        "codeparrot_fullbudget": {
+          "pq_idx": 0,
+          "rg_idx": 0,
+          "epoch": 1
+        }
+      },
+      "tokens": {
+        "fineweb": 1520170,
+        "finemath_fullbudget": 2261471,
+        "codeparrot_fullbudget": 1642298
+      },
+      "packing": {
+        "fineweb": {
+          "fetched_documents": 2176,
+          "fetched_with_bos": 1520170,
+          "whole_short_documents": 1533,
+          "bos_targets": 2401,
+          "body_targets": 1442200,
+          "cuts_token": 1187,
+          "split_body_targets": 816944,
+          "packed_targets": 1444601,
+          "cuts_line": 738,
+          "long_files_finished": 354,
+          "buffered_body": 75794,
+          "discarded_body": 0
+        },
+        "finemath_fullbudget": {
+          "fetched_documents": 1408,
+          "fetched_with_bos": 2261471,
+          "cuts_line": 1495,
+          "split_body_targets": 1522280,
+          "bos_targets": 2576,
+          "body_targets": 1959708,
+          "cuts_token": 1719,
+          "packed_targets": 1962284,
+          "whole_short_documents": 741,
+          "long_files_finished": 538,
+          "buffered_body": 300355,
+          "discarded_body": 0
+        },
+        "codeparrot_fullbudget": {
+          "fetched_documents": 256,
+          "fetched_with_bos": 1642298,
+          "whole_short_documents": 53,
+          "bos_targets": 992,
+          "body_targets": 786427,
+          "cuts_line": 775,
+          "split_body_targets": 747111,
+          "cuts_token": 699,
+          "packed_targets": 787419,
+          "cuts_code_top_level": 142,
+          "long_files_finished": 91,
+          "buffered_body": 855615,
+          "discarded_body": 0
+        }
+      },
+      "trained_batches": 128,
+      "rank": 0,
+      "rows": 4096,
+      "padded_targets": 0,
+      "source_fingerprints": {
+        "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+        "finemath_fullbudget": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27",
+        "codeparrot_fullbudget": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71"
+      },
+      "ordered_target_sha256": "7f84f11b4ba15f11df401b292078fc1bdef525e87185167a040df745c871347a"
+    },
+    {
+      "sources": {
+        "fineweb": {
+          "pq_idx": 0,
+          "rg_idx": 9,
+          "epoch": 1
+        },
+        "finemath_fullbudget": {
+          "pq_idx": 0,
+          "rg_idx": 5,
+          "epoch": 1
+        },
+        "codeparrot_fullbudget": {
+          "pq_idx": 0,
+          "rg_idx": 1,
+          "epoch": 1
+        }
+      },
+      "tokens": {
+        "fineweb": 1653240,
+        "finemath_fullbudget": 2422366,
+        "codeparrot_fullbudget": 1159435
+      },
+      "packing": {
+        "fineweb": {
+          "fetched_documents": 2432,
+          "fetched_with_bos": 1653240,
+          "whole_short_documents": 1572,
+          "bos_targets": 2221,
+          "body_targets": 1452299,
+          "cuts_token": 1086,
+          "split_body_targets": 752541,
+          "packed_targets": 1454520,
+          "cuts_line": 627,
+          "long_files_finished": 357,
+          "buffered_body": 198509,
+          "discarded_body": 0
+        },
+        "finemath_fullbudget": {
+          "fetched_documents": 1408,
+          "fetched_with_bos": 2422366,
+          "whole_short_documents": 708,
+          "bos_targets": 2523,
+          "body_targets": 1971777,
+          "cuts_token": 1753,
+          "split_body_targets": 1553210,
+          "packed_targets": 1974300,
+          "long_files_finished": 522,
+          "cuts_line": 1468,
+          "buffered_body": 449181,
+          "discarded_body": 0
+        },
+        "codeparrot_fullbudget": {
+          "fetched_documents": 256,
+          "fetched_with_bos": 1159435,
+          "whole_short_documents": 48,
+          "bos_targets": 1037,
+          "body_targets": 764447,
+          "cuts_line": 745,
+          "split_body_targets": 731088,
+          "cuts_token": 675,
+          "packed_targets": 765484,
+          "long_files_finished": 130,
+          "cuts_code_top_level": 186,
+          "buffered_body": 394732,
+          "discarded_body": 0
+        }
+      },
+      "trained_batches": 128,
+      "rank": 1,
+      "rows": 4096,
+      "padded_targets": 0,
+      "source_fingerprints": {
+        "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+        "finemath_fullbudget": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27",
+        "codeparrot_fullbudget": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71"
+      },
+      "ordered_target_sha256": "34668a9b210431d39399632f492c68a0aa8049bebb0293e21b55d817a8c231ff"
+    },
+    {
+      "sources": {
+        "fineweb": {
+          "pq_idx": 0,
+          "rg_idx": 10,
+          "epoch": 1
+        },
+        "finemath_fullbudget": {
+          "pq_idx": 0,
+          "rg_idx": 6,
+          "epoch": 1
+        },
+        "codeparrot_fullbudget": {
+          "pq_idx": 0,
+          "rg_idx": 2,
+          "epoch": 1
+        }
+      },
+      "tokens": {
+        "fineweb": 1614534,
+        "finemath_fullbudget": 2170850,
+        "codeparrot_fullbudget": 1527724
+      },
+      "packing": {
+        "fineweb": {
+          "fetched_documents": 2176,
+          "fetched_with_bos": 1614534,
+          "cuts_line": 708,
+          "split_body_targets": 794479,
+          "bos_targets": 2426,
+          "body_targets": 1452384,
+          "cuts_token": 1116,
+          "packed_targets": 1454810,
+          "long_files_finished": 313,
+          "whole_short_documents": 1710,
+          "buffered_body": 159974,
+          "discarded_body": 0
+        },
+        "finemath_fullbudget": {
+          "fetched_documents": 1408,
+          "fetched_with_bos": 2170850,
+          "whole_short_documents": 771,
+          "bos_targets": 2608,
+          "body_targets": 1970106,
+          "cuts_token": 1789,
+          "split_body_targets": 1506666,
+          "packed_targets": 1972714,
+          "cuts_line": 1458,
+          "long_files_finished": 517,
+          "buffered_body": 199336,
+          "discarded_body": 0
+        },
+        "codeparrot_fullbudget": {
+          "fetched_documents": 384,
+          "fetched_with_bos": 1527724,
+          "whole_short_documents": 77,
+          "bos_targets": 1056,
+          "body_targets": 765724,
+          "cuts_line": 737,
+          "split_body_targets": 712329,
+          "cuts_token": 677,
+          "packed_targets": 766780,
+          "cuts_code_top_level": 179,
+          "long_files_finished": 134,
+          "buffered_body": 761616,
+          "discarded_body": 0
+        }
+      },
+      "trained_batches": 128,
+      "rank": 2,
+      "rows": 4096,
+      "padded_targets": 0,
+      "source_fingerprints": {
+        "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+        "finemath_fullbudget": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27",
+        "codeparrot_fullbudget": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71"
+      },
+      "ordered_target_sha256": "3e384ae9126ce1ba080e5a1069cc3e5eb103aabf77c86892d0a0e8b2ad5a8d37"
+    },
+    {
+      "sources": {
+        "fineweb": {
+          "pq_idx": 0,
+          "rg_idx": 11,
+          "epoch": 1
+        },
+        "finemath_fullbudget": {
+          "pq_idx": 0,
+          "rg_idx": 7,
+          "epoch": 1
+        },
+        "codeparrot_fullbudget": {
+          "pq_idx": 0,
+          "rg_idx": 3,
+          "epoch": 1
+        }
+      },
+      "tokens": {
+        "fineweb": 1683050,
+        "finemath_fullbudget": 2258451,
+        "codeparrot_fullbudget": 1178480
+      },
+      "packing": {
+        "fineweb": {
+          "fetched_documents": 2304,
+          "fetched_with_bos": 1683050,
+          "cuts_line": 759,
+          "split_body_targets": 883996,
+          "bos_targets": 2212,
+          "body_targets": 1453457,
+          "cuts_token": 1167,
+          "packed_targets": 1455669,
+          "long_files_finished": 391,
+          "whole_short_documents": 1317,
+          "buffered_body": 227289,
+          "discarded_body": 0
+        },
+        "finemath_fullbudget": {
+          "fetched_documents": 1280,
+          "fetched_with_bos": 2258451,
+          "cuts_line": 1486,
+          "split_body_targets": 1569464,
+          "bos_targets": 2461,
+          "body_targets": 1952261,
+          "cuts_token": 1742,
+          "packed_targets": 1954722,
+          "long_files_finished": 501,
+          "whole_short_documents": 641,
+          "buffered_body": 304910,
+          "discarded_body": 0
+        },
+        "codeparrot_fullbudget": {
+          "fetched_documents": 256,
+          "fetched_with_bos": 1178480,
+          "whole_short_documents": 64,
+          "bos_targets": 1004,
+          "body_targets": 782909,
+          "cuts_token": 678,
+          "split_body_targets": 737883,
+          "packed_targets": 783913,
+          "cuts_line": 767,
+          "cuts_code_top_level": 144,
+          "long_files_finished": 116,
+          "buffered_body": 395315,
+          "discarded_body": 0
+        }
+      },
+      "trained_batches": 128,
+      "rank": 3,
+      "rows": 4096,
+      "padded_targets": 0,
+      "source_fingerprints": {
+        "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+        "finemath_fullbudget": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27",
+        "codeparrot_fullbudget": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71"
+      },
+      "ordered_target_sha256": "d7cdff724831728a005427b0324739dda48202991caddc6e01b4e852d8076cf9"
+    }
+  ]
+}

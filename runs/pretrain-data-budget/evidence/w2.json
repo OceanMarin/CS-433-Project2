@@ -1,0 +1,706 @@
+{
+  "capacity": {
+    "fineweb": {
+      "documents": 4182360,
+      "bpe_with_bos": 2891199617,
+      "capped_with_bos": 2058938394,
+      "rank_capacity": [
+        729137502,
+        723386165,
+        724436137,
+        714239813
+      ],
+      "rank_capped_capacity": [
+        517262297,
+        516053556,
+        516296170,
+        509326371
+      ],
+      "distinct_document_bpe_with_bos": 2891199617,
+      "distinct_documents": 4182360,
+      "fingerprint": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+    },
+    "finemath_fullbudget": {
+      "documents": 1044790,
+      "bpe_with_bos": 1730421164,
+      "capped_with_bos": 823418755,
+      "rank_capacity": [
+        434927576,
+        432449338,
+        432598333,
+        430445917
+      ],
+      "rank_capped_capacity": [
+        206645497,
+        206499305,
+        206584917,
+        203689036
+      ],
+      "distinct_document_bpe_with_bos": 1730421164,
+      "distinct_documents": 1044790,
+      "fingerprint": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27"
+    },
+    "codeparrot_fullbudget": {
+      "documents": 381692,
+      "bpe_with_bos": 1925261747,
+      "capped_with_bos": 359518930,
+      "rank_capacity": [
+        479846564,
+        488260517,
+        485576966,
+        471577700
+      ],
+      "rank_capped_capacity": [
+        90637817,
+        90179807,
+        89692248,
+        89009058
+      ],
+      "distinct_document_bpe_with_bos": 1925261747,
+      "distinct_documents": 381692,
+      "fingerprint": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71"
+    }
+  },
+  "rank_replay": [
+    {
+      "128032": {
+        "fineweb": {
+          "fetched_with_bos": 69052651,
+          "packed_targets": 45304870,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 1,
+          "rg_idx": 188
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 138234904,
+          "packed_targets": 61264233,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 1,
+          "rg_idx": 124
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 138787138,
+          "packed_targets": 24535665,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 0,
+          "rg_idx": 108
+        }
+      },
+      "256032": {
+        "fineweb": {
+          "fetched_with_bos": 137963950,
+          "packed_targets": 90237990,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 3,
+          "rg_idx": 180
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 276072924,
+          "packed_targets": 122784105,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 3,
+          "rg_idx": 60
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 276391773,
+          "packed_targets": 49154673,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 1,
+          "rg_idx": 20
+        }
+      },
+      "384032": {
+        "fineweb": {
+          "fetched_with_bos": 206897226,
+          "packed_targets": 135579686,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 5,
+          "rg_idx": 180
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 414038141,
+          "packed_targets": 184620393,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 4,
+          "rg_idx": 188
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 414176930,
+          "packed_targets": 73048689,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 1,
+          "rg_idx": 124
+        }
+      },
+      "512032": {
+        "fineweb": {
+          "fetched_with_bos": 275217698,
+          "packed_targets": 180807718,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 7,
+          "rg_idx": 172
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 550466777,
+          "packed_targets": 245260649,
+          "targets_from_repeat_epochs": 51297280,
+          "epoch": 2,
+          "pq_idx": 1,
+          "rg_idx": 72
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 550836399,
+          "packed_targets": 98252401,
+          "targets_from_repeat_epochs": 12982272,
+          "epoch": 2,
+          "pq_idx": 0,
+          "rg_idx": 56
+        }
+      },
+      "606336": {
+        "fineweb": {
+          "fetched_with_bos": 326288824,
+          "packed_targets": 213846054,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 9,
+          "rg_idx": 64
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 652861056,
+          "packed_targets": 290479465,
+          "targets_from_repeat_epochs": 96500736,
+          "epoch": 2,
+          "pq_idx": 2,
+          "rg_idx": 116
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 652947861,
+          "packed_targets": 116562545,
+          "targets_from_repeat_epochs": 31176704,
+          "epoch": 2,
+          "pq_idx": 0,
+          "rg_idx": 136
+        }
+      },
+      "606368": {
+        "fineweb": {
+          "fetched_with_bos": 326288824,
+          "packed_targets": 213846054,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 9,
+          "rg_idx": 64
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 652861056,
+          "packed_targets": 290512233,
+          "targets_from_repeat_epochs": 96533504,
+          "epoch": 2,
+          "pq_idx": 2,
+          "rg_idx": 116
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 652947861,
+          "packed_targets": 116562545,
+          "targets_from_repeat_epochs": 31176704,
+          "epoch": 2,
+          "pq_idx": 0,
+          "rg_idx": 136
+        }
+      }
+    },
+    {
+      "128032": {
+        "fineweb": {
+          "fetched_with_bos": 69094232,
+          "packed_targets": 45952941,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 2,
+          "rg_idx": 5
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 138492447,
+          "packed_targets": 61696371,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 1,
+          "rg_idx": 129
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 138971508,
+          "packed_targets": 23455456,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 0,
+          "rg_idx": 105
+        }
+      },
+      "256032": {
+        "fineweb": {
+          "fetched_with_bos": 137687173,
+          "packed_targets": 91128749,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 3,
+          "rg_idx": 193
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 275608608,
+          "packed_targets": 123782515,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 3,
+          "rg_idx": 65
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 275625443,
+          "packed_targets": 47265504,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 1,
+          "rg_idx": 13
+        }
+      },
+      "384032": {
+        "fineweb": {
+          "fetched_with_bos": 206461269,
+          "packed_targets": 136586157,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 5,
+          "rg_idx": 189
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 413068034,
+          "packed_targets": 184921459,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 4,
+          "rg_idx": 193
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 413097754,
+          "packed_targets": 71741152,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 1,
+          "rg_idx": 121
+        }
+      },
+      "512032": {
+        "fineweb": {
+          "fetched_with_bos": 275114648,
+          "packed_targets": 181790637,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 7,
+          "rg_idx": 189
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 550351981,
+          "packed_targets": 246400371,
+          "targets_from_repeat_epochs": 52729856,
+          "epoch": 2,
+          "pq_idx": 1,
+          "rg_idx": 81
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 550786973,
+          "packed_targets": 96129760,
+          "targets_from_repeat_epochs": 11329536,
+          "epoch": 2,
+          "pq_idx": 0,
+          "rg_idx": 49
+        }
+      },
+      "606336": {
+        "fineweb": {
+          "fetched_with_bos": 325920021,
+          "packed_targets": 215314349,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 9,
+          "rg_idx": 85
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 651914214,
+          "packed_targets": 292258163,
+          "targets_from_repeat_epochs": 98565120,
+          "epoch": 2,
+          "pq_idx": 2,
+          "rg_idx": 129
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 652339192,
+          "packed_targets": 113315552,
+          "targets_from_repeat_epochs": 28392448,
+          "epoch": 2,
+          "pq_idx": 0,
+          "rg_idx": 125
+        }
+      },
+      "606368": {
+        "fineweb": {
+          "fetched_with_bos": 325920021,
+          "packed_targets": 215334829,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 9,
+          "rg_idx": 85
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 652097344,
+          "packed_targets": 292270451,
+          "targets_from_repeat_epochs": 98577408,
+          "epoch": 2,
+          "pq_idx": 2,
+          "rg_idx": 129
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 652339192,
+          "packed_targets": 113315552,
+          "targets_from_repeat_epochs": 28392448,
+          "epoch": 2,
+          "pq_idx": 0,
+          "rg_idx": 125
+        }
+      }
+    },
+    {
+      "128032": {
+        "fineweb": {
+          "fetched_with_bos": 69456112,
+          "packed_targets": 45690755,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 2,
+          "rg_idx": 2
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 139149400,
+          "packed_targets": 61813842,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 1,
+          "rg_idx": 130
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 139460486,
+          "packed_targets": 23600171,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 0,
+          "rg_idx": 106
+        }
+      },
+      "256032": {
+        "fineweb": {
+          "fetched_with_bos": 137592399,
+          "packed_targets": 91088771,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 3,
+          "rg_idx": 194
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 275493479,
+          "packed_targets": 123522130,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 3,
+          "rg_idx": 66
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 275835080,
+          "packed_targets": 47565867,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 1,
+          "rg_idx": 14
+        }
+      },
+      "384032": {
+        "fineweb": {
+          "fetched_with_bos": 206041831,
+          "packed_targets": 136380291,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 5,
+          "rg_idx": 190
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 412386956,
+          "packed_targets": 185409618,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 4,
+          "rg_idx": 194
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 412710252,
+          "packed_targets": 71458859,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 1,
+          "rg_idx": 118
+        }
+      },
+      "512032": {
+        "fineweb": {
+          "fetched_with_bos": 275205555,
+          "packed_targets": 181891971,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 7,
+          "rg_idx": 190
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 550483377,
+          "packed_targets": 246431826,
+          "targets_from_repeat_epochs": 52614144,
+          "epoch": 2,
+          "pq_idx": 1,
+          "rg_idx": 82
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 550781123,
+          "packed_targets": 95996971,
+          "targets_from_repeat_epochs": 11660288,
+          "epoch": 2,
+          "pq_idx": 0,
+          "rg_idx": 50
+        }
+      },
+      "606336": {
+        "fineweb": {
+          "fetched_with_bos": 326058769,
+          "packed_targets": 215357315,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 9,
+          "rg_idx": 86
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 652113510,
+          "packed_targets": 292023378,
+          "targets_from_repeat_epochs": 98181120,
+          "epoch": 2,
+          "pq_idx": 2,
+          "rg_idx": 126
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 652304966,
+          "packed_targets": 113507371,
+          "targets_from_repeat_epochs": 29059072,
+          "epoch": 2,
+          "pq_idx": 0,
+          "rg_idx": 126
+        }
+      },
+      "606368": {
+        "fineweb": {
+          "fetched_with_bos": 326058769,
+          "packed_targets": 215377795,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 9,
+          "rg_idx": 86
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 652310782,
+          "packed_targets": 292035666,
+          "targets_from_repeat_epochs": 98193408,
+          "epoch": 2,
+          "pq_idx": 2,
+          "rg_idx": 126
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 652304966,
+          "packed_targets": 113507371,
+          "targets_from_repeat_epochs": 29059072,
+          "epoch": 2,
+          "pq_idx": 0,
+          "rg_idx": 126
+        }
+      }
+    },
+    {
+      "128032": {
+        "fineweb": {
+          "fetched_with_bos": 69388475,
+          "packed_targets": 45541443,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 2,
+          "rg_idx": 7
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 139068427,
+          "packed_targets": 61241451,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 1,
+          "rg_idx": 131
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 139412888,
+          "packed_targets": 24321874,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 0,
+          "rg_idx": 111
+        }
+      },
+      "256032": {
+        "fineweb": {
+          "fetched_with_bos": 138153341,
+          "packed_targets": 91086915,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 4,
+          "rg_idx": 11
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 276214670,
+          "packed_targets": 122354795,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 3,
+          "rg_idx": 67
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 276789329,
+          "packed_targets": 48735058,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 1,
+          "rg_idx": 23
+        }
+      },
+      "384032": {
+        "fineweb": {
+          "fetched_with_bos": 206673529,
+          "packed_targets": 136751171,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 6,
+          "rg_idx": 15
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 413601404,
+          "packed_targets": 183081067,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 5,
+          "rg_idx": 3
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 413755562,
+          "packed_targets": 73416530,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 1,
+          "rg_idx": 131
+        }
+      },
+      "512032": {
+        "fineweb": {
+          "fetched_with_bos": 275645474,
+          "packed_targets": 181898307,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 8,
+          "rg_idx": 15
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 551480349,
+          "packed_targets": 244353131,
+          "targets_from_repeat_epochs": 53263360,
+          "epoch": 2,
+          "pq_idx": 1,
+          "rg_idx": 91
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 551751874,
+          "packed_targets": 98069330,
+          "targets_from_repeat_epochs": 14372864,
+          "epoch": 2,
+          "pq_idx": 0,
+          "rg_idx": 63
+        }
+      },
+      "606336": {
+        "fineweb": {
+          "fetched_with_bos": 326050536,
+          "packed_targets": 215484483,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 9,
+          "rg_idx": 111
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 652049643,
+          "packed_targets": 289359979,
+          "targets_from_repeat_epochs": 98250752,
+          "epoch": 2,
+          "pq_idx": 2,
+          "rg_idx": 135
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 652480159,
+          "packed_targets": 116043602,
+          "targets_from_repeat_epochs": 32236544,
+          "epoch": 2,
+          "pq_idx": 0,
+          "rg_idx": 143
+        }
+      },
+      "606368": {
+        "fineweb": {
+          "fetched_with_bos": 326050536,
+          "packed_targets": 215484483,
+          "targets_from_repeat_epochs": 0,
+          "epoch": 1,
+          "pq_idx": 9,
+          "rg_idx": 111
+        },
+        "finemath_fullbudget": {
+          "fetched_with_bos": 652049643,
+          "packed_targets": 289359979,
+          "targets_from_repeat_epochs": 98250752,
+          "epoch": 2,
+          "pq_idx": 2,
+          "rg_idx": 135
+        },
+        "codeparrot_fullbudget": {
+          "fetched_with_bos": 652480159,
+          "packed_targets": 116076370,
+          "targets_from_repeat_epochs": 32269312,
+          "epoch": 2,
+          "pq_idx": 0,
+          "rg_idx": 143
+        }
+      }
+    }
+  ],
+  "final_trained_rows_per_rank": 606336,
+  "checkpoint_validation_steps": [
+    1000,
+    2000,
+    3000,
+    4000,
+    4737
+  ]
+}

@@ -1,0 +1,16 @@
+86878362cff73d9c7f01bbac99d0216a3a192934e1b82a468e9da412573098dd  /scratch/bche/cs433-marin-integration-9796ab9/repo/scripts/base_train.py
+c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5  /scratch/bche/cs433-marin-integration-9796ab9/repo/scripts/chat_sft.py
+41f0629bf1e628a048d8fa534c2333a48bc793195e13441873b5a16f6f1930f5  /scratch/bche/cs433-marin-integration-9796ab9/repo/nanochat/gpt.py
+90789bfc628730b0a5249f7f0a0e50f5969d2424d3abc6008ca98a72126a5e73  /scratch/bche/cs433-pretrain-d14-check-e7eaaba/shared/combo_reference.py
+3370d6e6f48291ac0d237a0c5f5d998c775fa8e7bc5af4bd7b70e7fc5f164145  /scratch/bche/cs433-pretrain-d14-check-e7eaaba/shared/trainer.py
+8824c1ed60e17faf8404e5613ea42308a9c44f6ceb33248bc47cae55eaadf5a2  /scratch/bche/cs433-pretrain-d14-check-e7eaaba/shared/w5-capture.py
+7af55c81a94b3f0a256947170dcc3f3b79084e911a036256a2a20a769560abd9  /scratch/bche/cs433-pretrain-d14-check-e7eaaba/shared/w5-trainer.py
+4822518fdda3ecbc74698cd6e6b46de66e975835cf6e1d44ef6cac968fa5da84  /scratch/bche/cs433-pretrain-d14-check-e7eaaba/runner/bpb.py
+75b6a791b36e7f02c88e644cc13cf2595cd9ca328737c6ac2194f1a5355fd392  /scratch/bche/cs433-pretrain-d14-check-e7eaaba/runner/initialize.py
+1923e3ddee409d2111de03cf62a5f649b7c3c9ea323e8ecb37e3396d9d413700  /scratch/bche/cs433-pretrain-d14-check-e7eaaba/runner/report.py
+f20c5c7ff530565c3b2e3fd105e0df72968095c28cb45c529bb88b76cd21a949  /scratch/bche/cs433-pretrain-d14-check-e7eaaba/runner/verify.py
+d3b017405d60ff670f5b3fb530019a6433f9733f64a83c48fce793b6a0dd5730  /scratch/bche/cs433-pretrain-d14-check-e7eaaba/runner/collect.sh
+4453ec28152010c0cc42e643b1802065403a53bad26f42424ee76c2de60b1d51  /scratch/bche/cs433-pretrain-d14-check-e7eaaba/runner/run.sh
+83b59145a0504876f523375e58f3904263a0f2b0baf8a604b27e4ee7c429eb09  /scratch/bche/cs433-pretrain-d14-check-e7eaaba/runner/setup.sh
+4a8cf3967b4e5d43ff976349efe501ab937b7943a583d144fe3f49fd66fc44ef  /scratch/bche/cs433-pretrain-d14-check-e7eaaba/runner/sft.sh
+ef21d45de5916b0a929e18fb0c9c17b827a0feb47e84f5a659c4890fca58d05d  /scratch/bche/cs433-pretrain-d14-check-e7eaaba/runner/submit.sh

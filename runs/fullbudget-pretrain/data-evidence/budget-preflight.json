@@ -1,0 +1,18 @@
+{
+  "d12": {
+    "steps": 6977,
+    "flops_per_token": 773851824,
+    "pretrain_positions": 3657957376,
+    "pretrain_flops": 2830716987531853824,
+    "sft_flops_upper_bound": 85201457271275520,
+    "total_flops_upper_bound": 2915918444803129344
+  },
+  "d14": {
+    "steps": 4737,
+    "flops_per_token": 1139543640,
+    "pretrain_positions": 2483552256,
+    "pretrain_flops": 2830116177932451840,
+    "sft_flops_upper_bound": 125464301744947200,
+    "total_flops_upper_bound": 2955580479677399040
+  }
+}

@@ -1,0 +1,9 @@
+subset           n   acc%  calc% fence%  ####%   tok  trunc%  noextr%
+---------------------------------------------------------------------
+arithmetic     200   14.0    0.0    0.0  100.0    98     0.0      0.0
+gsm8k_easy     147   36.1    0.0    0.0  100.0   162     0.0      0.0
+python_math    200   65.0    0.0    0.0    0.0   187     0.0      0.0
+mbpp_easy       91    3.3    0.0    0.0    0.0   150     0.0      0.0
+
+For math-family failures, also worth eyeballing a few by hand:
+  python -c "import json;[print(r['subset'],'|',repr(r['extracted']),'|',r['output'][:200]) for r in map(json.loads,open('/scratch/bche/cs433-fullbudget-pretrain-a5c7c4a/seed-study/d14-seed-1/nanochat/results/d14-seed-1_outputs.jsonl')) if not r['correct'] and r['family']=='math'][:20]"
