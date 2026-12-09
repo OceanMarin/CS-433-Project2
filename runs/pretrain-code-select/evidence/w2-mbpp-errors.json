@@ -1,0 +1,138 @@
+{
+  "W2/t-s1-100.predictions.jsonl": {
+    "Logic": 30,
+    "Syntax": 16,
+    "Runtime": 32,
+    "Signature": 3,
+    "Timeout": 2,
+    "Cap": 2,
+    "Pass": 5,
+    "Name": 1
+  },
+  "W2/t-s1-50.predictions.jsonl": {
+    "Logic": 34,
+    "Runtime": 31,
+    "Signature": 5,
+    "Syntax": 17,
+    "Pass": 3,
+    "Cap": 1
+  },
+  "W2/t-s1-75.predictions.jsonl": {
+    "Syntax": 18,
+    "Runtime": 24,
+    "Logic": 38,
+    "Signature": 5,
+    "Pass": 5,
+    "Cap": 1
+  },
+  "W2/t-s2-100.predictions.jsonl": {
+    "Syntax": 29,
+    "Runtime": 23,
+    "Signature": 2,
+    "Pass": 4,
+    "Logic": 27,
+    "Name": 3,
+    "Cap": 3
+  },
+  "W2/t-s2-50.predictions.jsonl": {
+    "Runtime": 21,
+    "Syntax": 23,
+    "Logic": 35,
+    "Pass": 4,
+    "Name": 4,
+    "Signature": 3,
+    "Cap": 1
+  },
+  "W2/t-s2-75.predictions.jsonl": {
+    "Syntax": 30,
+    "Logic": 25,
+    "Pass": 4,
+    "Runtime": 23,
+    "Cap": 5,
+    "Signature": 3,
+    "Name": 1
+  },
+  "W2/t-s3-100.predictions.jsonl": {
+    "Syntax": 18,
+    "Logic": 34,
+    "Runtime": 24,
+    "Signature": 6,
+    "Pass": 3,
+    "Cap": 4,
+    "Name": 2
+  },
+  "W2/t-s3-50.predictions.jsonl": {
+    "Runtime": 24,
+    "Logic": 36,
+    "Pass": 6,
+    "Syntax": 16,
+    "Signature": 4,
+    "Timeout": 2,
+    "Cap": 3
+  },
+  "W2/t-s3-75.predictions.jsonl": {
+    "Runtime": 25,
+    "Pass": 5,
+    "Logic": 36,
+    "Signature": 5,
+    "Syntax": 16,
+    "Timeout": 2,
+    "Name": 1,
+    "Cap": 1
+  },
+  "W2/t-s4-100.predictions.jsonl": {
+    "Runtime": 21,
+    "Syntax": 21,
+    "Logic": 39,
+    "Cap": 4,
+    "Signature": 4,
+    "Name": 1,
+    "Pass": 1
+  },
+  "W2/t-s4-50.predictions.jsonl": {
+    "Logic": 38,
+    "Runtime": 28,
+    "Syntax": 13,
+    "Timeout": 1,
+    "Cap": 2,
+    "Signature": 6,
+    "Name": 1,
+    "Pass": 2
+  },
+  "W2/t-s4-75.predictions.jsonl": {
+    "Logic": 39,
+    "Syntax": 18,
+    "Runtime": 24,
+    "Signature": 3,
+    "Pass": 2,
+    "Cap": 4,
+    "Name": 1
+  },
+  "W2/t-s42-100.predictions.jsonl": {
+    "Runtime": 23,
+    "Logic": 36,
+    "Pass": 3,
+    "Syntax": 25,
+    "Cap": 1,
+    "Signature": 3
+  },
+  "W2/t-s42-50.predictions.jsonl": {
+    "Logic": 33,
+    "Runtime": 26,
+    "Pass": 7,
+    "Syntax": 16,
+    "Cap": 4,
+    "Signature": 2,
+    "Name": 1,
+    "Timeout": 2
+  },
+  "W2/t-s42-75.predictions.jsonl": {
+    "Syntax": 20,
+    "Logic": 36,
+    "Runtime": 26,
+    "Pass": 5,
+    "Signature": 1,
+    "Name": 1,
+    "Cap": 2
+  }
+}

@@ -1,0 +1,4 @@
+JobID|JobName|State|ExitCode|Submit|Start|End|Elapsed|NodeList|AllocTRES
+5237066|w29-doc-pair|PENDING|0:0|2026-12-08T15:44:23|Unknown|Unknown|00:00:00|None assigned|
+5237068_[0-5%3]|w29-doc-sft|PENDING|0:0|2026-12-08T15:44:24|Unknown|Unknown|00:00:00|None assigned|
+5238751_[6-8%3]|w29b-pack-sft|PENDING|0:0|2026-12-08T17:52:03|Unknown|Unknown|00:00:00|None assigned|

@@ -1,0 +1,516 @@
+{
+  "calculator": {
+    "files": {
+      "gsm8k/train": {
+        "counts": {
+          "rows": 7100,
+          "tool_rows": 7009,
+          "exact": 16528,
+          "parity_tool_rows": 2964,
+          "numeric formatting": 5991,
+          "numeric difference": 35
+        },
+        "operations": {
+          "Mult": {
+            "exact": 6807,
+            "numeric formatting": 1369,
+            "numeric difference": 15
+          },
+          "Add": {
+            "exact": 5347,
+            "numeric formatting": 189
+          },
+          "Div": {
+            "numeric formatting": 3252,
+            "exact": 66,
+            "numeric difference": 3
+          },
+          "Sub": {
+            "exact": 3791,
+            "numeric formatting": 106,
+            "numeric difference": 9
+          },
+          "Div+Mult": {
+            "numeric formatting": 1029,
+            "numeric difference": 6,
+            "exact": 11
+          },
+          "other": {
+            "exact": 336,
+            "numeric formatting": 2
+          },
+          "Add+Sub": {
+            "exact": 44
+          },
+          "Add+Div+Mult": {
+            "numeric formatting": 6
+          },
+          "Mult+Sub": {
+            "exact": 25,
+            "numeric formatting": 1,
+            "numeric difference": 1
+          },
+          "Add+Div": {
+            "numeric difference": 1,
+            "numeric formatting": 22
+          },
+          "Add+Mult": {
+            "exact": 99,
+            "numeric formatting": 2
+          },
+          "Div+Sub": {
+            "numeric formatting": 10
+          },
+          "FloorDiv": {
+            "exact": 2
+          },
+          "Div+Mult+Sub": {
+            "numeric formatting": 3
+          }
+        },
+        "classes": {
+          "entire output in 193 IDs": {
+            "exact": 13813,
+            "numeric formatting": 5020,
+            "numeric difference": 24
+          },
+          "abs >= 1e6": {
+            "exact": 27,
+            "numeric formatting": 9
+          },
+          "negative": {
+            "exact": 5,
+            "numeric formatting": 2
+          }
+        }
+      },
+      "gsm8k/val": {
+        "counts": {
+          "rows": 373,
+          "tool_rows": 369,
+          "numeric formatting": 316,
+          "exact": 840,
+          "parity_tool_rows": 154,
+          "numeric difference": 6
+        },
+        "operations": {
+          "Div+Mult": {
+            "numeric formatting": 49,
+            "exact": 2
+          },
+          "Add": {
+            "exact": 253,
+            "numeric formatting": 14,
+            "numeric difference": 3
+          },
+          "Mult": {
+            "exact": 360,
+            "numeric formatting": 82,
+            "numeric difference": 2
+          },
+          "other": {
+            "exact": 19
+          },
+          "Div": {
+            "numeric formatting": 164,
+            "exact": 3
+          },
+          "Sub": {
+            "exact": 195,
+            "numeric formatting": 4,
+            "numeric difference": 1
+          },
+          "Add+Div": {
+            "numeric formatting": 2
+          },
+          "Add+Mult": {
+            "exact": 4
+          },
+          "Mult+Sub": {
+            "exact": 1
+          },
+          "Add+Sub": {
+            "exact": 3
+          },
+          "Add+Div+Mult": {
+            "numeric formatting": 1
+          }
+        },
+        "classes": {
+          "entire output in 193 IDs": {
+            "numeric formatting": 263,
+            "exact": 701,
+            "numeric difference": 5
+          }
+        }
+      },
+      "magicoder_broad/train": {
+        "counts": {
+          "rows": 613
+        },
+        "operations": {},
+        "classes": {}
+      },
+      "magicoder_broad/val": {
+        "counts": {
+          "rows": 32
+        },
+        "operations": {},
+        "classes": {}
+      },
+      "mbpp/train": {
+        "counts": {
+          "rows": 446
+        },
+        "operations": {},
+        "classes": {}
+      },
+      "mbpp/val": {
+        "counts": {
+          "rows": 23
+        },
+        "operations": {},
+        "classes": {}
+      },
+      "metamathqa/train": {
+        "counts": {
+          "rows": 233209
+        },
+        "operations": {},
+        "classes": {}
+      },
+      "metamathqa/val": {
+        "counts": {
+          "rows": 500
+        },
+        "operations": {},
+        "classes": {}
+      },
+      "tinygsm/train": {
+        "counts": {
+          "rows": 300000
+        },
+        "operations": {},
+        "classes": {}
+      },
+      "tinygsm/val": {
+        "counts": {
+          "rows": 500
+        },
+        "operations": {},
+        "classes": {}
+      }
+    },
+    "examples": {
+      "exact": [
+        [
+          "13*2",
+          "26",
+          "26"
+        ],
+        [
+          "26+14",
+          "40",
+          "40"
+        ],
+        [
+          "40*10",
+          "400",
+          "400"
+        ],
+        [
+          "6*20",
+          "120",
+          "120"
+        ]
+      ],
+      "numeric formatting": [
+        [
+          "12/2",
+          "6.0",
+          "6"
+        ],
+        [
+          "4900/700",
+          "7.0",
+          "7"
+        ],
+        [
+          "10000/8",
+          "1250.0",
+          "1250"
+        ],
+        [
+          "1250/250",
+          "5.0",
+          "5"
+        ]
+      ],
+      "numeric difference": [
+        [
+          "3.5/100*200",
+          "7.000000000000001",
+          "7"
+        ],
+        [
+          "80-78.2",
+          "1.7999999999999972",
+          "1.8"
+        ],
+        [
+          "107*5.60",
+          "599.1999999999999",
+          "599.20"
+        ],
+        [
+          "2+2+2+1/3+1/3+1/3",
+          "6.999999999999999",
+          "7"
+        ]
+      ]
+    },
+    "solver_replays": 20,
+    "edge": [
+      [
+        "1/0",
+        null
+      ],
+      [
+        "",
+        null
+      ],
+      [
+        "2**4",
+        null
+      ],
+      [
+        "1000000*1000000",
+        "1000000000000"
+      ],
+      [
+        "1,000-1",
+        "999"
+      ],
+      [
+        "-1/2",
+        "-0.5"
+      ],
+      [
+        "2/1",
+        "2.0"
+      ],
+      [
+        "2/3",
+        "0.6666666666666666"
+      ]
+    ]
+  },
+  "lengths": {
+    "arithmetic": {
+      "count": 600,
+      "prompt_max": 16,
+      "total_max": 526,
+      "prompt_gt192": 0,
+      "le192": 594,
+      "le192_correct": 331,
+      "gt384": 5,
+      "gt384_correct": 0,
+      "193\u2013256": 1,
+      "193\u2013256_correct": 0
+    },
+    "arithmetic/s1": {
+      "count": 200,
+      "prompt_max": 16,
+      "total_max": 526,
+      "prompt_gt192": 0,
+      "le192": 197,
+      "le192_correct": 113,
+      "gt384": 2,
+      "gt384_correct": 0,
+      "193\u2013256": 1,
+      "193\u2013256_correct": 0
+    },
+    "gsm8k_easy": {
+      "count": 441,
+      "prompt_max": 136,
+      "total_max": 588,
+      "prompt_gt192": 0,
+      "le192": 359,
+      "le192_correct": 151,
+      "193\u2013256": 57,
+      "193\u2013256_correct": 3,
+      "257\u2013384": 14,
+      "257\u2013384_correct": 0,
+      "gt384": 11,
+      "gt384_correct": 0
+    },
+    "gsm8k_easy/s1": {
+      "count": 147,
+      "prompt_max": 136,
+      "total_max": 588,
+      "prompt_gt192": 0,
+      "le192": 118,
+      "le192_correct": 50,
+      "193\u2013256": 17,
+      "193\u2013256_correct": 1,
+      "257\u2013384": 8,
+      "257\u2013384_correct": 0,
+      "gt384": 4,
+      "gt384_correct": 0
+    },
+    "python_math": {
+      "count": 600,
+      "prompt_max": 80,
+      "total_max": 572,
+      "prompt_gt192": 0,
+      "le192": 437,
+      "le192_correct": 303,
+      "193\u2013256": 155,
+      "193\u2013256_correct": 75,
+      "gt384": 6,
+      "gt384_correct": 0,
+      "257\u2013384": 2,
+      "257\u2013384_correct": 0
+    },
+    "python_math/s1": {
+      "count": 200,
+      "prompt_max": 80,
+      "total_max": 571,
+      "prompt_gt192": 0,
+      "le192": 145,
+      "le192_correct": 102,
+      "193\u2013256": 54,
+      "193\u2013256_correct": 27,
+      "gt384": 1,
+      "gt384_correct": 0
+    },
+    "mbpp_easy": {
+      "count": 273,
+      "prompt_max": 290,
+      "total_max": 802,
+      "prompt_gt192": 3,
+      "le192": 235,
+      "le192_correct": 13,
+      "193\u2013256": 19,
+      "193\u2013256_correct": 1,
+      "gt384": 16,
+      "gt384_correct": 0,
+      "257\u2013384": 3,
+      "257\u2013384_correct": 0
+    },
+    "mbpp_easy/s1": {
+      "count": 91,
+      "prompt_max": 290,
+      "total_max": 552,
+      "prompt_gt192": 1,
+      "le192": 80,
+      "le192_correct": 5,
+      "193\u2013256": 8,
+      "193\u2013256_correct": 0,
+      "gt384": 2,
+      "gt384_correct": 0,
+      "257\u2013384": 1,
+      "257\u2013384_correct": 0
+    },
+    "arithmetic/s2": {
+      "count": 200,
+      "prompt_max": 16,
+      "total_max": 524,
+      "prompt_gt192": 0,
+      "le192": 198,
+      "le192_correct": 111,
+      "gt384": 2,
+      "gt384_correct": 0
+    },
+    "gsm8k_easy/s2": {
+      "count": 147,
+      "prompt_max": 136,
+      "total_max": 576,
+      "prompt_gt192": 0,
+      "le192": 118,
+      "le192_correct": 46,
+      "193\u2013256": 22,
+      "193\u2013256_correct": 2,
+      "gt384": 5,
+      "gt384_correct": 0,
+      "257\u2013384": 2,
+      "257\u2013384_correct": 0
+    },
+    "python_math/s2": {
+      "count": 200,
+      "prompt_max": 80,
+      "total_max": 572,
+      "prompt_gt192": 0,
+      "257\u2013384": 2,
+      "257\u2013384_correct": 0,
+      "le192": 145,
+      "le192_correct": 101,
+      "193\u2013256": 49,
+      "193\u2013256_correct": 21,
+      "gt384": 4,
+      "gt384_correct": 0
+    },
+    "mbpp_easy/s2": {
+      "count": 91,
+      "prompt_max": 290,
+      "total_max": 802,
+      "prompt_gt192": 1,
+      "le192": 72,
+      "le192_correct": 4,
+      "193\u2013256": 6,
+      "193\u2013256_correct": 0,
+      "gt384": 11,
+      "gt384_correct": 0,
+      "257\u2013384": 2,
+      "257\u2013384_correct": 0
+    },
+    "arithmetic/s42": {
+      "count": 200,
+      "prompt_max": 16,
+      "total_max": 524,
+      "prompt_gt192": 0,
+      "le192": 199,
+      "le192_correct": 107,
+      "gt384": 1,
+      "gt384_correct": 0
+    },
+    "gsm8k_easy/s42": {
+      "count": 147,
+      "prompt_max": 136,
+      "total_max": 588,
+      "prompt_gt192": 0,
+      "le192": 123,
+      "le192_correct": 55,
+      "193\u2013256": 18,
+      "193\u2013256_correct": 0,
+      "257\u2013384": 4,
+      "257\u2013384_correct": 0,
+      "gt384": 2,
+      "gt384_correct": 0
+    },
+    "python_math/s42": {
+      "count": 200,
+      "prompt_max": 80,
+      "total_max": 558,
+      "prompt_gt192": 0,
+      "le192": 147,
+      "le192_correct": 100,
+      "193\u2013256": 52,
+      "193\u2013256_correct": 27,
+      "gt384": 1,
+      "gt384_correct": 0
+    },
+    "mbpp_easy/s42": {
+      "count": 91,
+      "prompt_max": 290,
+      "total_max": 802,
+      "prompt_gt192": 1,
+      "le192": 83,
+      "le192_correct": 4,
+      "193\u2013256": 5,
+      "193\u2013256_correct": 1,
+      "gt384": 3,
+      "gt384_correct": 0
+    }
+  }
+}

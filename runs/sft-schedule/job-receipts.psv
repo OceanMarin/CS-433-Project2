@@ -1,0 +1,16 @@
+JobID|JobName|State|ExitCode|Elapsed|Timelimit|NodeList|AllocTRES
+5229699_0|sft-schedule|COMPLETED|0:0|00:02:53|01:30:00|kl009|billing=2141,cpu=8,energy=429245,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229699_1|sft-schedule|COMPLETED|0:0|00:02:38|01:30:00|kl009|billing=2141,cpu=8,energy=392659,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229699_2|sft-schedule|COMPLETED|0:0|00:03:13|01:30:00|kl002|billing=2141,cpu=8,energy=584334,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229699_3|sft-schedule|COMPLETED|0:0|00:27:42|00:45:00|kl006|billing=2141,cpu=8,energy=4208601,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229699_4|sft-schedule|COMPLETED|0:0|00:27:23|00:45:00|kl011|billing=2141,cpu=8,energy=4416999,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229699_5|sft-schedule|COMPLETED|0:0|00:27:31|00:45:00|kl020|billing=2141,cpu=8,energy=4418578,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229699_6|sft-schedule|COMPLETED|0:0|00:33:23|00:45:00|kl006|billing=2141,cpu=8,energy=4978565,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229699_7|sft-schedule|COMPLETED|0:0|00:31:55|00:45:00|kl011|billing=2141,cpu=8,energy=5028040,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229699_8|sft-schedule|COMPLETED|0:0|00:33:02|00:45:00|kl002|billing=2141,cpu=8,energy=6057711,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229699_9|sft-schedule|COMPLETED|0:0|00:26:38|00:45:00|kl006|billing=2141,cpu=8,energy=3946679,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229699_10|sft-schedule|COMPLETED|0:0|00:26:36|00:45:00|kl011|billing=2141,cpu=8,energy=4093507,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229699_11|sft-schedule|COMPLETED|0:0|00:26:16|00:45:00|kl020|billing=2141,cpu=8,energy=4068334,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229699_12|sft-schedule|COMPLETED|0:0|00:26:12|00:45:00|kl011|billing=2141,cpu=8,energy=4047584,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229699_13|sft-schedule|COMPLETED|0:0|00:26:20|00:45:00|kl006|billing=2141,cpu=8,energy=4009366,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229699_14|sft-schedule|COMPLETED|0:0|00:26:23|00:45:00|kl002|billing=2141,cpu=8,energy=4718441,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1

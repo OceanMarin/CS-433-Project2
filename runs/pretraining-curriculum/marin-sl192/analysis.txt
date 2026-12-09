@@ -1,0 +1,9 @@
+subset           n   acc%  calc% fence%  ####%   tok  trunc%  noextr%
+---------------------------------------------------------------------
+arithmetic     200   10.0    0.0    0.0   99.0   153     0.0      1.0
+gsm8k_easy     147   30.6    0.0    0.0  100.0   156     0.0      0.0
+python_math    200   58.5    0.0    0.0    0.0   186     0.0      0.0
+mbpp_easy       91    2.2    0.0    0.0    0.0   246     0.0      0.0
+
+For math-family failures, also worth eyeballing a few by hand:
+  python -c "import json;[print(r['subset'],'|',repr(r['extracted']),'|',r['output'][:200]) for r in map(json.loads,open('/scratch/bche/cs433-marin-integration-9796ab9/curriculum-front/nanochat/results/curriculum-front_outputs.jsonl')) if not r['correct'] and r['family']=='math'][:20]"

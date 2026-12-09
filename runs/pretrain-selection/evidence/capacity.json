@@ -1,0 +1,34 @@
+{
+  "rule": {
+    "counts": {
+      "raw": 10436294,
+      "empty": 0,
+      "filtered": 7826906,
+      "duplicates": 7205,
+      "contaminated": 0,
+      "train": 2600183,
+      "val": 2000
+    },
+    "fingerprint": "8a8bf3e246f7e8d4997b7937df36b57c2e32dbcf76eefe683d873e4579ea1193",
+    "bpe_tokens_with_bos": 2494297217,
+    "capped_positions_at_1025": 1764321588,
+    "data_flops": 0.0,
+    "protected_matches": 0
+  },
+  "model": {
+    "counts": {
+      "raw": 10436294,
+      "empty": 0,
+      "filtered": 7828510,
+      "duplicates": 5598,
+      "contaminated": 0,
+      "train": 2600186,
+      "val": 2000
+    },
+    "fingerprint": "36f7125bc7ed57b7a7541551c0a3a48b76530e6818cd29f7d7e8e20cb8774da4",
+    "bpe_tokens_with_bos": 1843692755,
+    "capped_positions_at_1025": 1168898868,
+    "data_flops": 6704612265.0,
+    "protected_matches": 0
+  }
+}

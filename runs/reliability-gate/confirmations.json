@@ -1,0 +1,26 @@
+{
+  "sft_only": true,
+  "sft_root": "/scratch/bche/cs433-reliability-gate-w34-157b9025",
+  "sft_job": "5240236",
+  "sft_recovery_job": "5243546",
+  "w28_job": "5237043",
+  "w25_job": "5237033",
+  "stacked_rl": {
+    "root": "/scratch/bche/cs433-reliability-gate-stacked-157b9025",
+    "job": "5240271",
+    "recovery_job": "5243549"
+  },
+  "stacked_sft": {
+    "root": "/scratch/bche/cs433-reliability-gate-stacked-157b9025",
+    "job": "5243558"
+  },
+  "pretraining": {
+    "W21/0/60/40": {
+      "root": "/scratch/bche/cs433-reliability-gate-w21-57379f4d",
+      "jobs": "Control 5241048 / 5241049, anneal 5241050 / 5241051",
+      "arm": "0/60/40",
+      "control": "20/40/40 control",
+      "screen_override": "Consistent gain across W21 tails and independent W11 d12 evidence"
+    }
+  }
+}

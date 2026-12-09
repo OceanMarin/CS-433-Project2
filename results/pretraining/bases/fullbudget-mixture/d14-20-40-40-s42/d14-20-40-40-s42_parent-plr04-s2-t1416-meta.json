@@ -1,0 +1,99 @@
+{
+  "step": 1416,
+  "val_bpb": 0.1825750505486217,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 14,
+    "n_head": 7,
+    "n_kv_head": 7,
+    "n_embd": 896,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "dummy",
+    "device_type": "",
+    "source": "base",
+    "model_tag": "d14",
+    "model_step": 4737,
+    "output_tag": "p-parent-s2",
+    "load_optimizer": 0,
+    "num_iterations": 2220,
+    "max_seq_len": 192,
+    "device_batch_size": 32,
+    "batch_size": 512,
+    "embedding_lr": null,
+    "unembedding_lr": null,
+    "matrix_lr": null,
+    "init_lr_frac": 0.4,
+    "warmup_ratio": 0.0,
+    "warmdown_ratio": 0.5,
+    "final_lr_frac": 0.0,
+    "eval_every": 200,
+    "eval_tokens": 5242880,
+    "val_every": -1,
+    "val_max_problems": 400,
+    "val_suite": "data/val",
+    "save_every": -1,
+    "mixture": "gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1",
+    "stop_after": 1416
+  },
+  "consumed_assistant_targets": {
+    "tinygsm": 56583381,
+    "metamathqa": 20664498,
+    "gsm8k": 4042011,
+    "mbpp": 475304
+  },
+  "max_seq_len": 192,
+  "device_batch_size": 32,
+  "batch_size": 512,
+  "total_batch_size": 98304,
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "5f1be83b063645f6b727eea89ee88c0c",
+        "stage": "base_train",
+        "flops": 2.830116177932452e+18,
+        "finished_at": "2026-12-07T23:10:23+00:00",
+        "run": "dummy",
+        "model_tag": "d14",
+        "step": 4737,
+        "tokens": 2483552256,
+        "mixture": {
+          "fineweb": 0.2,
+          "finemath_fullbudget": 0.4,
+          "codeparrot_fullbudget": 0.4
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath_fullbudget": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27",
+            "codeparrot_fullbudget": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71"
+          }
+        }
+      },
+      {
+        "uid": "af726b09d0304daea8e9229a8a945b60",
+        "stage": "sft",
+        "flops": 1.5862272434896896e+17,
+        "finished_at": "2026-12-08T00:55:05+00:00",
+        "run": "dummy",
+        "model_tag": "p-parent-s2",
+        "step": 1416,
+        "tokens": 139198464,
+        "mixture": "gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1",
+        "parent": "base:d14:4737",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98",
+            "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579"
+          }
+        }
+      }
+    ],
+    "train_flops": 2.988738902281421e+18
+  }
+}

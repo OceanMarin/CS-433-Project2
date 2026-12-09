@@ -1,0 +1,20 @@
+{
+  "pretrain": {
+    "codeparrot_w18_selected": {
+      "registry": "codeparrot",
+      "num_shards": 8,
+      "filter": "code_selection:selected",
+      "val_docs": 2000,
+      "data_flops": 0,
+      "notes": "W18 score >= 6; whole-file selection from one catalog stream; benchmark and normalized holdout exclusions."
+    },
+    "codeparrot_w18_unfiltered": {
+      "registry": "codeparrot",
+      "num_shards": 8,
+      "filter": "code_selection:clean_unfiltered",
+      "val_docs": 2000,
+      "data_flops": 0,
+      "notes": "W2 catalog shard count in one stream; benchmark and normalized holdout exclusions."
+    }
+  }
+}

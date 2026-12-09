@@ -1,0 +1,129 @@
+{
+  "inputs": [
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/0.parquet",
+      "sha256": null,
+      "raw": 1048581,
+      "eligible": 1046580,
+      "protected": 2001,
+      "catalog_tokens": 724974245,
+      "active_features": 330654638
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/1.parquet",
+      "sha256": null,
+      "raw": 1046615,
+      "eligible": 1046614,
+      "protected": 1,
+      "catalog_tokens": 726324022,
+      "active_features": 331003703
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/2.parquet",
+      "sha256": null,
+      "raw": 1046629,
+      "eligible": 1046629,
+      "protected": 0,
+      "catalog_tokens": 726431531,
+      "active_features": 331010915
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/3.parquet",
+      "sha256": null,
+      "raw": 1046605,
+      "eligible": 1046603,
+      "protected": 2,
+      "catalog_tokens": 726111049,
+      "active_features": 330890648
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/4.parquet",
+      "sha256": null,
+      "raw": 1040616,
+      "eligible": 1040614,
+      "protected": 2,
+      "catalog_tokens": 727122669,
+      "active_features": 328891327
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/5.parquet",
+      "sha256": null,
+      "raw": 1046658,
+      "eligible": 1046658,
+      "protected": 0,
+      "catalog_tokens": 726713482,
+      "active_features": 330895650
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/6.parquet",
+      "sha256": null,
+      "raw": 1043663,
+      "eligible": 1043662,
+      "protected": 1,
+      "catalog_tokens": 727514299,
+      "active_features": 329683468
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/7.parquet",
+      "sha256": null,
+      "raw": 1043647,
+      "eligible": 1043644,
+      "protected": 3,
+      "catalog_tokens": 728524411,
+      "active_features": 329536029
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/8.parquet",
+      "sha256": null,
+      "raw": 1034640,
+      "eligible": 1034639,
+      "protected": 1,
+      "catalog_tokens": 729011064,
+      "active_features": 327340025
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/9.parquet",
+      "sha256": null,
+      "raw": 1038640,
+      "eligible": 1038638,
+      "protected": 2,
+      "catalog_tokens": 728623424,
+      "active_features": 328876558
+    }
+  ],
+  "unique_eligible": 10408792,
+  "fit": {
+    "examples_by_source": {
+      "fineweb": 16000,
+      "finemath_fullbudget": 8000,
+      "codeparrot_fullbudget": 8000
+    },
+    "epochs": 3,
+    "active_features_touched": 28341927,
+    "fit_flops_estimate": 86177781
+  },
+  "protected_keys_by_source": {
+    "fineweb": 2000,
+    "finemath_fullbudget": 2000,
+    "codeparrot_fullbudget": 2000
+  },
+  "unique_kept_per_arm": 2602198,
+  "arms": {
+    "rule": {
+      "unique_docs": 2602198,
+      "threshold": 1.3372232913970945,
+      "catalog_tokens": 2508676399,
+      "membership_sha256": "0cac50f3388a4d11dfad8762a1a22fedd72ab435c61dd687e0bdeb2d50a524fe",
+      "data_flops": 0
+    },
+    "model": {
+      "unique_docs": 2602198,
+      "threshold": -2.2501259656251293,
+      "catalog_tokens": 1814089373,
+      "membership_sha256": "034f5a1b3ef5d52c9a031a2fb2276f4184269180986bcb47f2afefdbba2ff51f",
+      "data_flops": 6704612265
+    }
+  },
+  "scoring_flops_estimate": 6618434484,
+  "selected_overlap_docs": 411556
+}

@@ -1,0 +1,46 @@
+{
+  "model": "base:d12:6977",
+  "step": 6977,
+  "world_size": 4,
+  "device_batch_size": 8,
+  "seq_len": 1024,
+  "positions_per_domain": 10485760,
+  "domains": {
+    "fineweb": {
+      "bpb": 1.0371035864245748,
+      "positions_sha256_by_rank": [
+        "f27ad4388c976a8a0c457e6787df67f590de2eab042259feb4a43470d65f1146",
+        "a5f1a48666d7282aca5c4d1b164c8fcf5f40bc2ce812eab3361b33b1a242f48a",
+        "4cd3e4643f851c51c8c2babb0dfe218c9f15ca313660794c1e19862089e05161",
+        "9af6dd848d4b7ba8c6b919e8afd44d511a69350055bf04e682cc7529afb441e8"
+      ],
+      "val_sha256": {
+        "part_00000.parquet": "883610cf960423884bcb3ffbe7e17917247ba948670a886bb95cbe4e308afc25"
+      }
+    },
+    "finemath_fullbudget": {
+      "bpb": 0.6880121175236418,
+      "positions_sha256_by_rank": [
+        "7c36f41d98e40c8cd30e11aa62f01fbca7f04092705bcc634207be897106558b",
+        "3e8dfcb2ef1113f852b1db34950be6014f211b14f646a0f82a85500a0ef86105",
+        "5cdcb73742b56b217244ae0e6f13f171b5adc21b6658b3112338b923cc2882bd",
+        "ad17692098cf3571df4014a2ad03c7e3253beca1cc51edfc45677cda50a91786"
+      ],
+      "val_sha256": {
+        "part_00000.parquet": "16d5bd0f9bbc2331c12cdb1affcb24c6eeb9140460e1eb231ede0d2593b7000c"
+      }
+    },
+    "codeparrot_fullbudget": {
+      "bpb": 0.46312230712704716,
+      "positions_sha256_by_rank": [
+        "8c55a7d7f1bf72a2785c970f24c6de152075ea289e5cc3c77cdc76fb1956c393",
+        "173928e56b442018996760378175fb29493486081a46d0c7e1f2008b52c2ca2f",
+        "ecc26c0a906bdd571596a66e65594a1709fcd51fb58d4ac67b3ecf75c9a2eac1",
+        "8bda031eecc3cf0beba6b906bbf235e12c32f530f097f73e5e79a969383ea4cd"
+      ],
+      "val_sha256": {
+        "part_00000.parquet": "921c97f792ba615ce1c9811b25f04f5a9144dceec2726d43d88b948973874bc9"
+      }
+    }
+  }
+}

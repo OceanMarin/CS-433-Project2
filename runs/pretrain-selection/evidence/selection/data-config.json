@@ -1,0 +1,45 @@
+{
+  "pretrain": {
+    "fineweb": {
+      "registry": "fineweb",
+      "num_shards": 4
+    },
+    "finemath_fullbudget": {
+      "registry": "finemath",
+      "num_shards": 10
+    },
+    "codeparrot_fullbudget": {
+      "registry": "codeparrot",
+      "num_shards": 8
+    },
+    "fineweb_selection_rule": {
+      "registry": "fineweb",
+      "num_shards": 10,
+      "filter": "selection_filters:keep_rule",
+      "data_flops": 0,
+      "notes": "Top quarter of eligible unique FineWeb texts by the frozen English, length and domain rules."
+    },
+    "fineweb_selection_model": {
+      "registry": "fineweb",
+      "num_shards": 10,
+      "filter": "selection_filters:keep_model",
+      "notes": "Top quarter of eligible unique FineWeb texts scored by scratch-trained sparse n-gram logistic regression. The runner inserts measured data_flops before invoking prepare_data.",
+      "data_flops": 6704612265
+    }
+  },
+  "sft": {
+    "gsm8k": {
+      "registry": "gsm8k"
+    },
+    "mbpp": {
+      "registry": "mbpp"
+    },
+    "tinygsm": {
+      "registry": "tinygsm",
+      "max_docs": 300000
+    },
+    "metamathqa": {
+      "registry": "metamathqa"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5  scripts/chat_sft.py
+64d3586e44c0359567092f17886f46c3a2cb32216da6aef93fc4e7e4f3b06911  scripts/evaluate.py
+5720273a0da2e736f9a32362e537a78f2acd71e3fb10def4acdb7c1d47d89c60  solvers/default.py
+7af55c81a94b3f0a256947170dcc3f3b79084e911a036256a2a20a769560abd9  /scratch/bche/cs433-sft-calculator-9796ab9/runner/trainer.py
+8824c1ed60e17faf8404e5613ea42308a9c44f6ceb33248bc47cae55eaadf5a2  /scratch/bche/cs433-sft-calculator-9796ab9/runner/capture.py
+bd65854f2e500e1712801385f09b924f7b65f8453b04faf89b5ca6b9a224de01  /scratch/bche/cs433-sft-calculator-9796ab9/runner/report.py

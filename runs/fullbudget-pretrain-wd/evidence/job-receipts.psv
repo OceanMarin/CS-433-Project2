@@ -1,0 +1,6 @@
+JobID|State|ExitCode|Elapsed|NodeList|AllocTRES
+5230906|COMPLETED|0:0|01:57:55|kl017|billing=8564,cpu=32,energy=21181732,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1
+5230907_0|COMPLETED|0:0|00:14:37|kl007|billing=2141,cpu=8,energy=2359922,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5230907_1|COMPLETED|0:0|00:15:09|kl008|billing=2141,cpu=8,energy=2453511,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5230907_2|COMPLETED|0:0|00:15:04|kl012|billing=2141,cpu=8,energy=2508292,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5230907_3|COMPLETED|0:0|00:01:18|kl012|billing=2141,cpu=8,energy=242241,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1

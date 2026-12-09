@@ -1,0 +1,142 @@
+[
+  {
+    "sha256": "000071de719d7abc24b218997c7c9126d0873f909d44353cc934e2f1962a0d72",
+    "score": 7,
+    "tokens_with_bos": 1106,
+    "lines": 93,
+    "excerpt": "#!/usr/bin/env python\n# -*- encoding: utf-8 -*-\n\n#  Licensed to the Apache Software Foundation (ASF) under one\n#  or more contributor license agreements.  See the NOTICE file\n#  distributed with this work for additional information\n#  regarding copyright ownership.  The ASF licenses this file\n#  to you under the Apache License, Version 2.0 (the\n#  \"License\"); you may not use this file except in compliance\n#  with the License.  You may obtain a copy of the License at\n#\n#    http://www.apache.org/licenses/LICENSE-2.0\n#\n#  Unless required by applicable law or agreed to in writing,"
+  },
+  {
+    "sha256": "0001b88f812d4ad96408b983a304074b72c9792e3fe00fe5d2ea71617a890f2d",
+    "score": 7,
+    "tokens_with_bos": 1867,
+    "lines": 169,
+    "excerpt": "# Copyright 2010 Jacob Kaplan-Moss\n# Copyright 2011 Nebula, Inc.\n\"\"\"\nException definitions.\n\"\"\"\n\n\nclass CommandError(Exception):\n    pass\n\n\nclass ValidationError(Exception):\n    pass\n"
+  },
+  {
+    "sha256": "00059f437c47054f407228e2aa1cdf68b70290723c6027a1e8012b92a488641e",
+    "score": 7,
+    "tokens_with_bos": 567,
+    "lines": 43,
+    "excerpt": "# vim: ft=python fileencoding=utf-8 sts=4 sw=4 et:\n\n# Copyright 2015-2016 Florian Bruhin (The Compiler) <mail@qutebrowser.org>\n#\n# This file is part of qutebrowser.\n#\n# qutebrowser is free software: you can redistribute it and/or modify\n# it under the terms of the GNU General Public License as published by\n# the Free Software Foundation, either version 3 of the License, or\n# (at your option) any later version.\n#\n# qutebrowser is distributed in the hope that it will be useful,\n# but WITHOUT ANY WARRANTY; without even the implied warranty of\n# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the"
+  },
+  {
+    "sha256": "00065946242fd9bd0b431e4cef29bc224bd7e6c872b7f013f36d4a3dc0bd1ff8",
+    "score": 9,
+    "tokens_with_bos": 629,
+    "lines": 43,
+    "excerpt": "\"\"\"SCons.Tool.Packaging.tarbz2\n\nThe tarbz2 SRC packager.\n\"\"\"\n\n#\n# Copyright (c) 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013 The SCons Foundation\n# \n# Permission is hereby granted, free of charge, to any person obtaining\n# a copy of this software and associated documentation files (the\n# \"Software\"), to deal in the Software without restriction, including\n# without limitation the rights to use, copy, modify, merge, publish,\n# distribute, sublicense, and/or sell copies of the Software, and to\n# permit persons to whom the Software is furnished to do so, subject to"
+  },
+  {
+    "sha256": "000bd603807b84594957c993e80d0b9de715efb1de974d8d620f6a96351bad5f",
+    "score": 7,
+    "tokens_with_bos": 1046,
+    "lines": 78,
+    "excerpt": "# coding=utf-8\nfrom __future__ import with_statement\n\nimport sys\nimport os\n\nfrom catsup.logger import logger\nfrom catsup.options import g\nfrom catsup.utils import ObjectDict\n\n\ndef read_theme(path):\n    \"\"\"\n    :param path: path for the theme."
+  },
+  {
+    "sha256": "000c78a457aeac49fa203967bb7c8fb9f771327db3327d32556e419d77741a9f",
+    "score": 9,
+    "tokens_with_bos": 1109,
+    "lines": 67,
+    "excerpt": "# Copyright (c) 2012 Rackspace Hosting\n#\n#    Licensed under the Apache License, Version 2.0 (the \"License\"); you may\n#    not use this file except in compliance with the License. You may obtain\n#    a copy of the License at\n#\n#         http://www.apache.org/licenses/LICENSE-2.0\n#\n#    Unless required by applicable law or agreed to in writing, software\n#    distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT\n#    WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the\n#    License for the specific language governing permissions and limitations\n#    under the License.\n"
+  },
+  {
+    "sha256": "000d2b9fbb26a4b1d9d68fd2c1a8c73fff10e9004bc2ff8130a9e479d15dae64",
+    "score": 7,
+    "tokens_with_bos": 537,
+    "lines": 57,
+    "excerpt": "import platform, sys\n\n\nif platform.system() == 'Windows':  # pragma: no cover\n    WIN = True\nelse:\n    WIN = False\n\n# True if we are running on Python 2.\nPY2 = sys.version_info[0] == 2\n\n\nif not PY2:  # pragma: no cover\n    from urllib.parse import quote, unquote"
+  },
+  {
+    "sha256": "000de5c15229043ddfc675336239e68bf889955963a22850dbd746145b3bb4dd",
+    "score": 8,
+    "tokens_with_bos": 669,
+    "lines": 56,
+    "excerpt": "# -*- coding: utf-8 -*-\n\n# Adadpted from here: http://acdx.net/calculating-the-flesch-kincaid-level-in-python/\n# See here for details: http://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_test\n\nfrom __future__ import division\nimport re\n\n\ndef mean(seq):\n    return sum(seq) / len(seq)\n\n\ndef syllables(word):"
+  },
+  {
+    "sha256": "000f0384f426776341e6c3af98ac360dd03c2adb6ef224c62071957d325fda2f",
+    "score": 9,
+    "tokens_with_bos": 1513,
+    "lines": 128,
+    "excerpt": "#\n#  Copyright (C) 2017, 2020  Smithsonian Astrophysical Observatory\n#\n#\n#  This program is free software; you can redistribute it and/or modify\n#  it under the terms of the GNU General Public License as published by\n#  the Free Software Foundation; either version 3 of the License, or\n#  (at your option) any later version.\n#\n#  This program is distributed in the hope that it will be useful,\n#  but WITHOUT ANY WARRANTY; without even the implied warranty of\n#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n#  GNU General Public License for more details.\n#"
+  },
+  {
+    "sha256": "000fd7d45077231b5eb412dc9116857cf00457bf87532015492f13e35d871ffa",
+    "score": 7,
+    "tokens_with_bos": 1067,
+    "lines": 88,
+    "excerpt": "# featureExtractors.py\n# --------------------\n# Licensing Information: Please do not distribute or publish solutions to this\n# project. You are free to use and extend these projects for educational\n# purposes. The Pacman AI projects were developed at UC Berkeley, primarily by\n# John DeNero (denero@cs.berkeley.edu) and Dan Klein (klein@cs.berkeley.edu).\n# For more info, see http://inst.eecs.berkeley.edu/~cs188/sp09/pacman.html\n\n\"Feature extractors for Pacman game states\"\n\nfrom game import Directions, Actions\nimport util\n\nclass FeatureExtractor:  "
+  },
+  {
+    "sha256": "00102bff5ae1dd5285b8d563c8ddb4473d409f65d27da94b576d72dd4aab9b29",
+    "score": 7,
+    "tokens_with_bos": 849,
+    "lines": 64,
+    "excerpt": "\"\"\"\nTemplate tags and helper functions for displaying breadcrumbs in page titles\nbased on the current site.\n\"\"\"\nfrom django import template\nfrom django.conf import settings\nfrom django.templatetags.static import static\nfrom django.contrib.staticfiles.storage import staticfiles_storage\n\nfrom openedx.core.djangoapps.theming import helpers as theming_helpers\nfrom openedx.core.djangoapps.site_configuration import helpers as configuration_helpers\n\nregister = template.Library()  # pylint: disable=invalid-name\n"
+  },
+  {
+    "sha256": "001071a45a43cda6b94a21d2aac9be308bb59406e6c836b0b6e6db9b01144f26",
+    "score": 9,
+    "tokens_with_bos": 578,
+    "lines": 40,
+    "excerpt": "#!/usr/bin/env python\n\nimport os\nimport collectd\n\nfrom glob import glob\n\n\ndef get_vcpus(pid):\n    \"\"\"Get a KVM instance vCPU count by looking at its fd's\"\"\"\n    vcpus = 0\n    for fd in glob(\"/proc/%d/fd/*\" % pid):\n        # XXX: sad but trueeeeeeeeeeee\n        if os.readlink(fd) == \"anon_inode:kvm-vcpu\":"
+  },
+  {
+    "sha256": "00131b11af85f5f40cc9ee6bd1be2acbd5bd1953f563bb2bc5188bc56b9bee94",
+    "score": 6,
+    "tokens_with_bos": 490,
+    "lines": 33,
+    "excerpt": "#!/usr/bin/env python2.5\n\nimport sys, os\n\nsys.path.append('/Applications/Cubit-12.1/Cubit.app/Contents/MacOS')\nif os.environ.has_key('CUBIT_HOME'):\n    cubit_home = os.environ['CUBIT_HOME']\n    sys.path.append(cubit_home + '/bin')\nimport cubit\n\ndef main():\n    cubit.init([''])\n    cubit.cmd('## Cubit Version 11.0')\n    cubit.cmd('## -warning = On')"
+  },
+  {
+    "sha256": "00131f4d3c73a30412f03ad1fd766942d857c2f4c3c3127cf23c02406ca961f4",
+    "score": 9,
+    "tokens_with_bos": 861,
+    "lines": 68,
+    "excerpt": "# -*- coding: utf-8 -*-\n# This package and all its sub-packages are part of django_notify,\n# except where otherwise stated.\n#\n# django_notify is free software: you can redistribute it and/or modify\n# it under the terms of the GNU General Public License as published by\n# the Free Software Foundation, either version 3 of the License, or\n# (at your option) any later version.\n#\n# django_notify is distributed in the hope that it will be useful,\n# but WITHOUT ANY WARRANTY; without even the implied warranty of\n# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\n# GNU General Public License for more details.\n#"
+  },
+  {
+    "sha256": "0014a6f2ab85adea73729ac2039ad83a9931eec333c2d427c2cfa1ae64d6fd95",
+    "score": 6,
+    "tokens_with_bos": 714,
+    "lines": 55,
+    "excerpt": "#!/usr/bin/env python\n# -*- coding: utf-8 -*-\n\n# Copyright (c) 2013 SeatGeek\n\n# This file is part of cronq.\n\nfrom cronq import __version__\nimport os\n\ntry:\n    from setuptools import setup\nexcept ImportError:\n    from distutils.core import setup"
+  },
+  {
+    "sha256": "001bbfed288c1cf59f144b52e392a962bbc26d4d337fdada83f9ed79150ebbcc",
+    "score": 6,
+    "tokens_with_bos": 759,
+    "lines": 36,
+    "excerpt": "from nose.tools import *\nfrom networkx.utils import reverse_cuthill_mckee_ordering\nimport networkx as nx\n\ndef test_reverse_cuthill_mckee():\n    # example graph from \n    # http://www.boost.org/doc/libs/1_37_0/libs/graph/example/cuthill_mckee_ordering.cpp\n    G = nx.Graph([(0,3),(0,5),(1,2),(1,4),(1,6),(1,9),(2,3),\n                  (2,4),(3,5),(3,8),(4,6),(5,6),(5,7),(6,7)])\n    rcm = list(reverse_cuthill_mckee_ordering(G))\n    assert_equal(rcm,[0, 8, 5, 7, 3, 6, 4, 2, 1, 9])\n\ndef test_rcm_alternate_heuristic():\n    # example from "
+  },
+  {
+    "sha256": "001be6887861fb7b1078591662d937070d93edd8aa9239566fe96766a43de7b6",
+    "score": 6,
+    "tokens_with_bos": 1326,
+    "lines": 79,
+    "excerpt": "from __future__ import print_function\n\nfrom sklearn import cluster, metrics\nfrom numpy import recfromcsv\nimport numpy as np\n\n#from file_utils import reviewers\nimport csv\n\n### utility functions\n\ndef na_rm(data):\n    data = data[~np.isnan(data).any(axis=1)]\n    return data[~np.isinf(data).any(axis=1)]"
+  },
+  {
+    "sha256": "001d8770cfbfc8a3d1dd73fe2ab657544c5ab0e97667bcb85fc9dc0a41bf56d7",
+    "score": 7,
+    "tokens_with_bos": 893,
+    "lines": 59,
+    "excerpt": "\"\"\"\nUnconfigure the namespace created by daemon_start.\n\"\"\"\n\nimport argparse\nimport socket\nimport sys\n\nfrom instance_provisioner import Provisioner\nfrom lxc_manager import LxcManager\nfrom vrouter_control import interface_unregister\n\n\ndef daemon_stop():"
+  },
+  {
+    "sha256": "001fbad2123375618a67b5de43409d39cdc43157d6303ad921fd3b27309d9730",
+    "score": 7,
+    "tokens_with_bos": 944,
+    "lines": 89,
+    "excerpt": "\"\"\"\nInput module. Contains functions to read element, Slater-Koster and repulsion\ndata.\n\"\"\"\n\ndef read_element(filename, symbol, format=None):\n    \"\"\"\n    Read element data from files.\n\n    Parameters:\n    -----------\n    fileobj:   filename of file-object to read from\n    symbol:    chemical symbol of the element\n    \"\"\""
+  },
+  {
+    "sha256": "002249dc5cd1373498505b22e76f8e94f830de9a051d6d00048e705f8300312e",
+    "score": 9,
+    "tokens_with_bos": 875,
+    "lines": 64,
+    "excerpt": "\nimport ipdb\nimport dfs, bfs\n\ndef connected_components(graph):\n    \"\"\"\n    Given a graph (directed or undirected) return its connected components.\n\n    Input: A graph object.\n    Output: A dictionary with the nodes as keys and the component index for \n            that node as the value.\n    \"\"\"\n\n    class CCTraversal(bfs.Traversal):"
+  }
+]

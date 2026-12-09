@@ -1,0 +1,104 @@
+{
+  "batch_size": 512,
+  "compute_ledger": {
+    "stages": [
+      {
+        "data": {
+          "pretrain": {
+            "finemath": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+          }
+        },
+        "finished_at": "2026-12-07T17:52:49+00:00",
+        "flops": 9.968570500739236e+17,
+        "init_from": null,
+        "mixture": {
+          "finemath": 0.4,
+          "fineweb": 0.6
+        },
+        "model_tag": "d12",
+        "run": "dummy",
+        "stage": "base_train",
+        "step": 2457,
+        "tokens": 1288175616,
+        "uid": "9468b0b95e254e55b11c98f4b91c5631"
+      }
+    ],
+    "train_flops": 9.968570500739236e+17
+  },
+  "dataloader_state_dict": {
+    "sources": {
+      "finemath": {
+        "epoch": 2,
+        "pq_idx": 0,
+        "rg_idx": 172
+      },
+      "fineweb": {
+        "epoch": 1,
+        "pq_idx": 8,
+        "rg_idx": 92
+      }
+    },
+    "tokens": {
+      "finemath": 128843776,
+      "fineweb": 193200128
+    }
+  },
+  "device_batch_size": 32,
+  "loop_state": {
+    "min_val_bpb": 0.9945544672180516,
+    "smooth_train_loss": 2.1721221842801834,
+    "total_training_time": 2411.764246225357
+  },
+  "max_seq_len": 1024,
+  "mixture": {
+    "finemath": 0.4,
+    "fineweb": 0.6
+  },
+  "model_config": {
+    "n_embd": 768,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_layer": 12,
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "window_pattern": "L"
+  },
+  "parent_ledger": {
+    "stages": [],
+    "train_flops": 0.0
+  },
+  "step": 2457,
+  "total_batch_size": 524288,
+  "user_config": {
+    "aspect_ratio": 64,
+    "batch_size": 512,
+    "depth": 12,
+    "device_batch_size": 32,
+    "device_type": "",
+    "embedding_lr": 0.3,
+    "eval_every": 250,
+    "eval_tokens": 10485760,
+    "final_lr_frac": 0.05,
+    "fp8": false,
+    "fp8_recipe": "tensorwise",
+    "head_dim": 128,
+    "init_from": null,
+    "matrix_lr": 0.02,
+    "max_seq_len": 1024,
+    "mixture": "/scratch/bche/cs433-pretraining-curriculum-a5c7c4a/runner/late.json",
+    "model_tag": "d12",
+    "num_iterations": 2457,
+    "resume_from_step": -1,
+    "run": "dummy",
+    "sample_every": 2000,
+    "save_every": -1,
+    "scalar_lr": 0.5,
+    "unembedding_lr": 0.008,
+    "warmdown_ratio": 0.65,
+    "warmup_steps": 40,
+    "weight_decay": 0.28,
+    "window_pattern": "L"
+  },
+  "val_bpb": 0.9945544672180516
+}

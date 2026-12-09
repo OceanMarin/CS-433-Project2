@@ -1,0 +1,219 @@
+{
+  "catalog": {
+    "fineweb": {
+      "endpoint": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train",
+      "used_by_w2": 4,
+      "unused_by_w2": 11,
+      "urls": [
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/0.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/1.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/2.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/3.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/4.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/5.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/6.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/7.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/8.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/9.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/10.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/11.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/12.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/13.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/14.parquet"
+      ]
+    },
+    "finemath": {
+      "endpoint": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train",
+      "used_by_w2": 10,
+      "unused_by_w2": 54,
+      "urls": [
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/0.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/1.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/2.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/3.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/4.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/5.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/6.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/7.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/8.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/9.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/10.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/11.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/12.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/13.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/14.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/15.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/16.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/17.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/18.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/19.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/20.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/21.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/22.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/23.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/24.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/25.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/26.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/27.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/28.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/29.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/30.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/31.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/32.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/33.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/34.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/35.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/36.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/37.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/38.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/39.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/40.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/41.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/42.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/43.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/44.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/45.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/46.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/47.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/48.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/49.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/50.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/51.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/52.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/53.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/54.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/55.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/56.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/57.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/58.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/59.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/60.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/61.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/62.parquet",
+        "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/63.parquet"
+      ]
+    },
+    "codeparrot": {
+      "endpoint": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train",
+      "used_by_w2": 8,
+      "unused_by_w2": 2,
+      "urls": [
+        "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/0.parquet",
+        "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/1.parquet",
+        "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/2.parquet",
+        "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/3.parquet",
+        "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/4.parquet",
+        "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/5.parquet",
+        "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/6.parquet",
+        "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/7.parquet",
+        "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/8.parquet",
+        "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/9.parquet"
+      ]
+    }
+  },
+  "parts": [
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/0.parquet",
+      "sha256": "5d0b26114b4cf309c82a4ba8f6f45857480b27812e23a46b61b45e8bbed61fe5"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/1.parquet",
+      "sha256": "4f38efdb251638c1a71be4ed380119bdd9966b1d6f200f6ff637e4768cc3930c"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/2.parquet",
+      "sha256": "aed5a2aed72e2683c6c967f669b12214c3a2370738a75b83fb92f6194217ab04"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/3.parquet",
+      "sha256": "b20b6da635493e3c7e151880db612bdf1bab2e6bc2fe87ed5cd21910f590aada"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/4.parquet",
+      "sha256": "9644be6589159f9ab85a147f71a48b4ea40ed712cb7c7b5b42bf91b1bb844973"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/5.parquet",
+      "sha256": "bc0e109357245f5bf91c956ec98e7d8f88e6356c08b25196e8760fe5839b2f99"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/6.parquet",
+      "sha256": "7afa1e173e27a492e0527fc82eb8859ff0040b79eae9aa39851c9b57aad0c95d"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/7.parquet",
+      "sha256": "b63045b1d32f7b10664e5e8cea9a4dfcd972cbc92e3d6eb9aa56c677ea9863b7"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/8.parquet",
+      "sha256": "39224cfcc751afbc04671bc9491266a90d58c30c27fd58f93551db8766ca96c6"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/9.parquet",
+      "sha256": "5e2b8db60462621ac0e45dd9865103f685915b09eee577f505b35f95ff601ea5"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/10.parquet",
+      "sha256": "9d9b4481659d3b24cc9913f2025f323bafb0d19c0e2f33f6eeb0fd82a230a018"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/11.parquet",
+      "sha256": "cc1f03a25f744f3595bc808a93b40ed5aa0f2b4976c0eebbadf693fe1ae9f7c9"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/12.parquet",
+      "sha256": "8357ab429ac19c08290ae78ee8280d75140a3d82c4f18b1e747607b70eeece93"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/13.parquet",
+      "sha256": "2188e377ec460f443a169d22cd44672282e5a5ea10b70ef67b66733d3e897ff2"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/14.parquet",
+      "sha256": "7418045311f2bac739b79175654fa97b394645d42548d7cf52ed7787ffd9883f"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/15.parquet",
+      "sha256": "7af8c5bcd8728514ec8bb4dd4aeeeec3cc0778818b8be6878d6a84e6b0c2c6eb"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/16.parquet",
+      "sha256": "4d086cac2cd42a82979903d532d39c7e87ad0088f86409f6a7c2f9e8e290e3af"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/17.parquet",
+      "sha256": "7188aa08c9a3a9e6f217fad9bd752a170282a3b029c158eab0e68df1927b83f1"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/18.parquet",
+      "sha256": "6234f2ef80ca281d8b3818e22269ab5b5a0cc72c38083b608d115d807440e2ff"
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/19.parquet",
+      "sha256": "a6f24a84c01f792ca02c5bdbc2eff17749331be49b442a9428b916860ae8b60a"
+    }
+  ],
+  "w2_holdout_normalized_keys": 6000,
+  "membership_verified": {
+    "train": 2089443,
+    "val": 2000
+  },
+  "capacity": {
+    "documents": 2089443,
+    "bpe_with_bos": 3463983619,
+    "capped_with_bos": 1646793986,
+    "rank_capacity": [
+      868721050,
+      870174180,
+      871504599,
+      853583790
+    ],
+    "rank_capped_capacity": [
+      413366557,
+      413155728,
+      413150248,
+      407121453
+    ],
+    "fingerprint": "9d863757375c18f1d2bddc0b5c5bfcf68eac12dec183638dbd9a284e5d7528ba"
+  }
+}

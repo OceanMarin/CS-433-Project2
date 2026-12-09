@@ -1,0 +1,5 @@
+JOBID|NAME|STATE|START_TIME|TIME_LIMIT|NODELIST(REASON)|DEPENDENCY
+5238681|w24-three-pre|PENDING|N/A|16:00:00|(Priority)|(null)
+5238687_[0-2%3]|w24-fresh-sft|PENDING|N/A|1:30:00|(Dependency)|afterok:5238681(unfulfilled)
+5238685_[0-2%3]|w24-quality-sft|PENDING|N/A|1:30:00|(Dependency)|afterok:5238681(unfulfilled)
+5238683_[0-2%3]|w24-control-sft|PENDING|N/A|1:30:00|(Dependency)|afterok:5238681(unfulfilled)

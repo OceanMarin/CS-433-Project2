@@ -1,0 +1,2 @@
+JobID|JobName|Partition|State|ExitCode|Submit|Start|End|Elapsed|NodeList|AllocTRES
+42573436|fullbudget-data|academic|COMPLETED|0:0|2026-12-07T21:07:38|2026-12-07T21:07:39|2026-12-07T21:33:53|00:26:14|jst277|billing=12,cpu=12,mem=40G,node=1

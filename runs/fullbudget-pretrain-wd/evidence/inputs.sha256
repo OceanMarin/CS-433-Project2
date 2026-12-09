@@ -1,0 +1,5 @@
+c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5  /scratch/bche/cs433-marin-integration-9796ab9/repo/scripts/chat_sft.py
+6371005d7149522d4cf14798a8f7bcc395175aeef82a6b8b87337ba65cb4b831  /scratch/bche/cs433-fullbudget-sl192-seeds-9796ab9/runner/adapt_seed.py
+24ef49121cd05853374fcee109d05a261e4a808ee61f429f9c9526d329976bbb  /scratch/bche/cs433-fullbudget-pretrain-wd-a5c7c4a/seeded_sft.py
+027bbd09c4be21beaa102a912436bee9ee96171ac7d13eee7608d8b42b67fe24  /scratch/bche/cs433-fullbudget-pretrain-a5c7c4a/seed-study/runner/heldout_bpb.py
+8eec310d787be34beba8cab7084e2fd9c37903b8efd420ba4affb11454af8e87  /scratch/bche/cs433-fullbudget-pretrain-a5c7c4a/seed-study/heldout-bpb.json

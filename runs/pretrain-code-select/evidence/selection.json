@@ -1,0 +1,72 @@
+{
+  "counts": {
+    "raw_rows": 387350,
+    "protected_rows": 2000,
+    "scored_rows_at_threshold": 24149,
+    "overlapping_rows": 2422,
+    "overlapping_rows_at_threshold": 53
+  },
+  "overlap_rows_by_suite": {
+    "mbpp_easy": 2146,
+    "python_math": 0,
+    "mbpp_test": 1458,
+    "humaneval": 1271,
+    "mbpp_plus": 898,
+    "humaneval_plus": 1252
+  },
+  "references": {
+    "mbpp_easy": {
+      "items": 91,
+      "unique_13grams": 71203
+    },
+    "python_math": {
+      "items": 200,
+      "unique_13grams": 4432
+    },
+    "mbpp_test": {
+      "items": 500,
+      "unique_13grams": 20854
+    },
+    "humaneval": {
+      "items": 164,
+      "unique_13grams": 23624
+    },
+    "mbpp_plus": {
+      "items": 378,
+      "unique_13grams": 20318
+    },
+    "humaneval_plus": {
+      "items": 164,
+      "unique_13grams": 24811
+    }
+  },
+  "membership": {
+    "selected": {
+      "unique_documents": 23958,
+      "sha256": "6402bde2dacc95e251d55397dade7cd1ae773fd383d3bc4c1be8c01fb2418ea6"
+    },
+    "excluded": {
+      "unique_documents": 8410,
+      "sha256": "e7392c19e1817b5a06c5989e071d1d335dcb84c22430dc9038c1b578665c366a"
+    }
+  },
+  "data_flops": 0,
+  "reference_sha256": {
+    "code_val.jsonl": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1",
+    "mbpp.jsonl": "ccf64ceae9c5403bf50a044cb6d505bfd2a2963ee58338ba268fd65beab92a9f",
+    "HumanEval.jsonl.gz": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+    "MbppPlus.jsonl.gz": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+    "HumanEvalPlus.jsonl.gz": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+    "protected.json": "b9bd0c641c21cd8ad16a11c52c9b33fd173a91af27c5048a214abe38e13cfab6"
+  },
+  "shard_sha256": {
+    "00000.parquet": "bf0d419ec61bdf697fb44130dc610bba907be6ee0281fe296df67c2c2eb29ccc",
+    "00001.parquet": "831dbe2e7b1726bd8c545ad154bb8761cf5d4343ca34343bbb51cea955aebed6",
+    "00002.parquet": "c73b48bf8ebdf11a0d41cc9f2192d9550375af6afdb43b0d294fa514ab55772a",
+    "00003.parquet": "9b437e0b1aa9cf091cf9d5a0017ef625ecb33b0745dbb940effe45ef8058cd46",
+    "00004.parquet": "a0e6ce7a4c071165c1a99130ad881cbfa3fd3edd61c2fce8124ebce2eef9e4cb",
+    "00005.parquet": "946398ef85c0b6cb670533f8a578a26cad2ffddfd35c178867187c4f98ae9086",
+    "00006.parquet": "8c95758a1d3c2d8b5c71e1ff9807b875826f33e7e431e4b50db76e03887543a0",
+    "00007.parquet": "786186e89038fb904493fb816b9472d2eba01522f4025382907873a7bddb468e"
+  }
+}

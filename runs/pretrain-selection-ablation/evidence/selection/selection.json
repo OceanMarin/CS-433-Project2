@@ -1,0 +1,133 @@
+{
+  "inputs": [
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/0.parquet",
+      "sha256": "6b552ea48424648dc86d00df276f93fdfc55e9ad342ce3e4affc23a3a370792b",
+      "raw": 1048581,
+      "protected": 2001,
+      "eligible": 1046580
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/1.parquet",
+      "sha256": "6e08e6b25ed415c734c2b7e071afd6e62536f418afba0028c77c225218229c08",
+      "raw": 1046615,
+      "protected": 1,
+      "eligible": 1046614
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/2.parquet",
+      "sha256": "37f389ea51e8db23cab8943c1634bfaa9936f09beff25e06dfe173e5b49566ac",
+      "raw": 1046629,
+      "protected": 0,
+      "eligible": 1046629
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/3.parquet",
+      "sha256": "fa0fba42d6608dd650f8637cf27ea1362ce80ca8d2506fe1370e6c658455635f",
+      "raw": 1046605,
+      "protected": 2,
+      "eligible": 1046603
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/4.parquet",
+      "sha256": "c862bb4620c4a8037872b753e4520abdf2ec01a627bd9cab375f946cf7d21208",
+      "raw": 1040616,
+      "protected": 2,
+      "eligible": 1040614
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/5.parquet",
+      "sha256": "7e504858556b556547c79f7e4ed4b1a635a8ff0c7acaba4fc96293043be192fe",
+      "raw": 1046658,
+      "protected": 0,
+      "eligible": 1046658
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/6.parquet",
+      "sha256": "956467cb8120d5c4b0ddfb5e1fe2078f1f8bb21018c1e65caecf1c2d381743fd",
+      "raw": 1043663,
+      "protected": 1,
+      "eligible": 1043662
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/7.parquet",
+      "sha256": "0c6e3febbf7d56e51dac7594e6c94e7f786a59d4a0f33d5ab5e98aaa49ef32d0",
+      "raw": 1043647,
+      "protected": 3,
+      "eligible": 1043644
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/8.parquet",
+      "sha256": "84d7a5c4849034c3f454f5ae387639b1e4083c5554b65148bfc725d37dd64228",
+      "raw": 1034640,
+      "protected": 1,
+      "eligible": 1034639
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/9.parquet",
+      "sha256": "fbf1c8ceed24c754dc7be82df4c8a238b54a2865b0542af856662bb6c9f68cd8",
+      "raw": 1038640,
+      "protected": 2,
+      "eligible": 1038638
+    }
+  ],
+  "unique_eligible": 10408792,
+  "unique_kept_per_arm": 2602198,
+  "protected_keys_by_source": {
+    "fineweb": 2000,
+    "finemath_fullbudget": 2000,
+    "codeparrot_fullbudget": 2000
+  },
+  "random_seed": 43312,
+  "arithmetic_pattern": "\\b[0-9]+[ \\t]*[+\\-*/x][ \\t]*[0-9]+[ \\t]*=",
+  "digit_pattern": "[0-9]",
+  "w10_rule": {
+    "unique_docs": 2602198,
+    "arithmetic_docs": 5243,
+    "arithmetic_fraction": 0.002014835150899355,
+    "mean_digit_fraction": 0.00941670551620333,
+    "catalog_tokens": 2508676399,
+    "w10_rule_overlap_docs": 2602198,
+    "w10_rule_overlap_fraction": 1.0,
+    "data_flops": 0,
+    "membership_sha256": "0cac50f3388a4d11dfad8762a1a22fedd72ab435c61dd687e0bdeb2d50a524fe"
+  },
+  "arms": {
+    "markers": {
+      "unique_docs": 2602198,
+      "arithmetic_docs": 6084,
+      "arithmetic_fraction": 0.00233802347092727,
+      "mean_digit_fraction": 0.013908172226521064,
+      "catalog_tokens": 2426367435,
+      "w10_rule_overlap_docs": 1203199,
+      "w10_rule_overlap_fraction": 0.4623779589408646,
+      "data_flops": 0,
+      "membership_sha256": "4e715df4cda64a9bd6d47315711269cb57e7ec55a6f54158edf7e08ade5cd2e6",
+      "threshold": 0.0
+    },
+    "quality": {
+      "unique_docs": 2602198,
+      "arithmetic_docs": 982,
+      "arithmetic_fraction": 0.0003773732821253417,
+      "mean_digit_fraction": 0.0070030278490980985,
+      "catalog_tokens": 2206239650,
+      "w10_rule_overlap_docs": 1869885,
+      "w10_rule_overlap_fraction": 0.7185790627769294,
+      "data_flops": 0,
+      "membership_sha256": "0e2ed1c72f3d4452baabdbaf0713ce77ec6625ce3414cb6e50a8d01fa3252b89",
+      "threshold": 1.300080358982086
+    },
+    "random": {
+      "unique_docs": 2602198,
+      "arithmetic_docs": 1701,
+      "arithmetic_fraction": 0.0006536781597710858,
+      "mean_digit_fraction": 0.01165497439345614,
+      "catalog_tokens": 1814757705,
+      "w10_rule_overlap_docs": 650087,
+      "w10_rule_overlap_fraction": 0.2498222656385102,
+      "data_flops": 0,
+      "membership_sha256": "84ad65ab7b838d6da0d7189dbfc1e12e3de82697d74ecbdba4f6c67559a67f07",
+      "threshold": null
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "markers": {
+    "counts": {
+      "raw": 10436294,
+      "empty": 0,
+      "filtered": 7828046,
+      "duplicates": 6056,
+      "contaminated": 0,
+      "train": 2600192,
+      "val": 2000
+    },
+    "fingerprint": "bddcc5b3fbac10ce2f5872843dc1ee8ac35328e13fd0ae42a4406f09a5ce33cb",
+    "bpe_tokens_with_bos": 2429095500,
+    "capped_positions_at_1025": 1525097873,
+    "data_flops": 0.0,
+    "protected_matches": 0
+  },
+  "quality": {
+    "counts": {
+      "raw": 10436294,
+      "empty": 0,
+      "filtered": 7826448,
+      "duplicates": 7661,
+      "contaminated": 0,
+      "train": 2600185,
+      "val": 2000
+    },
+    "fingerprint": "0b646fd4168a0c4e03a2c90d4561e347b8b538df201de7f5d15658225b560710",
+    "bpe_tokens_with_bos": 2180385278,
+    "capped_positions_at_1025": 1698550458,
+    "data_flops": 0.0,
+    "protected_matches": 0
+  },
+  "random": {
+    "counts": {
+      "raw": 10436294,
+      "empty": 0,
+      "filtered": 7827658,
+      "duplicates": 6442,
+      "contaminated": 0,
+      "train": 2600194,
+      "val": 2000
+    },
+    "fingerprint": "9cfe96db6745a9a4ae2e9333414bcc3cab92771bab7472a21028ebd8bd4291a2",
+    "bpe_tokens_with_bos": 1805902005,
+    "capped_positions_at_1025": 1282298213,
+    "data_flops": 0.0,
+    "protected_matches": 0
+  }
+}

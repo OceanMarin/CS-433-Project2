@@ -45,6 +45,7 @@ parser = argparse.ArgumentParser(description="Supervised fine-tuning (SFT) the m
 parser.add_argument("--run", type=str, default="dummy", help="wandb run name ('dummy' disables wandb logging)")
 # Runtime
 parser.add_argument("--device-type", type=str, default="", help="cuda|cpu|mps (empty = autodetect)")
+parser.add_argument("--seed", type=int, default=42, help="PyTorch and training-mixture seed (42 preserves the default order)")
 # Model loading
 parser.add_argument("--source", type=str, default="base", help="where to load the model from: base|sft (sft allows multi-stage SFT)")
 parser.add_argument("--model-tag", type=str, default=None, help="model tag to load from")
@@ -52,7 +53,8 @@ parser.add_argument("--model-step", type=int, default=None, help="model step to 
 parser.add_argument("--output-tag", type=str, default=None, help="tag of the output checkpoint directory (default: same as --model-tag)")
 parser.add_argument("--load-optimizer", type=int, default=1, help="warm-start optimizer from pretrained checkpoint (0=no, 1=yes)")
 # Training horizon
-parser.add_argument("--num-iterations", type=int, default=-1, help="stop after this many steps (-1 = one full pass over the mixture; never more than one pass)")
+parser.add_argument("--num-iterations", type=int, default=-1, help="step limit and LR schedule horizon (-1 = one pass over the mixture)")
+parser.add_argument("--stop-after", type=int, default=None, help="cap completed updates while preserving the --num-iterations LR horizon and the one-pass loader stop")
 parser.add_argument("--fixed-steps", action="store_true", help="complete exactly --num-iterations optimizer updates, cycling the same mixture as needed")
 # Batch sizes (default: inherit from pretrained checkpoint)
 parser.add_argument("--max-seq-len", type=int, default=None, help="max context length (default: inherit from pretrain)")
@@ -78,12 +80,18 @@ parser.add_argument("--mixture", type=str, default="gsm8k:4,mbpp:8,tinygsm:1,smo
 args = parser.parse_args()
 if args.fixed_steps and args.num_iterations <= 0:
     parser.error("--fixed-steps requires a positive --num-iterations")
+if args.stop_after is not None and not (0 < args.stop_after <= args.num_iterations and not args.fixed_steps):
+    parser.error("--stop-after requires 0 < stop-after <= num-iterations and cannot be combined with --fixed-steps")
 user_config = vars(args).copy()
 # -----------------------------------------------------------------------------
 
 # Compute init
 device_type = autodetect_device_type() if args.device_type == "" else args.device_type
 ddp, ddp_rank, ddp_local_rank, ddp_world_size, device = compute_init(device_type)
+if args.seed != 42:
+    torch.manual_seed(args.seed)
+    if device_type == "cuda":
+        torch.cuda.manual_seed(args.seed)
 master_process = ddp_rank == 0
 print0(f"COMPUTE_DTYPE: {COMPUTE_DTYPE} ({COMPUTE_DTYPE_REASON})")
 synchronize = torch.cuda.synchronize if device_type == "cuda" else lambda: None
@@ -177,6 +185,11 @@ for group in optimizer.param_groups:
 
 # SFT data mixture and DataLoader
 train_dataset, val_dataset, mixture_desc = build_sft_mixture(args.mixture)
+if args.seed != 42:
+    order = list(range(len(train_dataset)))
+    random.Random(args.seed).shuffle(order)
+    train_dataset.order[:] = order
+print0(f"SFT seed: {args.seed}")
 print0(f"Training mixture: {len(train_dataset):,} rows: {mixture_desc}")
 print0(f"Held-out val mixture (for val bpb): {len(val_dataset):,} rows")
 
@@ -342,6 +355,7 @@ def get_muon_momentum(it):
 # -----------------------------------------------------------------------------
 # Training loop
 x, y = next(train_loader) # prefetch the very first batch of data
+val_bpb = None # a periodic checkpoint can precede the first validation loss
 min_val_bpb = float("inf")
 smooth_train_loss = 0 # EMA of training loss
 ema_beta = 0.9 # EMA decay factor
@@ -353,10 +367,12 @@ while True:
     # Fixed horizons count completed optimizer updates, independent of loader prefetch.
     if args.fixed_steps:
         last_step = step == args.num_iterations
-    elif ddp:
-        last_step_tensor = torch.tensor(last_step, dtype=torch.int32, device=device)
-        dist.all_reduce(last_step_tensor, op=dist.ReduceOp.MAX)
-        last_step = bool(last_step_tensor.item())
+    else:
+        last_step = last_step or step == args.stop_after
+        if ddp:
+            last_step_tensor = torch.tensor(last_step, dtype=torch.int32, device=device)
+            dist.all_reduce(last_step_tensor, op=dist.ReduceOp.MAX)
+            last_step = bool(last_step_tensor.item())
 
     # once in a while: evaluate the val bpb (all ranks participate)
     if last_step or (args.eval_every > 0 and step % args.eval_every == 0):

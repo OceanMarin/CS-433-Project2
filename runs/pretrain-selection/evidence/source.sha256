@@ -1,0 +1,9 @@
+fe963e0248af37afeea5c571f251a264b08dfe724c15d478e03be5acf0efda14  /scratch/bche/cs433-pretrain-selection-b151a71/shared/bpb.py
+a98cd25606e02430f6c841ef657e673afab320c300c3b4d369e2d649daaaffad  /scratch/bche/cs433-pretrain-selection-b151a71/shared/seeded_sft.py
+3370d6e6f48291ac0d237a0c5f5d998c775fa8e7bc5af4bd7b70e7fc5f164145  /scratch/bche/cs433-pretrain-selection-b151a71/shared/trainer.py
+7af55c81a94b3f0a256947170dcc3f3b79084e911a036256a2a20a769560abd9  /scratch/bche/cs433-pretrain-selection-b151a71/shared/w5-trainer.py
+86878362cff73d9c7f01bbac99d0216a3a192934e1b82a468e9da412573098dd  /scratch/bche/cs433-marin-integration-9796ab9/repo/scripts/base_train.py
+c2c54ae49f43175dbe5d79f5e62a696821bc8fa713a081c735e8f03d395c13c5  /scratch/bche/cs433-marin-integration-9796ab9/repo/scripts/chat_sft.py
+ef5be9b9629b5d81a7aaf8c7390518cd86c96c7af48c57e42d0038a1da7b0dd7  /scratch/bche/cs433-pretrain-selection-b151a71/runner/run.sh
+00ffd8ea587b212215d606934b34a1b353c9c6ba3e4a756063c6f52b606ea943  /scratch/bche/cs433-pretrain-selection-b151a71/runner/sft.sh
+86ca44b2e5f1199fe5ad5302c6502f7340a2143b8ef338c88ff7d55512c5815c  /scratch/bche/cs433-pretrain-selection-b151a71/runner/verify.py

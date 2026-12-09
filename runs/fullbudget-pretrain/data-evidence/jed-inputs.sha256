@@ -1,0 +1,15 @@
+2a0cd0fdb0dbe5297c3881ae4ff41c0f0f151ca117bd76d1d29b0efe57016c6a  ./historical/data/codeparrot/train/part_00000.parquet
+c8aa71f5104e572ad85bb73094992da0198806114e96b64f1a520818b0fee5ea  ./historical/data/finemath/train/part_00000.parquet
+1e79f0677a753162067bd3b83471942bfcb63fa052098f99e35eaa8b8fbfbd71  ./historical/data/finemath/train/part_00001.parquet
+80bcf6374140d695ce768acae26b4d774f525f10573fe88ac1485187f01c79ca  ./historical/data/finemath/train/part_00002.parquet
+4ba01924a413a71d046c864b0863e1491c91654c4ecb872533bf7c28d6d6673c  ./historical/data/fineweb/manifest.json
+98e5eee8a4f31843ff4a43e4e524f7a2364170626c05d137f3d316c26691ffa8  ./marin/fingerprints.json
+bd5a53a65de6b1c51d9f9a9dfe0d1902e0e4d80ee3a4a92f201f58c93ccad187  ./marin/nanochat/data/sft/gsm8k/manifest.json
+829888a26d13f8116b6028e2ed7c3af55e7709cf44e5b3d112b9215b3426d5c4  ./marin/nanochat/data/sft/mbpp/manifest.json
+26712a5c7de47e3d62b9fe9016fdc1784ad658c1014babdcc1c4c500e80aaf79  ./marin/nanochat/data/sft/metamathqa/manifest.json
+6b4a17435a991cb602499afbd5419f0794ce724e75dcef91aa2afca992d76815  ./marin/nanochat/data/sft/tinygsm/manifest.json
+39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996  ./marin/nanochat/tokenizer/token_bytes.pt
+38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459  ./marin/nanochat/tokenizer/tokenizer.pkl
+063df8eff76c8406c8510a844002aa2a02d5338bc6bbf0e49256bfa4dcd1eba0  ./marin/source.tar
+417ef335be07b15595e434c2e69c4e11dafe15a85826a58c0f5de4b0a31adc41  ./marin/team-commit
+7797f272bb4db1ff6c0a20613113b2e4dfcc52b2c5bb80d989531e55d6ddf563  ./runner.tar.gz

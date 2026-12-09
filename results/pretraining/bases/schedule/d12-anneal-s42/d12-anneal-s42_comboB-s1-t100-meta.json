@@ -1,0 +1,134 @@
+{
+  "step": 100,
+  "val_bpb": 0.3599462261187468,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "dummy",
+    "device_type": "",
+    "source": "sft",
+    "model_tag": "double-s1",
+    "model_step": 1742,
+    "output_tag": "B-s1",
+    "load_optimizer": 0,
+    "num_iterations": 150,
+    "max_seq_len": 192,
+    "device_batch_size": 32,
+    "batch_size": 512,
+    "embedding_lr": 0.3,
+    "unembedding_lr": 0.008,
+    "matrix_lr": 0.02,
+    "init_lr_frac": 0.8,
+    "warmup_ratio": 0.0,
+    "warmdown_ratio": 0.5,
+    "final_lr_frac": 0.0,
+    "eval_every": 200,
+    "eval_tokens": 5242880,
+    "val_every": -1,
+    "val_max_problems": 400,
+    "val_suite": "data/val",
+    "save_every": 25,
+    "mixture": "gsm8k:16,mbpp:8,tinygsm:0.125",
+    "stop_after": 100
+  },
+  "consumed_assistant_targets": {
+    "gsm8k": 3417921,
+    "tinygsm": 1500011,
+    "mbpp": 97003
+  },
+  "max_seq_len": 192,
+  "device_batch_size": 32,
+  "batch_size": 512,
+  "total_batch_size": 98304,
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "6a77a46638d34cc2a4bab39074532d2c",
+        "stage": "base_train",
+        "flops": 2.830716987531854e+18,
+        "finished_at": "2026-12-08T01:40:24+00:00",
+        "run": "dummy",
+        "model_tag": "anneal",
+        "step": 6977,
+        "tokens": 3657957376,
+        "mixture": {
+          "fineweb": 0.2,
+          "finemath_fullbudget": 0.4,
+          "codeparrot_fullbudget": 0.4
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath_fullbudget": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27",
+            "codeparrot_fullbudget": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71"
+          }
+        },
+        "mixture_schedule": [
+          {
+            "updates": 5233,
+            "source_weights": {
+              "fineweb": 0.2,
+              "finemath_fullbudget": 0.4,
+              "codeparrot_fullbudget": 0.4
+            }
+          },
+          {
+            "updates": 1744,
+            "source_weights": {
+              "finemath_fullbudget": 0.6,
+              "codeparrot_fullbudget": 0.4
+            }
+          }
+        ]
+      },
+      {
+        "uid": "e2aa9aa23c424ceaa5fa9d34f261e404",
+        "stage": "sft",
+        "flops": 1.3251869514871603e+17,
+        "finished_at": "2026-12-08T02:13:27+00:00",
+        "run": "dummy",
+        "model_tag": "double-s1",
+        "step": 1742,
+        "tokens": 171245568,
+        "mixture": "gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1",
+        "parent": "base:anneal:6977",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98",
+            "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579"
+          }
+        }
+      },
+      {
+        "uid": "2d1827b7bac2497e887478a6e8d2940b",
+        "stage": "sft",
+        "flops": 7607272970649600.0,
+        "finished_at": "2026-12-08T02:15:51+00:00",
+        "run": "dummy",
+        "model_tag": "B-s1",
+        "step": 100,
+        "tokens": 9830400,
+        "mixture": "gsm8k:16,mbpp:8,tinygsm:0.125",
+        "parent": "sft:double-s1:1742",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98"
+          }
+        }
+      }
+    ],
+    "train_flops": 2.9708429556512195e+18
+  }
+}

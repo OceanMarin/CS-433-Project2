@@ -1,0 +1,4 @@
+JobID|JobName|State|ExitCode|Submit|Start|End|Elapsed|NodeList|AllocTRES
+5229333|fullbudget-data|CANCELLED by 336251|0:0|2026-12-07T20:59:52|2026-12-07T20:59:53|2026-12-07T21:07:51|00:07:58|kh063|billing=1725,cpu=5,energy=454387,gres/gpu:nvidia_h100_2g.24gb=1,gres/gpu=1,mem=28G,node=1
+5229533_0|fullbudget-pretrain|COMPLETED|0:0|2026-12-07T21:37:03|2026-12-07T21:58:16|2026-12-08T00:10:27|02:12:11|kl002|billing=8564,cpu=32,energy=23241822,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1
+5229533_1|fullbudget-pretrain|COMPLETED|0:0|2026-12-07T21:37:03|2026-12-07T22:14:03|2026-12-08T00:30:46|02:16:43|kl005|billing=8564,cpu=32,energy=23077071,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1

@@ -1,0 +1,2 @@
+JobID|JobName|State|ExitCode|Submit|Start|End|Elapsed|NodeList|AllocTRES
+42650301|w18-mbpp-final|PENDING|0:0|2026-12-08T20:01:01|Unknown|Unknown|00:00:00|None assigned|

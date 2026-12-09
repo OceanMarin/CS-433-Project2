@@ -1,0 +1,14 @@
+{
+  "strict": {
+    "rows": 543,
+    "targets": 29357
+  },
+  "broad": {
+    "rows": 613,
+    "targets": 25827
+  },
+  "strict_64_targets": 1878848,
+  "broad_epochs": 72.75122349102773,
+  "broad_selected_rows": 44596,
+  "broad_selected_targets": 1878853
+}

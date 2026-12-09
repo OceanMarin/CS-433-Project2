@@ -1,0 +1,9 @@
+JobID|JobName|State|ExitCode|Submit|Start|End|Elapsed|NodeList|AllocTRES
+5230728_0|w10-select-pre|COMPLETED|0:0|2026-12-08T00:49:06|2026-12-08T02:04:26|2026-12-08T04:04:24|01:59:58|kl012|billing=8564,cpu=32,energy=19597095,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1
+5230728_1|w10-select-pre|COMPLETED|0:0|2026-12-08T00:49:06|2026-12-08T04:06:12|2026-12-08T06:04:11|01:57:59|kl012|billing=8564,cpu=32,energy=15669725,gres/gpu:nvidia_l40s=4,gres/gpu=4,mem=188800M,node=1
+5230730_0|w10-select-sft|COMPLETED|0:0|2026-12-08T00:49:07|2026-12-08T06:04:11|2026-12-08T06:32:05|00:27:54|kl005|billing=2141,cpu=8,energy=4089337,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5230730_1|w10-select-sft|COMPLETED|0:0|2026-12-08T00:49:07|2026-12-08T06:04:11|2026-12-08T06:32:33|00:28:22|kl007|billing=2141,cpu=8,energy=4247829,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5230730_2|w10-select-sft|COMPLETED|0:0|2026-12-08T00:49:07|2026-12-08T06:04:11|2026-12-08T06:32:13|00:28:02|kl007|billing=2141,cpu=8,energy=4192593,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5230730_3|w10-select-sft|COMPLETED|0:0|2026-12-08T00:49:07|2026-12-08T06:32:06|2026-12-08T06:58:45|00:26:39|kl005|billing=2141,cpu=8,energy=4331668,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5230730_4|w10-select-sft|COMPLETED|0:0|2026-12-08T00:49:07|2026-12-08T06:32:13|2026-12-08T06:59:16|00:27:03|kl005|billing=2141,cpu=8,energy=4365721,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5230730_5|w10-select-sft|COMPLETED|0:0|2026-12-08T00:49:07|2026-12-08T06:32:40|2026-12-08T07:00:13|00:27:33|kl005|billing=2141,cpu=8,energy=4396029,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1

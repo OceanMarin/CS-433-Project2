@@ -1,0 +1,142 @@
+[
+  {
+    "betas": [
+      0.8,
+      0.96
+    ],
+    "eps": 1e-10,
+    "initial_lr": 0.0064,
+    "kind": "adamw",
+    "lr": 0.0028450000000000003,
+    "parameter_count": 1,
+    "weight_decay": 0.01
+  },
+  {
+    "betas": [
+      0.8,
+      0.995
+    ],
+    "eps": 1e-10,
+    "initial_lr": 0.24,
+    "kind": "adamw",
+    "lr": 0.1066875,
+    "parameter_count": 1,
+    "weight_decay": 0.001
+  },
+  {
+    "betas": [
+      0.8,
+      0.995
+    ],
+    "eps": 1e-10,
+    "initial_lr": 0.12,
+    "kind": "adamw",
+    "lr": 0.05334375,
+    "parameter_count": 6,
+    "weight_decay": 0.01
+  },
+  {
+    "betas": [
+      0.8,
+      0.95
+    ],
+    "eps": 1e-10,
+    "initial_lr": 0.004,
+    "kind": "adamw",
+    "lr": 0.0017781250000000002,
+    "parameter_count": 1,
+    "weight_decay": 0.05
+  },
+  {
+    "betas": [
+      0.96,
+      0.95
+    ],
+    "eps": 1e-10,
+    "initial_lr": 0.4,
+    "kind": "adamw",
+    "lr": 0.17781250000000004,
+    "parameter_count": 1,
+    "weight_decay": 0.0
+  },
+  {
+    "betas": [
+      0.8,
+      0.95
+    ],
+    "eps": 1e-10,
+    "initial_lr": 0.16000000000000003,
+    "kind": "adamw",
+    "lr": 0.07112500000000002,
+    "parameter_count": 3,
+    "weight_decay": 0.0
+  },
+  {
+    "beta2": 0.9,
+    "final_effective_matrix_lr": 0.007112500000000001,
+    "initial_effective_matrix_lr": 0.016,
+    "initial_lr": 0.016,
+    "kind": "muon",
+    "lr": 0.007112500000000001,
+    "matrix_shape": [
+      6,
+      12
+    ],
+    "momentum": 0.95,
+    "ns_steps": 5,
+    "parameter_count": 6,
+    "shape_multiplier": 1.0,
+    "weight_decay": 0.0
+  },
+  {
+    "beta2": 0.9,
+    "final_effective_matrix_lr": 0.007112500000000001,
+    "initial_effective_matrix_lr": 0.016,
+    "initial_lr": 0.016,
+    "kind": "muon",
+    "lr": 0.007112500000000001,
+    "matrix_shape": [
+      768,
+      768
+    ],
+    "momentum": 0.95,
+    "ns_steps": 5,
+    "parameter_count": 48,
+    "shape_multiplier": 1.0,
+    "weight_decay": 0.0
+  },
+  {
+    "beta2": 0.9,
+    "final_effective_matrix_lr": 0.007112500000000001,
+    "initial_effective_matrix_lr": 0.016,
+    "initial_lr": 0.016,
+    "kind": "muon",
+    "lr": 0.007112500000000001,
+    "matrix_shape": [
+      768,
+      3072
+    ],
+    "momentum": 0.95,
+    "ns_steps": 5,
+    "parameter_count": 12,
+    "shape_multiplier": 1.0,
+    "weight_decay": 0.0
+  },
+  {
+    "beta2": 0.9,
+    "final_effective_matrix_lr": 0.014225000000000002,
+    "initial_effective_matrix_lr": 0.032,
+    "initial_lr": 0.016,
+    "kind": "muon",
+    "lr": 0.007112500000000001,
+    "matrix_shape": [
+      3072,
+      768
+    ],
+    "momentum": 0.95,
+    "ns_steps": 5,
+    "parameter_count": 12,
+    "shape_multiplier": 2.0,
+    "weight_decay": 0.0
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "held_out_sha256": {
+    "fineweb": {
+      "part_00000.parquet": "883610cf960423884bcb3ffbe7e17917247ba948670a886bb95cbe4e308afc25"
+    },
+    "finemath_fullbudget": {
+      "part_00000.parquet": "16d5bd0f9bbc2331c12cdb1affcb24c6eeb9140460e1eb231ede0d2593b7000c"
+    },
+    "codeparrot_fullbudget": {
+      "part_00000.parquet": "921c97f792ba615ce1c9811b25f04f5a9144dceec2726d43d88b948973874bc9"
+    }
+  },
+  "d10": {
+    "base_step": 10809,
+    "width": 640,
+    "positions": 5667028992,
+    "total_params": 195952986,
+    "scaling_params": 70123820,
+    "model_config": {
+      "sequence_len": 1024,
+      "vocab_size": 32768,
+      "n_layer": 10,
+      "n_head": 5,
+      "n_kv_head": 5,
+      "n_embd": 640,
+      "window_pattern": "L"
+    },
+    "pretrain_flops_exact": 2830036436294565888,
+    "flops_per_position": 499386264,
+    "sft_flops_per_update": 49091667296256,
+    "parent_stop_cap": 2220,
+    "total_flops_at_cap": 2943929104421879808
+  },
+  "d12": {
+    "base_step": 6977,
+    "width": 768,
+    "positions": 3657957376,
+    "total_params": 286261730,
+    "scaling_params": 110100912,
+    "model_config": {
+      "sequence_len": 1024,
+      "vocab_size": 32768,
+      "n_layer": 12,
+      "n_head": 6,
+      "n_kv_head": 6,
+      "n_embd": 768,
+      "window_pattern": "L"
+    },
+    "pretrain_flops_exact": 2830716987531853824,
+    "flops_per_position": 773851824,
+    "sft_flops_per_update": 76072729706496,
+    "parent_stop_cap": 2125,
+    "total_flops_at_cap": 2999978811128807424
+  },
+  "d14": {
+    "base_step": 4737,
+    "width": 896,
+    "positions": 2483552256,
+    "total_params": 399114882,
+    "scaling_params": 164233804,
+    "model_config": {
+      "sequence_len": 1024,
+      "vocab_size": 32768,
+      "n_layer": 14,
+      "n_head": 7,
+      "n_kv_head": 7,
+      "n_embd": 896,
+      "window_pattern": "L"
+    },
+    "pretrain_flops_exact": 2830116177932451840,
+    "flops_per_position": 1139543640,
+    "sft_flops_per_update": 112021697986560,
+    "parent_stop_cap": 1416,
+    "total_flops_at_cap": 2999941072080076800
+  },
+  "d16": {
+    "base_step": 3351,
+    "width": 1024,
+    "positions": 1756889088,
+    "total_params": 536871738,
+    "scaling_params": 234881792,
+    "model_config": {
+      "sequence_len": 1024,
+      "vocab_size": 32768,
+      "n_layer": 16,
+      "n_head": 8,
+      "n_kv_head": 8,
+      "n_embd": 1024,
+      "window_pattern": "L"
+    },
+    "pretrain_flops_exact": 2829676289609170944,
+    "flops_per_position": 1610617488,
+    "sft_flops_per_update": 158330141540352,
+    "parent_stop_cap": 975,
+    "total_flops_at_cap": 2999881191765049344
+  },
+  "parent_data": {
+    "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+    "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+    "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98",
+    "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579"
+  },
+  "tail_data": {
+    "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+    "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+    "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98"
+  }
+}

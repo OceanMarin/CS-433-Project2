@@ -1,7 +1,8 @@
 """Rebuild the experiment index from the committed evaluation and checkpoint metadata."""
 import csv
 import json
-from pathlib import Path
+import math
+from pathlib import Path, PurePosixPath
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -12,6 +13,20 @@ for line in (HERE / "base-weights.sha256").read_text().splitlines():
     weight_hashes[path] = digest
 bases = {}
 records = []
+with (HERE / "sft-weights.csv").open(encoding="utf-8", newline="") as stream:
+    sft_weights = {}
+    sft_sources = {}
+    for row in csv.DictReader(stream):
+        name = row["run_id"]
+        assert name not in sft_weights, f"Duplicate SFT weight entry: {name}"
+        sft_weights[name] = row["kuma_sft_weights"]
+        # The original run directory keeps the trainer's model tag; the shared tree is a hard link to it.
+        sft_sources[name] = row.get("run_directory_weights") or row["kuma_sft_weights"]
+        if row.get("run_directory_weights"):
+            shared = PurePosixPath(row["kuma_sft_weights"])
+            assert shared.parent == PurePosixPath("/scratch/bche/results/checkpoints/sft", name), shared
+            assert shared.name == PurePosixPath(row["run_directory_weights"]).name, shared
+indexed_sft_weights = set()
 
 
 def read(path):
@@ -59,6 +74,21 @@ def record(study, name, path, pred, recipe, meta=None, uid=None):
     base = bases[uid] if uid else {}
     is_sft = meta and stages[-1]["stage"] == "sft"
     cfg = checkpoint["user_config"] if is_sft else {}
+    weights = sft_weights.get(name, "")
+    if weights:
+        assert is_sft and pred.is_file(), path
+        assert stages[0]["stage"] == "base_train", meta
+        assert all(stage["stage"] == "sft" for stage in stages[1:]), meta
+        budget = ev["budget"]
+        assert budget["pretrain_flops"] == base["pretrain_flops"], path
+        assert math.isclose(budget["sft_flops"], sum(stage["flops"] for stage in stages[1:])), path
+        weight_path = PurePosixPath(sft_sources[name])
+        assert weight_path.is_relative_to("/scratch/bche"), weights
+        assert weight_path.name == f"model_{stages[-1]['step']:06d}.pt", weights
+        kind, tag, *step = ev["model"].split(":")
+        assert kind == "sft" and weight_path.parent.name == tag, weights
+        assert not step or step == [str(stages[-1]["step"])], weights
+        indexed_sft_weights.add(name)
     if pred.is_file():
         with pred.open(encoding="utf-8") as stream:
             rows = [json.loads(line) for line in stream if line.strip()]
@@ -67,6 +97,9 @@ def record(study, name, path, pred, recipe, meta=None, uid=None):
             subset = [r for r in rows if r["family"]+"/"+r["subset"] == key]
             assert len(subset) == sub["n"]
             assert abs(sum(r["correct"] for r in subset)/len(subset)-sub["accuracy"]) < 1e-10
+        assert math.isclose(summary["final_score"],
+                            sum(sub["accuracy"] for sub in summary["subsets"].values()) /
+                            len(summary["subsets"])), path
     records.append(dict(study=study, run_id=name, run_owner="Marin" if study=="team-reference" else "bche", base_id=base.get("base_id",""),
         sft_recipe=recipe, pretrain_steps=base.get("pretrain_steps",""),
         pretrain_mixture=base.get("pretrain_mixture",""), pretrain_matrix_lr=base.get("pretrain_matrix_lr",""),
@@ -78,7 +111,7 @@ def record(study, name, path, pred, recipe, meta=None, uid=None):
         training_flops=ev["budget"]["total_flops"], sft_flops=ev["budget"]["sft_flops"],
         math_pct=100*summary["families"]["math"], code_pct=100*summary["families"]["code"],
         overall_pct=100*summary["final_score"], summary_path=relative(path),
-        predictions_path=relative(pred) if pred.is_file() else ""))
+        predictions_path=relative(pred) if pred.is_file() else "", kuma_sft_weights=weights))
 
 
 # The folder names match the study and arm in the Kuma weight manifest.
@@ -110,6 +143,7 @@ assert {relative(path) for path in (HERE/"bases").glob("*/*/base-meta.json")} ==
 }
 for name in ("sl192","sl192_s123"):
     record("team-reference",name,ROOT/(name+".json"),ROOT/(name+"_outputs.jsonl"),"marin-sl192")
+assert indexed_sft_weights == sft_weights.keys()
 write_csv("checkpoints.csv",list(bases.values()))
 write_csv("runs.csv",records)
 print(f"Verified {len(records)} evaluations and {len(bases)} base identities.")

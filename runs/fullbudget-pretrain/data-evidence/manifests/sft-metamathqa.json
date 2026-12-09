@@ -1,0 +1,57 @@
+{
+  "name": "metamathqa",
+  "kind": "sft",
+  "pipeline_version": "1.1",
+  "spec": {
+    "registry": "metamathqa"
+  },
+  "inputs": [
+    {
+      "registry": "metamathqa",
+      "desc": "MetaMathQA, GSM8K-derived subset (~240K; LLM-generated)"
+    }
+  ],
+  "counts": {
+    "raw": 240000,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 6291,
+    "contaminated": 0,
+    "train": 233209,
+    "val": 500
+  },
+  "train_chars": 173793538,
+  "decontamination": {
+    "suites": [
+      {
+        "file": "code_val.jsonl",
+        "dir": "val",
+        "sha256": "f3238825c9dde6e5f2d4498e6ccd29e78cf80ed243bd5f6f838c5bf185051be3"
+      },
+      {
+        "file": "math_val.jsonl",
+        "dir": "val",
+        "sha256": "a445664d1854803d06ae3081086c29e1fe67df3ab38019aec8f3d1e3f6ff20dd"
+      }
+    ],
+    "ngram": 13,
+    "ngram_short": 8,
+    "removed": 0,
+    "examples": []
+  },
+  "data_flops": 0.0,
+  "outputs": [
+    {
+      "file": "train.jsonl",
+      "bytes": 195608318,
+      "content_sha256": "053bb6223df99f866fe15eb55972d0c3043415f5ffd0faa299bde17e3fc23202"
+    },
+    {
+      "file": "val.jsonl",
+      "bytes": 421781,
+      "content_sha256": "21628c6932eca87c4275a75ebe84c8943445207c50fdc0521fdef15188c86e89"
+    }
+  ],
+  "fingerprint": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579",
+  "built_at": "2026-12-07T13:59:44+00:00"
+}

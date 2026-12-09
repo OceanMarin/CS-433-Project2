@@ -1,0 +1,53 @@
+{
+  "checkpoints": {
+    "fineweb-wd025": "/scratch/bche/cs433-fullbudget-pretrain-wd-a5c7c4a/nanochat/base_checkpoints/d12:6977"
+  },
+  "sequence_length": 1024,
+  "sources": {
+    "fineweb": {
+      "fingerprint": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+      "document_count": 2000,
+      "val_content_hashes": {
+        "val/part_00000.parquet": "04b4f327b7f800f6d4e367f3d26306281a73b8b367322a4e2ee76b1c69c1e489"
+      },
+      "window_sha256": "ad15c9756308eaf45a3fda3a49189cecde98bba273c3200c04332b644c8f30d4",
+      "target_positions": 1320960,
+      "text_target_positions": 1318961,
+      "target_bytes": 5924190,
+      "discarded_tail_tokens": 485,
+      "bpb": {
+        "fineweb-wd025": 1.1564445694810506
+      }
+    },
+    "finemath_fullbudget": {
+      "fingerprint": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27",
+      "document_count": 2000,
+      "val_content_hashes": {
+        "val/part_00000.parquet": "cf6f19171e26b5d408290ccbeff6fd50433e8300872288471ce430fa20558d4d"
+      },
+      "window_sha256": "633ce67519ff85e3761c1a1051f11efe469b440cdd37adc8fd96ac99aef23473",
+      "target_positions": 3118080,
+      "text_target_positions": 3116081,
+      "target_bytes": 9799897,
+      "discarded_tail_tokens": 487,
+      "bpb": {
+        "fineweb-wd025": 1.6531720325603914
+      }
+    },
+    "codeparrot_fullbudget": {
+      "fingerprint": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71",
+      "document_count": 2000,
+      "val_content_hashes": {
+        "val/part_00000.parquet": "bbe709a05eedadf822e0ced7c6eb5536003fc0bc0f47462cdaf5c635feafe22b"
+      },
+      "window_sha256": "cbfda22534d3ce5bd7e4a569cfab5a8e25d8b254dd9a1bc321c306c53540119f",
+      "target_positions": 9346048,
+      "text_target_positions": 9344049,
+      "target_bytes": 19308528,
+      "discarded_tail_tokens": 882,
+      "bpb": {
+        "fineweb-wd025": 1.8222294233710346
+      }
+    }
+  }
+}

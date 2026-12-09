@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+runner=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+root=$(dirname "$runner")
+previous=/scratch/bche/cs433-sft-code-9796ab9
+diagnosis=/scratch/bche/cs433-sft-diagnosis-9796ab9/runner
+marin=/scratch/bche/cs433-marin-integration-9796ab9
+repo=$marin/repo
+venv=$repo/.venv
+python=$venv/bin/python
+base_tag=pre6977_sft417
+base=/scratch/bche/results/checkpoints/full-budget/$base_tag/base
+export NANOCHAT_BASE_DIR=$root/nanochat
+export PYTHONPATH="$repo:$runner:$previous/runner"
+export HF_HOME=$root/hf-cache XDG_CACHE_HOME=$root/cache
+export TORCHINDUCTOR_CACHE_DIR=$root/cache/torchinductor TRITON_CACHE_DIR=$root/cache/triton
+export WANDB_MODE=disabled OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+cd "$repo"

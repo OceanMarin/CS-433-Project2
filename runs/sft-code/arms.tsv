@@ -1,0 +1,10 @@
+arm	seed	mixture
+magicoder-16	1	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5,magicoder_code:16
+magicoder-16	2	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5,magicoder_code:16
+magicoder-16	42	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5,magicoder_code:16
+magicoder-64	1	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5,magicoder_code:64
+magicoder-64	2	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5,magicoder_code:64
+magicoder-64	42	gsm8k:4,mbpp:8,tinygsm:1,metamathqa:0.5,magicoder_code:64
+tinygsm-half	1	gsm8k:4,mbpp:8,tinygsm:0.5,metamathqa:0.5
+tinygsm-half	2	gsm8k:4,mbpp:8,tinygsm:0.5,metamathqa:0.5
+tinygsm-half	42	gsm8k:4,mbpp:8,tinygsm:0.5,metamathqa:0.5

@@ -1,0 +1,65 @@
+{
+  "name": "tinygsm",
+  "kind": "sft",
+  "pipeline_version": "1.1",
+  "spec": {
+    "registry": "tinygsm",
+    "max_docs": 300000
+  },
+  "inputs": [
+    {
+      "registry": "tinygsm",
+      "desc": "TinyGSM, first shard (~700K problems with Python solutions, python_math format; LLM-generated)"
+    }
+  ],
+  "counts": {
+    "raw": 696830,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 17197,
+    "contaminated": 1,
+    "train": 300000,
+    "val": 500
+  },
+  "train_chars": 221266953,
+  "decontamination": {
+    "suites": [
+      {
+        "file": "code_val.jsonl",
+        "dir": "val",
+        "sha256": "f3238825c9dde6e5f2d4498e6ccd29e78cf80ed243bd5f6f838c5bf185051be3"
+      },
+      {
+        "file": "math_val.jsonl",
+        "dir": "val",
+        "sha256": "a445664d1854803d06ae3081086c29e1fe67df3ab38019aec8f3d1e3f6ff20dd"
+      }
+    ],
+    "ngram": 13,
+    "ngram_short": 8,
+    "removed": 1,
+    "examples": [
+      {
+        "eval_items": [
+          "gsm8k_easy/733"
+        ],
+        "text": "Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nLeo and Nora sold lemonade at a stand. Leo sold 15 cups at 25 cents each and Nora sold 20 cups at 2"
+      }
+    ]
+  },
+  "data_flops": 0.0,
+  "outputs": [
+    {
+      "file": "train.jsonl",
+      "bytes": 252405103,
+      "content_sha256": "79ed4fb95ae01f8c2e4f1d9f32f87f31c2c809a8994b3829867f26f577e02140"
+    },
+    {
+      "file": "val.jsonl",
+      "bytes": 414671,
+      "content_sha256": "da46997db666c8cad27fd34419066700950c343d2733186bc30389604fb22e9a"
+    }
+  ],
+  "fingerprint": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98",
+  "built_at": "2026-12-07T13:58:13+00:00"
+}

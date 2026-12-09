@@ -1,0 +1,38 @@
+{
+  "flops_per_position": 773851824,
+  "pretrain_flops": 2830716987531853824,
+  "projected_combo_totals": {
+    "75": 2968941137408557056,
+    "100": 2970842955651219456
+  },
+  "parent_steps": 1742,
+  "prompt_lengths": {
+    "count": 638,
+    "min": 12,
+    "max": 290,
+    "official_max_new_tokens": 512
+  },
+  "pretrain_sources": {
+    "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+    "finemath_fullbudget": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27",
+    "codeparrot_fullbudget": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71"
+  },
+  "sft_sources": {
+    "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+    "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+    "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98",
+    "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579"
+  },
+  "cpu_loader_check": {
+    "boundary": {
+      "fineweb": 37512,
+      "finemath_fullbudget": 91572,
+      "codeparrot_fullbudget": 92217
+    },
+    "final": {
+      "fineweb": 37512,
+      "finemath_fullbudget": 458081,
+      "codeparrot_fullbudget": 286113
+    }
+  }
+}

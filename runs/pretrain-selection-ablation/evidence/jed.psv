@@ -1,0 +1,2 @@
+JobID|JobName|State|ExitCode|Submit|Start|End|Elapsed|NodeList|AllocTRES
+42589105|w12-ablation-data|COMPLETED|0:0|2026-12-08T08:29:45|2026-12-08T08:29:46|2026-12-08T10:51:09|02:21:23|jst047|billing=12,cpu=12,mem=48G,node=1

@@ -1,0 +1,10 @@
+JobID|State|ExitCode|Elapsed|NodeList|AllocTRES
+5229893_0|COMPLETED|0:0|00:05:03|kl003|billing=2141,cpu=8,energy=844126,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229893_1|COMPLETED|0:0|00:05:38|kl015|billing=2141,cpu=8,energy=798751,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229893_2|COMPLETED|0:0|00:04:25|kl006|billing=2141,cpu=8,energy=670007,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229893_3|COMPLETED|0:0|00:04:48|kl010|billing=2141,cpu=8,energy=673024,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229893_4|COMPLETED|0:0|00:04:45|kl010|billing=2141,cpu=8,energy=631869,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229893_5|COMPLETED|0:0|00:05:27|kl009|billing=2141,cpu=8,energy=846885,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229893_6|COMPLETED|0:0|00:08:21|kl015|billing=2141,cpu=8,energy=1146793,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229893_7|COMPLETED|0:0|00:07:38|kl006|billing=2141,cpu=8,energy=1095076,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1
+5229893_8|COMPLETED|0:0|00:07:26|kl013|billing=2141,cpu=8,energy=1053237,gres/gpu:nvidia_l40s=1,gres/gpu=1,mem=40G,node=1

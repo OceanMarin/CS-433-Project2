@@ -1,0 +1,11 @@
+{
+  "sft": {
+    "magicoder_code": {
+      "registry": "magicoder",
+      "filter": "sft_code_filter:visible_python",
+      "seed": 1337,
+      "data_flops": 0,
+      "notes": "Select solutions beginning with Python code that retain at least 32 code tokens or the entire code block after 192-position rendering. Text is unchanged."
+    }
+  }
+}

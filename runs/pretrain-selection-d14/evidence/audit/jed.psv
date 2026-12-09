@@ -1,0 +1,2 @@
+JobID|JobName|State|ExitCode|Submit|Start|End|Elapsed|NodeList|AllocTRES
+42587855|w10b-audit|COMPLETED|0:0|2026-12-08T07:09:39|2026-12-08T07:09:39|2026-12-08T07:23:36|00:13:57|jst277|billing=12,cpu=12,mem=48G,node=1
