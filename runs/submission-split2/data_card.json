@@ -1,0 +1,87 @@
+{
+  "notes": "The standard pipeline built and decontaminated the catalog sources. W2 pretraining uses random initialization and a nominal 20/40/40 FineWeb/FineMath/CodeParrot mixture. Two SFT branches on the same W2 base use seeds 101 and 102. Each branch selects complete parent conversations and isolates packed conversations during parent training, then uses standard packing in the 192-position tail. The single submitted policy is the 50/50 parameter average of the two independently trained tail-25 checkpoints. The ledger counts one base and both SFT branches in full. RL and model-based data selection compute are zero.",
+  "sources": [
+    {
+      "name": "codeparrot_fullbudget",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 8
+      },
+      "train_docs": 381692,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Eight CodeParrot-clean shards supply 40% of the nominal pretraining mixture."
+    },
+    {
+      "name": "finemath_fullbudget",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "finemath",
+        "num_shards": 10
+      },
+      "train_docs": 1044790,
+      "contaminated_removed": 10,
+      "data_flops": 0.0,
+      "how_used": "Ten FineMath-4+ shards supply 40% of the nominal pretraining mixture."
+    },
+    {
+      "name": "fineweb",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 4
+      },
+      "train_docs": 4182360,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Four FineWeb shards train the fixed tokenizer and supply 20% of the nominal pretraining mixture."
+    },
+    {
+      "name": "gsm8k",
+      "kind": "sft",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7100,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "In each SFT branch, repeat complete parent-fit training rows eight times and the full built training source 16 times in the tail."
+    },
+    {
+      "name": "mbpp",
+      "kind": "sft",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 446,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "In each SFT branch, repeat complete parent-fit training rows 16 times and the full built training source eight times in the tail."
+    },
+    {
+      "name": "metamathqa",
+      "kind": "sft",
+      "spec": {
+        "registry": "metamathqa"
+      },
+      "train_docs": 233209,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Use one copy of the complete parent-fit training rows during each branch's SFT parent."
+    },
+    {
+      "name": "tinygsm",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 300000
+      },
+      "train_docs": 300000,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "Cap the built source at 300,000 training rows. In each branch repeat complete parent-fit rows twice and use the first 12.5% of the built training source for the tail."
+    }
+  ],
+  "data_flops": 0.0
+}

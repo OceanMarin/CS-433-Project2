@@ -5,9 +5,10 @@ import sys
 
 from combo_reference import SEEDS, SUBSETS, compare, evaluation, run_stats
 from model_variant import ARMS
-from verify import FINAL, MIXTURE, pilot_table, read, sft_meta, verify_base
+from verify import FINAL, MIXTURE, SFT_EXTEND_SEEDS, pilot_table, read, sft_meta, verify_base
 
 TAILS = (25, 75)
+ALL_SEEDS = (*SEEDS, *SFT_EXTEND_SEEDS)
 
 
 def row(*cells):
@@ -19,13 +20,13 @@ def head(*cells):
     row(*("---" for _ in cells))
 
 
-def scores(root, arm, config):
+def scores(root, arm, config, seed_list=ALL_SEEDS):
     runs = {}
     out = root / "full" / arm
     if (out / "base.done").is_file():
         verify_base(root, "full", arm)
     for step in TAILS:
-        for seed in SEEDS:
+        for seed in seed_list:
             if not (out / "results" / f"completed-{seed}").is_file():
                 continue
             stem = out / "results" / f"stacked-tail-s{seed}-{step}"
@@ -38,6 +39,46 @@ def scores(root, arm, config):
                 assert receipt["budget"][key] == sum(s["flops"] for s in ledger["stages"] if s["stage"] == stage)
             runs[step, seed] = result
     return runs
+
+
+def print_seed_table(results, full_arms, seed_group, label):
+    print(f"\n## Stage B official validation ({label})\n")
+    head("Architecture", "Tail", "SFT seed", "Official", "Arithmetic", "GSM8K Easy", "Python Math", "MBPP Easy", "Total FLOPs")
+    complete = {}
+    for arm in full_arms:
+        runs = results[arm]
+        complete[arm] = {}
+        for step in TAILS:
+            for seed in seed_group:
+                if (step, seed) not in runs:
+                    continue
+                receipt, _ = runs[step, seed]
+                summary = receipt["summary"]
+                row(arm, step, seed, f'{100 * summary["final_score"]:.2f}%',
+                    *(f'{100 * summary["subsets"][k]["accuracy"]:.2f}%' for k in SUBSETS),
+                    f'{receipt["budget"]["total_flops"]:.12e}')
+            if all((step, seed) in runs for seed in seed_group):
+                trio = [runs[step, seed] for seed in seed_group]
+                stats = run_stats(trio)
+                complete[arm][step] = trio, stats
+                row(arm, step, "Mean", f'{stats["mean_pct"]:.2f}%',
+                    *(f'{stats["means"][k]:.2f}%' for k in SUBSETS), f'{trio[0][0]["budget"]["total_flops"]:.12e}')
+    return complete
+
+
+def print_paired_table(complete, candidates, label):
+    print(f"\n## Paired changes vs fresh w2 control ({label}, pp)\n")
+    head("Contrast", "Tail", "Official Δ", "Item 95% CI", "SFT seed 95% CI", "Arithmetic Δ", "GSM8K Easy Δ", "Python Math Δ", "MBPP Easy Δ")
+    for arm in candidates:
+        for step in TAILS:
+            if step not in complete.get(arm, {}) or step not in complete.get("w2", {}):
+                continue
+            left, left_stats = complete[arm][step]
+            right, right_stats = complete["w2"][step]
+            change = compare(left, right)
+            intervals = [f"[{a:+.2f}, {b:+.2f}]" for a, b in (change["item_ci_pp"], change["seed_ci_pp"])]
+            row(f"{arm} − w2", step, f'{change["mean_pp"]:+.2f}', *intervals,
+                *(f'{left_stats["means"][k] - right_stats["means"][k]:+.2f}' for k in SUBSETS))
 
 
 def main(root):
@@ -110,40 +151,37 @@ def main(root):
         row(arm, plan[arm]["full_steps"], *(f'{bpb["sources"][name]["bpb"]:.6f}' for name in MIXTURE),
             f'{exact["batched_exact_matches"]}/{exact["num_prompts"]} exact')
 
-    print("\n## Stage B official validation (W34 stacked SFT, strict deterministic)\n")
-    head("Architecture", "Tail", "SFT seed", "Official", "Arithmetic", "GSM8K Easy", "Python Math", "MBPP Easy", "Total FLOPs")
     results = {arm: scores(root, arm, config) for arm in full_arms}
-    complete = {}
-    for arm, runs in results.items():
-        complete[arm] = {}
-        for step in TAILS:
-            for seed in SEEDS:
-                if (step, seed) not in runs:
-                    continue
-                receipt, _ = runs[step, seed]
-                summary = receipt["summary"]
-                row(arm, step, seed, f'{100 * summary["final_score"]:.2f}%',
-                    *(f'{100 * summary["subsets"][k]["accuracy"]:.2f}%' for k in SUBSETS),
-                    f'{receipt["budget"]["total_flops"]:.12e}')
-            if all((step, seed) in runs for seed in SEEDS):
-                trio = [runs[step, seed] for seed in SEEDS]
-                stats = run_stats(trio)
-                complete[arm][step] = trio, stats
-                row(arm, step, "Mean", f'{stats["mean_pct"]:.2f}%',
-                    *(f'{stats["means"][k]:.2f}%' for k in SUBSETS), f'{trio[0][0]["budget"]["total_flops"]:.12e}')
+    complete_init = print_seed_table(results, full_arms, SEEDS, "W34 stacked SFT, strict deterministic, seeds 1/2/42")
+    print_paired_table(complete_init, passing, "seeds 1/2/42")
 
-    print("\n## Paired changes vs fresh w2 control (pp)\n")
-    head("Contrast", "Tail", "Official Δ", "Item 95% CI", "SFT seed 95% CI", "Arithmetic Δ", "GSM8K Easy Δ", "Python Math Δ", "MBPP Easy Δ")
-    for arm in passing:
-        for step in TAILS:
-            if step not in complete.get(arm, {}) or step not in complete.get("w2", {}):
-                continue
-            left, left_stats = complete[arm][step]
-            right, right_stats = complete["w2"][step]
-            change = compare(left, right)
-            intervals = [f"[{a:+.2f}, {b:+.2f}]" for a, b in (change["item_ci_pp"], change["seed_ci_pp"])]
-            row(f"{arm} − w2", step, f'{change["mean_pp"]:+.2f}', *intervals,
-                *(f'{left_stats["means"][k] - right_stats["means"][k]:+.2f}' for k in SUBSETS))
+    sft_gate_path = root / "sft-gate.json"
+    print("\n## SFT +1.0 pp extension gate (tail 25, seeds 1/2/42 -> seeds 3/4/5)\n")
+    if not sft_gate_path.is_file():
+        print("Extension gate: Pending initial 3-seed SFT completion.")
+    else:
+        sft_gate = read(sft_gate_path)
+        ext_passing = sft_gate["passing_arms"]
+        head("Candidate", "Tail-25 Δ (pp)", "Item 95% CI", "Seed 95% CI", "Tail-75 Δ (pp)", "Decision")
+        for arm in passing:
+            d = sft_gate["decisions"][arm]
+            row(arm, f'{d["tail25_delta_pp"]:+.2f}',
+                f'[{d["tail25_item_ci_pp"][0]:+.2f}, {d["tail25_item_ci_pp"][1]:+.2f}]',
+                f'[{d["tail25_seed_ci_pp"][0]:+.2f}, {d["tail25_seed_ci_pp"][1]:+.2f}]',
+                f'{d["tail75_delta_pp"]:+.2f}', "EXTEND (seeds 3,4,5)" if d["passed"] else "STOP")
+        if ext_passing:
+            ext_arms = sft_gate["extend_arms"]
+            complete_ext = print_seed_table(results, ext_arms, SFT_EXTEND_SEEDS, "extension seeds 3/4/5")
+            print_paired_table(complete_ext, ext_passing, "seeds 3/4/5")
+            complete_all = print_seed_table(results, ext_arms, ALL_SEEDS, "pooled seeds 1/2/42/3/4/5")
+            if all(25 in complete_all.get(a, {}) for a in ext_arms):
+                print("\n### Pooled 6-seed tail-25 summary\n")
+                head("Arm", "6-seed mean", "Δ vs w2 (pp)", "Arithmetic", "GSM8K Easy", "Python Math", "MBPP Easy")
+                w2_stats = complete_all["w2"][25][1]
+                for arm in ext_arms:
+                    _, st = complete_all[arm][25]
+                    delta = "—" if arm == "w2" else f'{st["mean_pct"] - w2_stats["mean_pct"]:+.2f}'
+                    row(arm, f'{st["mean_pct"]:.2f}%', delta, *(f'{st["means"][k]:.2f}%' for k in SUBSETS))
 
 
 if __name__ == "__main__":

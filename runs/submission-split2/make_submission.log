@@ -1,0 +1,17 @@
+[policy] /scratch/bche/results/checkpoints/sft/weight-averaging/split2-r01 step 0: 5 ledger stages, 3.000e+18 training FLOPs
+    - base_train: 2.830e+18 FLOPs (d14, step 4737)
+    -        sft: 8.211e+16 FLOPs (parent, step 733)
+    -        sft: 2.801e+15 FLOPs (tail, step 25)
+    -        sft: 8.211e+16 FLOPs (parent, step 733)
+    -        sft: 2.801e+15 FLOPs (tail, step 25)
+Data: 7 sources in the lineage, C_data = 0.000e+00 FLOPs (see data_manifest.json)
+Budget (inference is fixed and not charged):
+            C_pretrain: 2.830e+18 FLOPs ( 94.34% of budget)
+                 C_SFT: 1.698e+17 FLOPs (  5.66% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 3.000e+18 FLOPs (100.00% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+
+Submission written to /scratch/bche/results/submission/w41b-split2-r01. Next, dry-run it on the validation suite (score + budget):
+    python -m scripts.evaluate --submission /scratch/bche/results/submission/w41b-split2-r01

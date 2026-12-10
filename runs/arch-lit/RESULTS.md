@@ -1,6 +1,6 @@
 # W47 literature-backed d14 architecture screen at matched FLOPs
 
-**Queued on Kuma.** All four architectures (`w2` control, `gated-attn`, `canon`, `bigram-hash`) passed CPU FLOP verification (`scripts.check_flops` at `d4` and `d14`), token-for-token ragged-batched exactness proofs (`14/14` exact on CPU `fp32`; `canon` `14/14` exact on CUDA `fp32` and `bigram-hash` `14/14` exact on CUDA `bf16`), strict deterministic GPU `torch.compile` + `MuonAdamW` step checks, and full 638-item official evaluator CPU smoke tests via `scripts/evaluate.py` (`w5-capture.py`). Stage A pilot array `5252115` and auto-gating Stage B dispatcher `5252117` are queued on Kuma. Trained Stage A, gate, and Stage B results are pending.
+**Stage A and Stage B pretraining completed; Stage B SFT arrays resubmitted and queued.** In Stage A (25% length), `canon` (`+0.006510` combined FineMath+CodeParrot BPB gain, `-0.008092` FineWeb Δ) and `bigram-hash` (`+0.013449` combined gain, `-0.001957` FineWeb Δ) passed the pre-registered BPB gate, while `gated-attn` failed (`-0.003423` combined gain). Stage B full pretraining (`w2` 4,737 steps, `canon` 4,725 steps, `bigram-hash` 4,737 steps) completed cleanly with `14/14` GPU `float32` exactness on every arm; `bigram-hash` improved CodeParrot BPB by `0.010469` and FineMath BPB by `0.003698`, and `canon` improved FineWeb BPB by `0.006642`, FineMath by `0.001852`, and CodeParrot by `0.002862`. Initial Stage B SFT arrays (`5259718`, `5259722`, `5259726`) failed at launch due to `torchrun` parsing `--run dummy` as `--run-path`; `sft.sh` is fixed (`--` before the script and `--run=dummy`), and retry arrays (`5264017`, `5264019`, `5264021`) plus `+1.0 pp` extension gate `5264023` (to extend to seeds `3, 4, 5`) are queued reusing the completed bases.
 
 ## Literature rationale
 
@@ -54,30 +54,47 @@ All lineages satisfy `<= 3e18` FLOPs at tail 25, tail 75, and even tail 100. CPU
 
 - **Stage A (pilot):** 25% of W2 updates (`1,184` W2/bigram-hash, `1,181` canon, `1,118` gated-attn) with `warmup_steps=40` and `warmdown_ratio=0.25` on W2's 4×L40S layout (`20/40/40` FineWeb/FineMath/CodeParrot). Evaluated with W39's `bpb.py` (`10,485,760` held-out positions per source, identical token digests), `w5-capture.py` (`638/638`), and GPU `prove_exactness.py`.
 - **Pre-registered gate:** A candidate passes iff `(w2_FineMath_BPB - arm_FineMath_BPB) + (w2_CodeParrot_BPB - arm_CodeParrot_BPB) >= 0.005` AND `arm_FineWeb_BPB - w2_FineWeb_BPB <= 0.005`.
-- **Stage B (auto-submitted):** `w47-gate` (`5252117`) automatically evaluates the gate after `w47-pilot` (`5252115`) completes, writes `gate.json`, and submits full pretraining + W34 stacked SFT (`256 × 24 × 384`, 1,416 updates, LR frac `0.8`, `gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1`) + tail (`192 × 32 × 512`, 150-update horizon, `stop-after 75`, LR frac `0.4`, `gsm8k:16,mbpp:8,tinygsm:0.125`) in strict deterministic SFT (`W47_STRICT=1`, `CUBLAS_WORKSPACE_CONFIG=:4096:8`, math SDP, seeds `1, 2, 42`), evaluated at tail `25` (primary) and `75`, for the fresh `w2` control and each gate-passing candidate.
+- **Stage B (auto-submitted):** `w47-gate` (`5252117`) evaluated the Stage A gate, wrote `gate.json` (`passing_arms: ["canon", "bigram-hash"]`), and submitted full pretraining + W34 stacked SFT (`256 × 24 × 384`, 1,416 updates, LR frac `0.8`, `gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1`) + tail (`192 × 32 × 512`, 150-update horizon, `stop-after 75`, LR frac `0.4`, `gsm8k:16,mbpp:8,tinygsm:0.125`) in strict deterministic SFT (`W47_STRICT=1`, `CUBLAS_WORKSPACE_CONFIG=:4096:8`, math SDP, seeds `1, 2, 42`), evaluated at tail `25` (primary) and `75`.
+- **SFT retry & extension gate:** Initial SFT arrays `5259718`, `5259722`, `5259726` failed immediately (`exit 2:0`) with `torchrun: error: ambiguous option: --run could match --run-path, --run_path` because `--` was omitted before `"$runner/launch.py"`. Fixed `sft.sh` to pass `-- "$runner/launch.py"` and `--run=dummy`, added an automatic `+1.0 pp` tail-25 extension gate (`w47-sft-gate` `5264023`) to extend passing candidates and `w2` to seeds `3, 4, 5`, and resubmitted SFT arrays `5264017`, `5264019`, `5264021` reusing the completed Stage B bases.
 
-## Pending results
+## Stage A & Stage B results
 
 ### Stage A pilot BPB, exactness, and gate
 
-| Architecture | Updates | FLOPs | FineWeb BPB | FineMath BPB | CodeParrot BPB | Combined FM+CP gain | FineWeb Δ | Gate | Median pos/s | Exactness (GPU) |
+| Architecture | Updates | FLOPs | FineWeb BPB | FineMath BPB | CodeParrot BPB | Combined FM+CP gain | FineWeb Δ | Gate | Median pos/s | Exactness (GPU `fp32`) |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---:|---|
-| `w2` | 1,184 | 7.0738e+17 | Pending | Pending | Pending | — | — | Control | Pending | Pending |
-| `gated-attn` | 1,118 | 7.0748e+17 | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
-| `canon` | 1,181 | 7.0727e+17 | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
-| `bigram-hash` | 1,184 | 7.0738e+17 | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
+| `w2` | 1,184 | 7.073797e+17 | 1.113681 | 0.770170 | 0.540951 | — | — | Control | 368,658 | 14/14 exact |
+| `gated-attn` | 1,118 | 7.074762e+17 | 1.111516 | 0.772222 | 0.542321 | -0.003423 | -0.002165 | FAIL | 347,582 | 14/14 exact |
+| `canon` | 1,181 | 7.072650e+17 | 1.105588 | 0.767285 | 0.537326 | +0.006510 | -0.008092 | PASS | 263,050 | 14/14 exact |
+| `bigram-hash` | 1,184 | 7.073797e+17 | 1.111724 | 0.766187 | 0.531485 | +0.013449 | -0.001957 | PASS | 356,970 | 14/14 exact |
 
-### Stage B full-screen SFT
+### Stage B full-screen BPB and exactness
 
-Pending Stage A gate decision.
+| Architecture | Updates | FineWeb BPB | FineMath BPB | CodeParrot BPB | Exactness (GPU `fp32`) |
+|---|---:|---:|---:|---:|---|
+| `w2` | 4,737 | 1.029506 | 0.681889 | 0.443584 | 14/14 exact |
+| `canon` | 4,725 | 1.022864 | 0.680037 | 0.440722 | 14/14 exact |
+| `bigram-hash` | 4,737 | 1.027368 | 0.678191 | 0.433115 | 14/14 exact |
+
+### Stage B official validation & SFT extension gate
+
+Pending completion of SFT retry arrays `5264017`, `5264019`, `5264021` (seeds `1, 2, 42`, tails `25` and `75`) and `+1.0 pp` extension gate `5264023` (seeds `3, 4, 5`).
 
 ## Kuma provenance & collection
 
 - **Scratch root:** `/scratch/bche/cs433-arch-lit-w47`
 - **Pinned repo:** `/scratch/bche/cs433-marin-integration-9796ab9/repo` (`9796ab994331a7eabc27792091aedb5c76e2dd2d`)
 - **Slurm jobs:**
-  - `5252115_[0-3%2]` (`w47-pilot`, `l40s`, 4×L40S, tasks `0..3` = `w2, gated-attn, canon, bigram-hash`, queued `Priority`)
-  - `5252117` (`w47-gate`, `mig12gb`, `--dependency=afterok:5252115`, evaluates `gate.json` and automatically submits `w47-full-<arm>` and `w47-sft-<arm>` for `w2` + passing candidates)
+  - `5252115_[0-3]` (`w47-pilot`, `COMPLETED`, `0:0`)
+  - `5252117` (`w47-gate`, `COMPLETED`, `0:0`)
+  - `5259716` (`w47-full-w2`, `COMPLETED`, `0:0`, `01:57:03`)
+  - `5259720` (`w47-full-canon`, `COMPLETED`, `0:0`, `02:45:42`)
+  - `5259724` (`w47-full-bigram-hash`, `COMPLETED`, `0:0`, `02:00:30`)
+  - `5259718_[0-2]`, `5259722_[0-2]`, `5259726_[0-2]` (initial SFT arrays, `FAILED`, `2:0`, `torchrun --run` bug)
+  - `5264017_[0-2%3]` (`w47-sft-w2` retry, seeds `1, 2, 42`, `PD (Priority)`)
+  - `5264019_[0-2%3]` (`w47-sft-canon` retry, seeds `1, 2, 42`, `PD (Priority)`)
+  - `5264021_[0-2%3]` (`w47-sft-bigram-hash` retry, seeds `1, 2, 42`, `PD (Priority)`)
+  - `5264023` (`w47-sft-gate`, `mig12gb`, `--dependency=afterok:5264017:5264019:5264021`, checks `+1.0 pp` tail-25 gate and submits `w47-sft-ext-<arm>` for seeds `3, 4, 5`)
 
 Collect status, gate decisions, and rendered tables with:
 

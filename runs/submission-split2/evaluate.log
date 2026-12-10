@@ -1,0 +1,24 @@
+Autodetected device type: cuda
+Model: /scratch/bche/results/submission/w41b-split2-r01/policy | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 65.62% | 12s
+  [512/638] running accuracy 63.87% | 25s
+  [638/638] running accuracy 56.11% | 37s
+================================================================================
+              code/mbpp_easy:   8.79%  (n=91)
+            code/python_math:  71.00%  (n=200)
+             math/arithmetic:  71.50%  (n=200)
+             math/gsm8k_easy:  44.22%  (n=147)
+                 family code:  39.90%
+                 family math:  57.86%
+                 FINAL SCORE:  48.88
+--------------------------------------------------------------------------------
+      inference tokens: mean 126 / max 550 per problem (allowance 16,384; inference FLOPs, not charged: 4.18e+10 per problem)
+            C_pretrain: 2.830e+18 FLOPs ( 94.34% of budget)
+                 C_SFT: 1.698e+17 FLOPs (  5.66% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 3.000e+18 FLOPs (100.00% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 37s
+Wrote /scratch/bche/results/submission/w41b-split2-r01/evaluation.json

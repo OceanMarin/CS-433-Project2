@@ -2,7 +2,12 @@
 set -euo pipefail
 source "$(dirname "$0")/setup.sh"
 arm=$1
-seeds=(1 2 42)
+phase=${2:-initial}
+case "$phase" in
+    initial) seeds=(1 2 42) ;;
+    extend) seeds=(3 4 5) ;;
+    *) echo "Unknown SFT phase: $phase" >&2; exit 2 ;;
+esac
 seed=${seeds[SLURM_ARRAY_TASK_ID]}
 out=$root/full/$arm
 export NANOCHAT_BASE_DIR=$out/nanochat
@@ -23,9 +28,10 @@ train() {
     local receipt=$out/results/strict-$stage-s$seed
     mkdir -p "$receipt"
     W47_STRICT=1 W27_RECEIPT_DIR=$receipt CUBLAS_WORKSPACE_CONFIG=:4096:8 \
-        "$venv/bin/torchrun" --standalone --nproc_per_node=1 "$runner/launch.py" "$arm" path \
+        "$venv/bin/torchrun" --standalone --nproc_per_node=1 -- \
+        "$runner/launch.py" "$arm" path \
         "$shared/trainer.py" "$shared/w5-trainer.py" --seed "$seed" --load-optimizer 0 \
-        --val-every -1 --run dummy "$@"
+        --val-every -1 --run=dummy "$@"
 }
 
 if [[ ! -s $NANOCHAT_BASE_DIR/chatsft_checkpoints/$parent/meta_001416.json ]]; then

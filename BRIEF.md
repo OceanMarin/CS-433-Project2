@@ -6,7 +6,7 @@ Status as of 2026-12-10. No RL. All data are catalog rows built with `scripts.pr
 
 | Candidate | Score | FLOPs | Notes |
 |---|---:|---:|---|
-| **split2 soup** (W41b) | **47.76%** mean of 3 soups (48.88 / 47.28 / 47.11) | 2.99994e18 | Two independent SFT lineages, weights averaged. SD 0.97 pp across seeds, so reruns are stable. [Brief](runs/weight-averaging/w41b/BRIEF.md) |
+| **split2 soup** (W41b) | **47.76%** mean of 3 soups (48.88 / 47.28 / 47.11) | 2.99994e18 | Two independent SFT lineages, weights averaged. SD 0.97 pp across seeds, so reruns are stable. Package for split2-r01 is verified at 48.88% (OK, within budget). [Brief](runs/weight-averaging/w41b/BRIEF.md) · [Package](runs/submission-split2/README.md) |
 | Best single checkpoint (W38 stack512-short, seed-123 base, seed 42, tail 100) | 48.60% | 2.99994e18 | Picked as the best of many validation-evaluated seeds, so a rerun is expected near the recipe mean of about 45%. The package is verified (OK, within budget). [Package](runs/submission-best/README.md) |
 | Single-lineage recipe mean (W42 stack512, 6 seeds) | 42.80% | 2.99154e18 | The reference that split2 is compared against |
 | Course baseline (d12, FineWeb only) | 7.9% | 1.06e18 | |
@@ -17,7 +17,7 @@ split2 beats the single-lineage control by **+4.96 pp** (paired item 95% CI [+2.
 
 1. **Model.** We use d14 (14 layers, width 896) instead of d12. The nanochat architecture is otherwise unchanged; soft-qk, swiglu and similar variants did not help.
 2. **Pretraining.** We use the full budget: 4,737 updates of 512 × 1,024 tokens, 2.83e18 FLOPs, 94% of B.
-   - Mixture: 20% FineWeb, 40% selected FineMath and 40% selected CodeParrot.
+   - Mixture: 20% FineWeb, 40% FineMath and 40% CodeParrot. These are plain catalog shards: 4, 10 and 8 shards respectively, with no filtering.
    - Warmdown: 25%. Muon matrix LR: 0.02.
 3. **SFT in two stages.**
    - **Parent.** Whole conversations packed at 512 positions, mixture `gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1`.

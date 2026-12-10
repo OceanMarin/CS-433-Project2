@@ -1,3 +1,73 @@
+# Best single checkpoint: how it was made (48.60%)
+
+**Score: 48.60% on the 638-item validation suite. FLOPs: 2.999941e18 (strict cap 3e18). No RL.** The model was built in three training steps, followed by checkpoint selection. [`runs/experiment.sh`](../experiment.sh) runs them in this order.
+
+## Step 1: Pretraining (2.830e18 FLOPs, 94.3% of the budget)
+
+- **Model.** d14: 14 layers, width 896, context 1,024, sliding-window pattern `L`. This is the nanochat architecture, unchanged.
+- **Data.** Catalog sources built by `scripts.prepare_data --config configs/data/fullbudget-pretrain.json`:
+  - FineWeb, 4 shards;
+  - FineMath, 10 shards;
+  - CodeParrot, 8 shards.
+  - These are plain catalog shards: no filtering and no model-based selection.
+- **Mixture.** `fineweb:0.2, finemath_fullbudget:0.4, codeparrot_fullbudget:0.4`.
+- **Schedule.**
+  - 4,737 updates of 512 × 1,024 tokens.
+  - Muon matrix LR 0.02; AdamW for embeddings and the head (nanochat defaults).
+  - The last 25% of updates are warmdown.
+  - Initialization seed 123.
+
+## Step 2: SFT parent (1,416 updates, 1.586e17 FLOPs)
+
+- **Starting point.** The step-1 base, with a fresh optimizer.
+- **Mixture.** `gsm8k:8, mbpp:16, tinygsm:2, metamathqa:1`.
+  - GSM8K rows contain calculator tool calls.
+  - TinyGSM is capped at 300k rows.
+- **"stack512-short" row treatment.** The handout's SFT cuts rows at a short context. Our parent changes this in two ways:
+  - it keeps only conversations that fit **completely** in 512 positions, so no answer is cut off ([`train_parent.py`](train_parent.py));
+  - it packs several of these whole conversations per sequence, but masks attention at conversation boundaries, so a conversation cannot attend to the previous one ([`runs/sft-redesign/boundaries.py`](../sft-redesign/boundaries.py)).
+  - Both are training-time data and masking changes only. The model and the inference engine are unchanged.
+- **Schedule.**
+  - 512 positions, batch 192.
+  - Initial LR fraction 0.8.
+  - The 1,416-update LR horizon is run to the end ("short", as opposed to the 2,220-update horizon of plain stack512).
+  - Seed 42.
+
+## Step 3: SFT tail (100 updates, 1.120e16 FLOPs)
+
+- **Starting point.** The parent, with a **fresh optimizer**.
+- **Mixture.** `gsm8k:16, mbpp:8, tinygsm:0.125`. This leans heavily on GSM8K rows with calculator calls.
+- **Schedule.**
+  - 192 positions, batch 512.
+  - Initial LR fraction 0.4, warmdown ratio 0.5, 150-update horizon, stopped at update 100.
+  - Embedding LR 0.3, unembedding LR 0.008, matrix LR 0.02.
+- **Why the tail matters.** The parent almost never calls the calculator: it scores about 10% on Arithmetic. The tail installs the tool-call habit, and this checkpoint reaches 79.5% on Arithmetic.
+
+## Step 4: Checkpoint selection
+
+Tail checkpoints were saved at updates 25, 50, 75 and 100. Across seeds, recipes and bases, we picked the checkpoint with the highest official validation score. The rules allow selection on the validation suite.
+
+## Read this before quoting the number
+
+- **48.60% is the best of many validation-evaluated checkpoints, so it includes seed luck.**
+  - The same recipe on the same base averages 45.40% at tail 100 over three seeds: 48.60, 44.38 and 43.22.
+  - Seed SD is about 3 pp.
+  - A from-scratch rerun on different GPUs (A100 instead of L40S) should be expected near 45%, not 48.6%.
+- **A more stable alternative:** the split2 soup averages 47.76% with an SD of 0.97 pp across seeds. See [its brief](../weight-averaging/w41b/BRIEF.md).
+
+## Ledger
+
+| Stage | Updates | FLOPs |
+|---|---:|---:|
+| Pretraining | 4,737 | 2,830,116,177,932,451,840 |
+| SFT parent | 1,416 | 158,622,724,348,968,960 |
+| SFT tail | 100 | 11,202,169,798,656,000 |
+| **Total** | | **2,999,941,072,080,076,800** |
+
+The section below is the package verification record.
+
+---
+
 # W38 stack512-short submission
 
 The packaged policy is the catalog's `d14-check/d14-20-40-40-s123/w38-stack512-short-s42-t100`. The official packaged dry-run reproduced **48.5981%** on all 638 validation problems. The ledger records **2.999941072080077e18** FLOPs, within the strict 3e18 limit.

@@ -4,7 +4,7 @@
 
 ## Recipe
 
-1. **Base.** W2 d14 pretraining, unchanged: 4,737 updates on 20% FineWeb, 40% FineMath (full-budget selection) and 40% CodeParrot (full-budget selection), costing 2.830e18 FLOPs.
+1. **Base.** W2 d14 pretraining, unchanged: 4,737 updates on 20% FineWeb, 40% FineMath (10 catalog shards) and 40% CodeParrot (8 catalog shards), costing 2.830e18 FLOPs.
 2. **Two independent SFT lineages** from that base, with different seeds (for example 101 and 102). Each lineage has two stages.
    - **Parent.** 733 updates on a 1,149-update LR horizon.
      - Settings: 512 positions, batch 192, mixture `gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1`, initial LR fraction 0.8.

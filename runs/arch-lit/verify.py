@@ -10,7 +10,7 @@ from check_verify import (
     BUDGET, FINAL, PARENT, PARENT_CAP, POSITIONS, SFT_POSITIONS, STEPS, TAIL, W2_BASE,
     plan as reference_plan,
 )
-from combo_reference import evaluation
+from combo_reference import SEEDS, compare, evaluation
 from model_variant import ARMS, install
 
 MIXTURE = {"fineweb": 0.2, "finemath_fullbudget": 0.4, "codeparrot_fullbudget": 0.4}
@@ -20,6 +20,8 @@ TAIL_STOP = 75
 TAIL_CAP = 100
 GATE_MIN_COMBINED_GAIN = 0.005
 GATE_MAX_FINEWEB_LOSS = 0.005
+SFT_EXTEND_SEEDS = (3, 4, 5)
+SFT_EXTEND_MIN_DELTA_PP = 1.0
 
 
 def read(path):
@@ -236,6 +238,51 @@ def sft_meta(root, arm, seed, step=None):
     )
 
 
+def sft_gate_decision(root):
+    gate = read(root / "gate.json")
+    stage_b_arms = gate["stage_b_arms"]
+    passing_pretrain = gate["passing_arms"]
+    assert "w2" in stage_b_arms and passing_pretrain, "Stage B arms required for SFT gate"
+    eval_config = read(FINAL / "results/t-s1-100.json")["config"]
+    by_arm = {}
+    for arm in stage_b_arms:
+        out = root / "full" / arm
+        verify_base(root, "full", arm)
+        by_arm[arm] = {}
+        for step in (25, 75):
+            trio = []
+            for seed in SEEDS:
+                assert (out / "results" / f"completed-{seed}").is_file(), f"Missing {arm} seed {seed}"
+                ledger = sft_meta(root, arm, seed, step)
+                stem = out / "results" / f"stacked-tail-s{seed}-{step}"
+                trio.append(evaluation(stem.with_suffix(".json"), stem.with_suffix(".predictions.jsonl"),
+                                       eval_config, ledger["train_flops"]))
+            by_arm[arm][step] = trio
+    decisions = {}
+    extend_passing = []
+    for arm in passing_pretrain:
+        d25 = compare(by_arm[arm][25], by_arm["w2"][25])
+        d75 = compare(by_arm[arm][75], by_arm["w2"][75])
+        passed = d25["mean_pp"] >= SFT_EXTEND_MIN_DELTA_PP
+        decisions[arm] = {
+            "tail25_delta_pp": d25["mean_pp"],
+            "tail25_item_ci_pp": list(d25["item_ci_pp"]),
+            "tail25_seed_ci_pp": list(d25["seed_ci_pp"]),
+            "tail75_delta_pp": d75["mean_pp"],
+            "tail75_item_ci_pp": list(d75["item_ci_pp"]),
+            "tail75_seed_ci_pp": list(d75["seed_ci_pp"]),
+            "passed": passed,
+        }
+        if passed:
+            extend_passing.append(arm)
+    return {
+        "criterion": {"primary_tail": 25, "min_tail25_delta_pp": SFT_EXTEND_MIN_DELTA_PP, "initial_seeds": list(SEEDS), "extend_seeds": list(SFT_EXTEND_SEEDS)},
+        "decisions": decisions,
+        "passing_arms": extend_passing,
+        "extend_arms": (["w2", *extend_passing] if extend_passing else []),
+    }
+
+
 if __name__ == "__main__":
     action, root_arg, *args = sys.argv[1:]
     root = Path(root_arg)
@@ -247,6 +294,11 @@ if __name__ == "__main__":
         result = gate_decision(root)
     elif action == "passing":
         print(" ".join(read(root / "gate.json")["stage_b_arms"]))
+        sys.exit(0)
+    elif action == "sft-gate":
+        result = sft_gate_decision(root)
+    elif action == "sft-extend-arms":
+        print(" ".join(read(root / "sft-gate.json")["extend_arms"]))
         sys.exit(0)
     elif action == "step":
         phase, arm = args
