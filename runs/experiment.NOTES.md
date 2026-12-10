@@ -1,38 +1,51 @@
-# Rebuild the selected d14 checkpoint
+# W38 selected checkpoint rebuild
 
-The [final SFT search](sft-final-d14/RESULTS.md) selected tail update 75 with an initial LR fraction of 0.4. It scored 39.55% over three seeds. Seed 1 scored 40.30% on the full official validation suite and is the runner default. The three-seed [base comparison](base-selection/RESULTS.md) selected the mixed d14 base.
+The selected checkpoint is `d14-check/d14-20-40-40-s123/w38-stack512-short-s42-t100`. Its official validation score is **48.5981%** across 638 problems, with equal weight on the four subsets. The strict ledger is **2,999,941,072,080,076,800 training FLOPs**, with 58,927,919,923,200 FLOPs of headroom. The lineage is random initialization, pretraining, and two supervised stages.
 
-## Recipe
+| Stage | Updates / LR horizon | Context × batch / microbatch | Training FLOPs |
+|---|---:|---:|---:|
+| d14 base, initialization seed 123 | 4,737 / 4,737 | 1,024 × 512 / 32 per rank, 4 L40S ranks | 2,830,116,177,932,451,840 |
+| W38 complete-conversation parent, seed 42 | 1,416 / 1,416 | 512 × 192 / 12, 1 L40S | 158,622,724,348,968,960 |
+| W38 standard-packing tail, seed 42 | 100 / 150 | 192 × 512 / 32, 1 L40S | 11,202,169,798,656,000 |
 
-| Stage | Updates | LR horizon | Geometry | Training FLOPs in the selected lineage |
-|---|---:|---:|---|---:|
-| d14 base | 4,737 | 4,737 | 512 × 1,024 positions/update, 4 L40S ranks | 2.830116177932452e18 |
-| Double sl192 parent | 1,416 | 2,220 | 512 × 192 positions/update, 1 L40S rank | 1.58622724348969e17 |
-| Low-LR tail | 75 selected, 100 run | 150 | 512 × 192 positions/update, 1 L40S rank | 8.401627348992e15 |
-| Total at tail update 75 | | | | **2.997140529630413e18** |
+## Data and commands
 
-The base uses [the full-budget data config](../configs/data/fullbudget-pretrain.json) and [20/40/40 pretraining mixture](../configs/mixtures/fullbudget-pretrain.json), full attention window `L`, and 0.25 warmdown. Four FineWeb shards also train the fixed tokenizer. FineMath uses ten shards and CodeParrot uses eight. The SFT data config keeps the 300,000-row TinyGSM cap and includes uncapped MetaMathQA.
+The [W2 data config](../configs/data/fullbudget-pretrain.json) reconstructs the historical corpus via `scripts.prepare_data`. It selects the catalog's four FineWeb, ten FineMath-4+ and eight CodeParrot-clean shards, together with GSM8K, MBPP, 300,000 TinyGSM training conversations and uncapped MetaMathQA. The historical W2 preparation reused the already built FineWeb and SFT inputs and ran `scripts.prepare_data --only finemath_fullbudget,codeparrot_fullbudget` for the other sources. The rebuild prepares all seven in one invocation. The fixed tokenizer command is `python -m scripts.tok_train`, with its default 2B characters and FineWeb source.
 
-Both SFT stages start fresh optimizers and use a per-device batch of 32. The parent uses `gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1`, inherits the base learning rates, and applies an initial LR fraction of 0.8. The tail uses `gsm8k:16,mbpp:8,tinygsm:0.125`, sets embedding, unembedding and matrix rates to 0.3, 0.008 and 0.02, and applies an initial LR fraction of 0.4. The Kuma tail checkpoint metadata records a 150-update LR horizon and a 100-update stop, with a checkpoint every 25 updates. The same horizon is used in the rebuild. The ledger through tail update 100 is 2.999941072080077e18 FLOPs. There is zero RL and zero model-based data selection.
+The base was job `5232099_0` on `kl013`. Its [launch script](pretrain-d14-check/run.sh), [seed adapter](pretrain-d14-check/initialize.py) and [checkpoint metadata](../results/pretraining/bases/d14-check/d14-20-40-40-s123/base-meta.json) specify four ranks, d14, full attention, a 20/40/40 FineWeb/FineMath/CodeParrot mixture, matrix LR 0.02, and a 0.25 cooldown. The seed adapter initializes the model using seed 123 inside a forked RNG context after the original seed-42 initialization, then restores the original post-initialization streams. Both the source log and the model-init audit record initial parameter digest `74e647cb72767e5a81bb32b2f2846ba0c4e6db4cd46dd68a71ebf1786f47a74e` on all four ranks.
 
-The SFT trainer exposes the historical launch behavior in repository code. `--seed` reseeds PyTorch and shuffles the assembled training mixture with the matching Python RNG, preserving the canonical order at seed 42. Validation-mixture order is inherited from the course code. `--stop-after` caps completed updates and retains the original prefetch-based LR progress and one-pass loader stop. The existing `--fixed-steps` option continues to support fixed-horizon sweeps. The historical wrapper's per-source target counts are diagnostic only.
+The parent and tail were job `5244028_11` on `kl006`. The [W38 launcher](sft-redesign/run.sh) invoked `adapter.py deterministic shared/trainer.py -- <wrapper> --seed 42 --load-optimizer 0 --val-every -1` on one rank for each stage. Parent `parent_rows.py` used `selection/512.json` from the W38 preflight, followed by `w5-trainer.py`. Tail used `w5-trainer.py` directly.
 
-## Full rebuild command
+- The parent uses `gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1`, LR fraction 0.8, warmdown ratio 0.5, and inherited embedding, unembedding and matrix rates of 0.3, 0.008 and 0.02. The W38 census kept training rows ending in the assistant end token within 513 rendered tokens, including the next-token target. It selected 7,100 GSM8K, 444 MBPP, 298,023 TinyGSM and 231,579 MetaMathQA rows before repetition. The existing [boundary adapter](sft-redesign/boundaries.py) isolates attention, rotary positions and smear inside each conversation. The [rebuild wrapper](submission-best/train_parent.py) reconstructs the indices from prepared catalog data and installs that adapter in the parent process.
+- The tail uses `gsm8k:16,mbpp:8,tinygsm:0.125`, LR fraction 0.4, warmdown ratio 0.5, and explicit component LRs 0.3, 0.008 and 0.02. Both stages start a fresh optimizer. The tail retains the 150-update schedule and saves every 25 updates, stopping at 100. The tail uses the standard best-fit packing of the trainer.
+- The historical scratch-only `trainer.py` added a physical update cap and logged per-source consumed assistant targets. `w5-trainer.py` supplied the SFT seed. The repository's `scripts/chat_sft.py` now exposes `--stop-after` and `--seed` directly. For seed 42 its compute initialization already sets the historical PyTorch seeds and its train mixture keeps the same order. The historical cap and the repository flag both stop before evaluation and saving at the requested update, preserving the prefetch-based LR progress and one-pass loader stop. The target-count instrumentation only populated diagnostic metadata.
+- W38 evaluated saved tails 50, 75 and 100 through a diagnostic wrapper that observed calculator markers after official generation. The rebuild directly invokes `scripts.evaluate` for selected tail 100, followed by `scripts.make_submission --model sft:w38-stack512-short-s42:100`.
 
-Run from the repository root inside a four-L40S allocation. `NPROC` controls base pretraining, and SFT and evaluation use one GPU. `SFT_SEED` sets the seed in both SFT stages and defaults to 1. The base keeps the course seed of 42.
+The historical Kuma base root is `/scratch/bche/cs433-pretrain-d14-check-e7eaaba/mixed-s123/` and the W38 run root is `/scratch/bche/cs433-sft-redesign-stacked-e4c296a-w38/runs/s123-stack512-short-s42/`. Their `base.log`, `parent.log`, `tail.log`, `parent/rank-0.json`, `tail/rank-0.json`, checkpoint metadata and saved evaluation are the receipts for the above. The historical W38 rank receipts show BF16, deterministic PyTorch with errors enabled, cuBLAS workspace `:4096:8`, math SDPA, and FA3 disabled on NVIDIA L40S with PyTorch 2.9.1+cu128 and CUDA 12.8.
+
+## Validation selection and reproducibility
+
+48.60% is the best of many validation-evaluated checkpoints. W38's fixed-endpoint `stack512-short` means over SFT seeds 1, 2 and 42 were:
+
+| Frozen base | Tail 50 | Tail 75 | Tail 100 | Tail-100 sample SD |
+|---|---:|---:|---:|---:|
+| Seed 123 | 45.30% | 44.96% | 45.40% | 2.83 pp |
+| W2 seed 42 | 39.44% | 38.66% | 42.52% | 2.45 pp |
+
+The three seed-123 tail-100 runs scored 44.38%, 43.22%, and 48.60%. The six-seed W2 `stack512-short` control in [W44 and W48](sft-combo-w48/RESULTS.md) averaged 43.00%, 40.47%, 39.11%, and 41.62% at tails 25, 50, 75, and 100, respectively. The six-seed tail-100 SD was 1.92 pp. W42 tested the related `stack512` recipe on W2 with the longer 2,220-update LR horizon. Its six-seed means at those same steps were 42.80%, 41.51%, 41.69%, and 42.18%. Its collected report is `/scratch/bche/cs433-stack512-confirm-w42-bfcd01/results.md`. A six-seed panel for the submitted seed-123 base remains unmeasured.
+
+The base used the ordinary four-rank training backend. Its seed audit proves initialization and initial RNG provenance. Byte-identical reproduction of the complete weights is not expected. W38 used strict deterministic SFT on fixed inputs and hardware, and [W27](deterministic-training/RESULTS.md) demonstrated byte-identical strict parent reruns for a related recipe. The fixed-base W38 seed results suggest several percentage points of variation across seeds. The [W22 cold rebuild audit](variance-audit/RESULTS.md) measured shifts of 6.88 to 9.33 pp in three-seed means for earlier d14 runs that rebuilt the base and SFT. This gives a scale for additional variation, with no measured prediction interval for a fresh rerun of this exact lineage or for the hidden suite.
+
+## Full rebuild
+
+Run from the repository root inside a four-L40S allocation. Use a fresh data directory and an empty submission destination. The historical base job took 1h 59m 56s including BPB measurements and the W38 parent, tail and three validation evaluations took 42m 11s. Cold catalog preparation, tokenizer training and environment setup add to those times.
 
 ```bash
-NPROC=4 SFT_SEED=1 NANOCHAT_BASE_DIR="$(mktemp -d /scratch/bche/cs433-d14-rebuild.XXXXXX)" bash runs/experiment.sh
+NPROC=4 NANOCHAT_BASE_DIR="$(mktemp -d)" SUBMISSION_DIR=submission-w38 bash runs/experiment.sh
+source .venv/bin/activate
+python -m scripts.evaluate --submission submission-w38
 ```
 
-Allow approximately **2 h 40 min to 3 h** for training, evaluation and packaging, plus **roughly 45 to 90 min** for a cold corpus, tokenizer and environment, subject to download and filesystem throughput. This is a planning estimate based on the W2 d14 pretraining receipt and the parent and tail timings from the base comparison and final SFT search. Queue wait is additional.
+`EXPERIMENT_SMOKE=1` exercises the same stages with one GPU, a depth-4 base, short update counts and 16 validation problems. The full tokenizer and data recipe are retained.
 
-The runner sends `sft:t-s1:75` to both the official evaluator and the packager for seed 1. The evaluation JSON and predictions are written to `results/`. The submission receives the selected checkpoint, tokenizer, manifests, and [data card notes](../configs/data/experiment-card.json) through `make_submission --data-card`. Use `python -m scripts.evaluate --submission submission/` to verify the packaged checkpoint.
-
-## Verification
-
-- Local Bash syntax, Python compilation, data card JSON parsing, SFT CLI help, and invalid cap checks passed.
-- The d14 CPU FLOP check passed at the checker's default 256-token length. The separate 1,024-token check matched training and decode FLOPs, while prefill was 6.76% below the dense CPU math-SDPA measurement. The formula counts causal attended pairs. The CPU math path computes dense pairs before masking, accounting for the difference. The training ledger uses the matching training estimate.
-- Kuma smoke job `5232374` completed in **3m 40s** on four L40S GPUs. With `EXPERIMENT_SMOKE=1`, it checked the prepared SFT sources, trained the fixed tokenizer, ran two base updates and two parent updates, and packaged update 2 of a three-update tail. The model file matched the selected tail checkpoint byte for byte. All seven data fingerprints and both rebuilt tokenizer files matched the historical inputs. The three-stage ledger totaled **65,345,990,492,160 FLOPs**, with no manifest warnings and all seven `how_used` entries present.
-- Packaged evaluation ran all 638 official validation problems and reported **1.66%** for the short-run model. Arithmetic was **0.50%**, GSM8K Easy **6.12%**, Python Math **0.00%**, and MBPP Easy **0.00%**. The evaluator reported `OK, within budget`. The log and artifacts are under `/scratch/bche/cs433-rebuild-smoke-ctx_4d1bd24e74e2/`, with the full evaluation in `repo/results/packaged-smoke.json`.
-- Setup attempt `5232345` hit an older suite signature on two symlinked SFT manifests. Attempt `5232348` rebuilt TinyGSM and MetaMathQA from cached raw inputs with matching fingerprints, then exposed an uninitialized BPB field when saving before the first validation. The trainer now records an empty BPB field until it measures validation loss. The successful retry used the rebuilt SFT data and the same prepared pretraining corpus. The cold full-budget rebuild and its measured score remain pending.
+The [packaged dry-run](submission-best/evaluate.log) reproduced 48.5981% and reported `OK, within budget`. See the [submission receipt](submission-best/README.md) for weight hashes, the data and FLOP checks, and the smoke job.

@@ -1,0 +1,87 @@
+{
+  "notes": "Catalog sources were built and decontaminated by scripts.prepare_data. The fixed tokenizer uses FineWeb. Pretraining starts from random initialization with seed 123 and a nominal 20/40/40 FineWeb/FineMath/CodeParrot mixture. The parent selects rows that fit completely in 513 rendered tokens (512 input positions plus the next-token target), then repeats them and isolates packed conversations during training. The 192-position tail uses the trainer's standard packing and fresh optimizer. We selected seed 42, tail update 100, using the official validation suite. There is no RL or model-based data selection.",
+  "sources": [
+    {
+      "name": "codeparrot_fullbudget",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 8
+      },
+      "train_docs": 381692,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Eight CodeParrot-clean shards supply 40% of the nominal pretraining mixture."
+    },
+    {
+      "name": "finemath_fullbudget",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "finemath",
+        "num_shards": 10
+      },
+      "train_docs": 1044790,
+      "contaminated_removed": 10,
+      "data_flops": 0.0,
+      "how_used": "Ten FineMath-4+ shards supply 40% of the nominal pretraining mixture."
+    },
+    {
+      "name": "fineweb",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 4
+      },
+      "train_docs": 4182360,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Four FineWeb shards train the fixed tokenizer and supply 20% of the nominal pretraining mixture."
+    },
+    {
+      "name": "gsm8k",
+      "kind": "sft",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7100,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Repeat complete parent-fit training rows eight times and the built training source 16 times in the tail."
+    },
+    {
+      "name": "mbpp",
+      "kind": "sft",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 446,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "Repeat complete parent-fit catalog training rows 16 times and the built training source eight times in the tail."
+    },
+    {
+      "name": "metamathqa",
+      "kind": "sft",
+      "spec": {
+        "registry": "metamathqa"
+      },
+      "train_docs": 233209,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Use one copy of the complete parent-fit training rows in the parent mixture."
+    },
+    {
+      "name": "tinygsm",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 300000
+      },
+      "train_docs": 300000,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "Cap the built source at 300,000 training rows. Repeat complete parent-fit rows twice and use the first 12.5% of the built training source for the tail."
+    }
+  ],
+  "data_flops": 0.0
+}
