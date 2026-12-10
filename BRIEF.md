@@ -1,12 +1,13 @@
 # Project brief: pretraining + SFT under 3e18 FLOPs
 
-Status as of 2026-12-10. No RL. All data are catalog rows built with `scripts.prepare_data`. The tokenizer, evaluator, engine and optimizer are unchanged.
+Status as of 2026-12-11. No RL. All data are catalog rows built with `scripts.prepare_data`. The tokenizer, evaluator, engine and optimizer are unchanged.
 
 ## Best results on the 638-item validation suite
 
 | Candidate | Score | FLOPs | Notes |
 |---|---:|---:|---|
-| **split2 soup** (W41b) | **47.76%** mean of 3 soups (48.88 / 47.28 / 47.11) | 2.99994e18 | Two independent SFT lineages, weights averaged. SD 0.97 pp across seeds, so reruns are stable. Package for split2-r01 is verified at 48.88% (OK, within budget). [Brief](runs/weight-averaging/w41b/BRIEF.md) · [Package](runs/submission-split2/README.md) |
+| **split2-t50 soup** (W52) | **50.19%** mean of 2 soups (50.56 / 49.81); six-soup confirmation running | 2.99994e18 | Two lineages, each a 708-update parent plus a 50-update tail, averaged. Package for r01 verified at 50.56% (OK, within budget). [Package](runs/submission-split2-t50/README.md) |
+| split2 soup (W41b) | **47.76%** mean of 3 soups (48.88 / 47.28 / 47.11) | 2.99994e18 | Two independent SFT lineages, weights averaged. SD 0.97 pp across seeds, so reruns are stable. Package for split2-r01 is verified at 48.88% (OK, within budget). [Brief](runs/weight-averaging/w41b/BRIEF.md) · [Package](runs/submission-split2/README.md) |
 | Best single checkpoint (W38 stack512-short, seed-123 base, seed 42, tail 100) | 48.60% | 2.99994e18 | Picked as the best of many validation-evaluated seeds, so a rerun is expected near the recipe mean of about 45%. The package is verified (OK, within budget). [Package](runs/submission-best/README.md) |
 | Single-lineage recipe mean (W42 stack512, 6 seeds) | 42.80% | 2.99154e18 | The reference that split2 is compared against |
 | Course baseline (d12, FineWeb only) | 7.9% | 1.06e18 | |
@@ -33,7 +34,8 @@ split2 beats the single-lineage control by **+4.96 pp** (paired item 95% CI [+2.
 | d14 base with full budget and the 20/40/40 mixture | ≈39.5% |
 | Stacked two-stage SFT | 41.8% |
 | stack512 | 42.8% |
-| split2 soup | **47.8%** |
+| split2 soup (25-update tails) | 47.8% |
+| split2 soup with 50-update tails | **50.2%** |
 
 ## Negative results (each measured against a paired control)
 

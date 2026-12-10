@@ -1,0 +1,1109 @@
+{
+  "weights": [
+    0.0,
+    0.2,
+    0.35,
+    0.5,
+    0.65,
+    0.8,
+    1.0
+  ],
+  "soups": [
+    {
+      "soup_id": "w41b-split2-r01",
+      "recipe": "W41b split2",
+      "recipe_key": "w41b-split2",
+      "replicate": 1,
+      "curves": {
+        "0.0": {
+          "overall": 0.37270866038723177,
+          "subsets": {
+            "Arithmetic": 0.53,
+            "GSM8K Easy": 0.2789115646258503,
+            "Python Math": 0.605,
+            "MBPP Easy": 0.07692307692307693
+          },
+          "source": "evaluated"
+        },
+        "0.2": {
+          "overall": 0.43967229199372054,
+          "subsets": {
+            "Arithmetic": 0.655,
+            "GSM8K Easy": 0.3877551020408163,
+            "Python Math": 0.65,
+            "MBPP Easy": 0.06593406593406594
+          },
+          "source": "evaluated"
+        },
+        "0.35": {
+          "overall": 0.4750798011512297,
+          "subsets": {
+            "Arithmetic": 0.735,
+            "GSM8K Easy": 0.43537414965986393,
+            "Python Math": 0.675,
+            "MBPP Easy": 0.054945054945054944
+          },
+          "source": "evaluated"
+        },
+        "0.5": {
+          "overall": 0.48877223966509675,
+          "subsets": {
+            "Arithmetic": 0.715,
+            "GSM8K Easy": 0.4421768707482993,
+            "Python Math": 0.71,
+            "MBPP Easy": 0.08791208791208792
+          },
+          "source": "reused"
+        },
+        "0.65": {
+          "overall": 0.491417451596023,
+          "subsets": {
+            "Arithmetic": 0.715,
+            "GSM8K Easy": 0.4217687074829932,
+            "Python Math": 0.73,
+            "MBPP Easy": 0.0989010989010989
+          },
+          "source": "evaluated"
+        },
+        "0.8": {
+          "overall": 0.4778126635269493,
+          "subsets": {
+            "Arithmetic": 0.67,
+            "GSM8K Easy": 0.4013605442176871,
+            "Python Math": 0.73,
+            "MBPP Easy": 0.10989010989010989
+          },
+          "source": "evaluated"
+        },
+        "1.0": {
+          "overall": 0.4355147828362114,
+          "subsets": {
+            "Arithmetic": 0.65,
+            "GSM8K Easy": 0.3401360544217687,
+            "Python Math": 0.675,
+            "MBPP Easy": 0.07692307692307693
+          },
+          "source": "evaluated"
+        }
+      },
+      "peak_w": 0.65,
+      "peak_ws": [
+        0.65
+      ],
+      "peak_overall": 0.491417451596023,
+      "mid_overall": 0.48877223966509675,
+      "peak_minus_mid_pp": 0.2645211930926261,
+      "paired_se_pp": 1.2541308026071574,
+      "item_ci95_pp": [
+        -2.180381671899529,
+        2.6787692961800103
+      ],
+      "mid_within_noise_of_peak": true,
+      "mid_minus_end_mean_pp": 8.466051805337516,
+      "mid_minus_end_max_pp": 5.325745682888533
+    },
+    {
+      "soup_id": "w41b-split2-r02",
+      "recipe": "W41b split2",
+      "recipe_key": "w41b-split2",
+      "replicate": 2,
+      "curves": {
+        "0.0": {
+          "overall": 0.42362441130298273,
+          "subsets": {
+            "Arithmetic": 0.64,
+            "GSM8K Easy": 0.32653061224489793,
+            "Python Math": 0.695,
+            "MBPP Easy": 0.03296703296703297
+          },
+          "source": "evaluated"
+        },
+        "0.2": {
+          "overall": 0.4727688383045526,
+          "subsets": {
+            "Arithmetic": 0.74,
+            "GSM8K Easy": 0.40816326530612246,
+            "Python Math": 0.655,
+            "MBPP Easy": 0.08791208791208792
+          },
+          "source": "evaluated"
+        },
+        "0.35": {
+          "overall": 0.4800222396650968,
+          "subsets": {
+            "Arithmetic": 0.725,
+            "GSM8K Easy": 0.4421768707482993,
+            "Python Math": 0.665,
+            "MBPP Easy": 0.08791208791208792
+          },
+          "source": "evaluated"
+        },
+        "0.5": {
+          "overall": 0.4727694924123496,
+          "subsets": {
+            "Arithmetic": 0.665,
+            "GSM8K Easy": 0.4421768707482993,
+            "Python Math": 0.685,
+            "MBPP Easy": 0.0989010989010989
+          },
+          "source": "reused"
+        },
+        "0.65": {
+          "overall": 0.4565188383045526,
+          "subsets": {
+            "Arithmetic": 0.64,
+            "GSM8K Easy": 0.40816326530612246,
+            "Python Math": 0.69,
+            "MBPP Easy": 0.08791208791208792
+          },
+          "source": "evaluated"
+        },
+        "0.8": {
+          "overall": 0.453582548403977,
+          "subsets": {
+            "Arithmetic": 0.625,
+            "GSM8K Easy": 0.43537414965986393,
+            "Python Math": 0.71,
+            "MBPP Easy": 0.04395604395604396
+          },
+          "source": "evaluated"
+        },
+        "1.0": {
+          "overall": 0.3798750654107797,
+          "subsets": {
+            "Arithmetic": 0.505,
+            "GSM8K Easy": 0.36054421768707484,
+            "Python Math": 0.61,
+            "MBPP Easy": 0.04395604395604396
+          },
+          "source": "evaluated"
+        }
+      },
+      "peak_w": 0.35,
+      "peak_ws": [
+        0.35
+      ],
+      "peak_overall": 0.4800222396650968,
+      "mid_overall": 0.4727694924123496,
+      "peak_minus_mid_pp": 0.725274725274716,
+      "paired_se_pp": 1.3740684504225356,
+      "item_ci95_pp": [
+        -1.9491774594453166,
+        3.455141287284132
+      ],
+      "mid_within_noise_of_peak": true,
+      "mid_minus_end_mean_pp": 7.10197540554684,
+      "mid_minus_end_max_pp": 4.914508110936689
+    },
+    {
+      "soup_id": "w41b-split2-r03",
+      "recipe": "W41b split2",
+      "recipe_key": "w41b-split2",
+      "replicate": 3,
+      "curves": {
+        "0.0": {
+          "overall": 0.397127812663527,
+          "subsets": {
+            "Arithmetic": 0.59,
+            "GSM8K Easy": 0.36054421768707484,
+            "Python Math": 0.605,
+            "MBPP Easy": 0.03296703296703297
+          },
+          "source": "evaluated"
+        },
+        "0.2": {
+          "overall": 0.443378466771324,
+          "subsets": {
+            "Arithmetic": 0.68,
+            "GSM8K Easy": 0.3945578231292517,
+            "Python Math": 0.655,
+            "MBPP Easy": 0.04395604395604396
+          },
+          "source": "evaluated"
+        },
+        "0.35": {
+          "overall": 0.4692222658294087,
+          "subsets": {
+            "Arithmetic": 0.73,
+            "GSM8K Easy": 0.41496598639455784,
+            "Python Math": 0.655,
+            "MBPP Easy": 0.07692307692307693
+          },
+          "source": "evaluated"
+        },
+        "0.5": {
+          "overall": 0.4711263736263736,
+          "subsets": {
+            "Arithmetic": 0.715,
+            "GSM8K Easy": 0.42857142857142855,
+            "Python Math": 0.675,
+            "MBPP Easy": 0.06593406593406594
+          },
+          "source": "reused"
+        },
+        "0.65": {
+          "overall": 0.46901883830455254,
+          "subsets": {
+            "Arithmetic": 0.67,
+            "GSM8K Easy": 0.40816326530612246,
+            "Python Math": 0.71,
+            "MBPP Easy": 0.08791208791208792
+          },
+          "source": "evaluated"
+        },
+        "0.8": {
+          "overall": 0.4221134222919937,
+          "subsets": {
+            "Arithmetic": 0.62,
+            "GSM8K Easy": 0.32653061224489793,
+            "Python Math": 0.665,
+            "MBPP Easy": 0.07692307692307693
+          },
+          "source": "evaluated"
+        },
+        "1.0": {
+          "overall": 0.3732751177394034,
+          "subsets": {
+            "Arithmetic": 0.595,
+            "GSM8K Easy": 0.30612244897959184,
+            "Python Math": 0.57,
+            "MBPP Easy": 0.02197802197802198
+          },
+          "source": "evaluated"
+        }
+      },
+      "peak_w": 0.5,
+      "peak_ws": [
+        0.5
+      ],
+      "peak_overall": 0.4711263736263736,
+      "mid_overall": 0.4711263736263736,
+      "peak_minus_mid_pp": 0.0,
+      "paired_se_pp": 0.0,
+      "item_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "mid_within_noise_of_peak": true,
+      "mid_minus_end_mean_pp": 8.592490842490841,
+      "mid_minus_end_max_pp": 7.399856096284663
+    },
+    {
+      "soup_id": "w51-s123-split2-r01",
+      "recipe": "W51 s123-split2",
+      "recipe_key": "w51-s123-split2",
+      "replicate": 1,
+      "curves": {
+        "0.0": {
+          "overall": 0.43071821036106744,
+          "subsets": {
+            "Arithmetic": 0.69,
+            "GSM8K Easy": 0.3469387755102041,
+            "Python Math": 0.62,
+            "MBPP Easy": 0.06593406593406594
+          },
+          "source": "reused"
+        },
+        "0.2": {
+          "overall": 0.4634222919937206,
+          "subsets": {
+            "Arithmetic": 0.74,
+            "GSM8K Easy": 0.3877551020408163,
+            "Python Math": 0.66,
+            "MBPP Easy": 0.06593406593406594
+          },
+          "source": "evaluated"
+        },
+        "0.35": {
+          "overall": 0.4867660910518054,
+          "subsets": {
+            "Arithmetic": 0.765,
+            "GSM8K Easy": 0.40816326530612246,
+            "Python Math": 0.675,
+            "MBPP Easy": 0.0989010989010989
+          },
+          "source": "evaluated"
+        },
+        "0.5": {
+          "overall": 0.48051609105180537,
+          "subsets": {
+            "Arithmetic": 0.75,
+            "GSM8K Easy": 0.40816326530612246,
+            "Python Math": 0.665,
+            "MBPP Easy": 0.0989010989010989
+          },
+          "source": "reused"
+        },
+        "0.65": {
+          "overall": 0.4629140502354788,
+          "subsets": {
+            "Arithmetic": 0.705,
+            "GSM8K Easy": 0.3877551020408163,
+            "Python Math": 0.66,
+            "MBPP Easy": 0.0989010989010989
+          },
+          "source": "evaluated"
+        },
+        "0.8": {
+          "overall": 0.45666405023547885,
+          "subsets": {
+            "Arithmetic": 0.67,
+            "GSM8K Easy": 0.3877551020408163,
+            "Python Math": 0.67,
+            "MBPP Easy": 0.0989010989010989
+          },
+          "source": "evaluated"
+        },
+        "1.0": {
+          "overall": 0.418916797488226,
+          "subsets": {
+            "Arithmetic": 0.565,
+            "GSM8K Easy": 0.3877551020408163,
+            "Python Math": 0.635,
+            "MBPP Easy": 0.08791208791208792
+          },
+          "source": "reused"
+        }
+      },
+      "peak_w": 0.35,
+      "peak_ws": [
+        0.35
+      ],
+      "peak_overall": 0.4867660910518054,
+      "mid_overall": 0.48051609105180537,
+      "peak_minus_mid_pp": 0.6250000000000033,
+      "paired_se_pp": 1.2263052966385555,
+      "item_ci95_pp": [
+        -1.744245486656201,
+        2.99435341444269
+      ],
+      "mid_within_noise_of_peak": true,
+      "mid_minus_end_mean_pp": 5.569858712715864,
+      "mid_minus_end_max_pp": 4.979788069073793
+    },
+    {
+      "soup_id": "w51-s123-split2-r02",
+      "recipe": "W51 s123-split2",
+      "recipe_key": "w51-s123-split2",
+      "replicate": 2,
+      "curves": {
+        "0.0": {
+          "overall": 0.4354271323914181,
+          "subsets": {
+            "Arithmetic": 0.735,
+            "GSM8K Easy": 0.35374149659863946,
+            "Python Math": 0.62,
+            "MBPP Easy": 0.03296703296703297
+          },
+          "source": "reused"
+        },
+        "0.2": {
+          "overall": 0.4902681841967556,
+          "subsets": {
+            "Arithmetic": 0.89,
+            "GSM8K Easy": 0.3741496598639456,
+            "Python Math": 0.62,
+            "MBPP Easy": 0.07692307692307693
+          },
+          "source": "evaluated"
+        },
+        "0.35": {
+          "overall": 0.4992660910518053,
+          "subsets": {
+            "Arithmetic": 0.88,
+            "GSM8K Easy": 0.40816326530612246,
+            "Python Math": 0.61,
+            "MBPP Easy": 0.0989010989010989
+          },
+          "source": "evaluated"
+        },
+        "0.5": {
+          "overall": 0.505225667189953,
+          "subsets": {
+            "Arithmetic": 0.895,
+            "GSM8K Easy": 0.4489795918367347,
+            "Python Math": 0.6,
+            "MBPP Easy": 0.07692307692307693
+          },
+          "source": "reused"
+        },
+        "0.65": {
+          "overall": 0.5057195185766615,
+          "subsets": {
+            "Arithmetic": 0.9,
+            "GSM8K Easy": 0.41496598639455784,
+            "Python Math": 0.62,
+            "MBPP Easy": 0.08791208791208792
+          },
+          "source": "evaluated"
+        },
+        "0.8": {
+          "overall": 0.5045715593929879,
+          "subsets": {
+            "Arithmetic": 0.86,
+            "GSM8K Easy": 0.43537414965986393,
+            "Python Math": 0.635,
+            "MBPP Easy": 0.08791208791208792
+          },
+          "source": "evaluated"
+        },
+        "1.0": {
+          "overall": 0.44747645211930925,
+          "subsets": {
+            "Arithmetic": 0.83,
+            "GSM8K Easy": 0.3469387755102041,
+            "Python Math": 0.58,
+            "MBPP Easy": 0.03296703296703297
+          },
+          "source": "reused"
+        }
+      },
+      "peak_w": 0.65,
+      "peak_ws": [
+        0.65
+      ],
+      "peak_overall": 0.5057195185766615,
+      "mid_overall": 0.505225667189953,
+      "peak_minus_mid_pp": 0.04938513867085437,
+      "paired_se_pp": 1.226392020540551,
+      "item_ci95_pp": [
+        -2.350407182103611,
+        2.463697017268446
+      ],
+      "mid_within_noise_of_peak": true,
+      "mid_minus_end_mean_pp": 6.37738749345893,
+      "mid_minus_end_max_pp": 5.774921507064374
+    },
+    {
+      "soup_id": "w51-s123-split2-r03",
+      "recipe": "W51 s123-split2",
+      "recipe_key": "w51-s123-split2",
+      "replicate": 3,
+      "curves": {
+        "0.0": {
+          "overall": 0.4677825745682889,
+          "subsets": {
+            "Arithmetic": 0.76,
+            "GSM8K Easy": 0.40816326530612246,
+            "Python Math": 0.67,
+            "MBPP Easy": 0.03296703296703297
+          },
+          "source": "reused"
+        },
+        "0.2": {
+          "overall": 0.4835243328100471,
+          "subsets": {
+            "Arithmetic": 0.835,
+            "GSM8K Easy": 0.40816326530612246,
+            "Python Math": 0.625,
+            "MBPP Easy": 0.06593406593406594
+          },
+          "source": "evaluated"
+        },
+        "0.35": {
+          "overall": 0.505821559392988,
+          "subsets": {
+            "Arithmetic": 0.865,
+            "GSM8K Easy": 0.43537414965986393,
+            "Python Math": 0.635,
+            "MBPP Easy": 0.08791208791208792
+          },
+          "source": "evaluated"
+        },
+        "0.5": {
+          "overall": 0.5153126635269493,
+          "subsets": {
+            "Arithmetic": 0.91,
+            "GSM8K Easy": 0.4013605442176871,
+            "Python Math": 0.64,
+            "MBPP Easy": 0.10989010989010989
+          },
+          "source": "reused"
+        },
+        "0.65": {
+          "overall": 0.5178126635269492,
+          "subsets": {
+            "Arithmetic": 0.935,
+            "GSM8K Easy": 0.4013605442176871,
+            "Python Math": 0.625,
+            "MBPP Easy": 0.10989010989010989
+          },
+          "source": "evaluated"
+        },
+        "0.8": {
+          "overall": 0.5019695185766615,
+          "subsets": {
+            "Arithmetic": 0.9,
+            "GSM8K Easy": 0.41496598639455784,
+            "Python Math": 0.605,
+            "MBPP Easy": 0.08791208791208792
+          },
+          "source": "evaluated"
+        },
+        "1.0": {
+          "overall": 0.44282574568288857,
+          "subsets": {
+            "Arithmetic": 0.775,
+            "GSM8K Easy": 0.3673469387755102,
+            "Python Math": 0.585,
+            "MBPP Easy": 0.04395604395604396
+          },
+          "source": "reused"
+        }
+      },
+      "peak_w": 0.65,
+      "peak_ws": [
+        0.65
+      ],
+      "peak_overall": 0.5178126635269492,
+      "mid_overall": 0.5153126635269493,
+      "peak_minus_mid_pp": 0.24999999999999467,
+      "paired_se_pp": 1.251725625403919,
+      "item_ci95_pp": [
+        -2.1992412349555206,
+        2.694858712715855
+      ],
+      "mid_within_noise_of_peak": true,
+      "mid_minus_end_mean_pp": 6.000850340136054,
+      "mid_minus_end_max_pp": 4.753008895866034
+    },
+    {
+      "soup_id": "w52-split2-t50-r01",
+      "recipe": "W52 split2-t50",
+      "recipe_key": "w52-split2-t50",
+      "replicate": 1,
+      "curves": {
+        "0.0": {
+          "overall": 0.41948194662480376,
+          "subsets": {
+            "Arithmetic": 0.65,
+            "GSM8K Easy": 0.3469387755102041,
+            "Python Math": 0.67,
+            "MBPP Easy": 0.01098901098901099
+          },
+          "source": "evaluated"
+        },
+        "0.2": {
+          "overall": 0.48602498691784407,
+          "subsets": {
+            "Arithmetic": 0.815,
+            "GSM8K Easy": 0.4421768707482993,
+            "Python Math": 0.61,
+            "MBPP Easy": 0.07692307692307693
+          },
+          "source": "evaluated"
+        },
+        "0.35": {
+          "overall": 0.49118393511250663,
+          "subsets": {
+            "Arithmetic": 0.83,
+            "GSM8K Easy": 0.4217687074829932,
+            "Python Math": 0.68,
+            "MBPP Easy": 0.03296703296703297
+          },
+          "source": "evaluated"
+        },
+        "0.5": {
+          "overall": 0.5056318681318681,
+          "subsets": {
+            "Arithmetic": 0.855,
+            "GSM8K Easy": 0.42857142857142855,
+            "Python Math": 0.695,
+            "MBPP Easy": 0.04395604395604396
+          },
+          "source": "reused"
+        },
+        "0.65": {
+          "overall": 0.5073325484039769,
+          "subsets": {
+            "Arithmetic": 0.855,
+            "GSM8K Easy": 0.43537414965986393,
+            "Python Math": 0.695,
+            "MBPP Easy": 0.04395604395604396
+          },
+          "source": "evaluated"
+        },
+        "0.8": {
+          "overall": 0.4761263736263736,
+          "subsets": {
+            "Arithmetic": 0.725,
+            "GSM8K Easy": 0.42857142857142855,
+            "Python Math": 0.685,
+            "MBPP Easy": 0.06593406593406594
+          },
+          "source": "evaluated"
+        },
+        "1.0": {
+          "overall": 0.394570251177394,
+          "subsets": {
+            "Arithmetic": 0.44,
+            "GSM8K Easy": 0.3673469387755102,
+            "Python Math": 0.705,
+            "MBPP Easy": 0.06593406593406594
+          },
+          "source": "evaluated"
+        }
+      },
+      "peak_w": 0.65,
+      "peak_ws": [
+        0.65
+      ],
+      "peak_overall": 0.5073325484039769,
+      "mid_overall": 0.5056318681318681,
+      "peak_minus_mid_pp": 0.170068027210879,
+      "paired_se_pp": 1.2696946715650967,
+      "item_ci95_pp": [
+        -2.3256802721088436,
+        2.6759549973835686
+      ],
+      "mid_within_noise_of_peak": true,
+      "mid_minus_end_mean_pp": 9.860576923076925,
+      "mid_minus_end_max_pp": 8.614992150706435
+    },
+    {
+      "soup_id": "w52-split2-t50-r02",
+      "recipe": "W52 split2-t50",
+      "recipe_key": "w52-split2-t50",
+      "replicate": 2,
+      "curves": {
+        "0.0": {
+          "overall": 0.4384203296703297,
+          "subsets": {
+            "Arithmetic": 0.75,
+            "GSM8K Easy": 0.2857142857142857,
+            "Python Math": 0.685,
+            "MBPP Easy": 0.03296703296703297
+          },
+          "source": "evaluated"
+        },
+        "0.2": {
+          "overall": 0.4830291732077447,
+          "subsets": {
+            "Arithmetic": 0.85,
+            "GSM8K Easy": 0.3741496598639456,
+            "Python Math": 0.675,
+            "MBPP Easy": 0.03296703296703297
+          },
+          "source": "evaluated"
+        },
+        "0.35": {
+          "overall": 0.5081325222396651,
+          "subsets": {
+            "Arithmetic": 0.815,
+            "GSM8K Easy": 0.46258503401360546,
+            "Python Math": 0.7,
+            "MBPP Easy": 0.054945054945054944
+          },
+          "source": "evaluated"
+        },
+        "0.5": {
+          "overall": 0.4980743066457352,
+          "subsets": {
+            "Arithmetic": 0.8,
+            "GSM8K Easy": 0.43537414965986393,
+            "Python Math": 0.68,
+            "MBPP Easy": 0.07692307692307693
+          },
+          "source": "reused"
+        },
+        "0.65": {
+          "overall": 0.47002158555729984,
+          "subsets": {
+            "Arithmetic": 0.72,
+            "GSM8K Easy": 0.40816326530612246,
+            "Python Math": 0.675,
+            "MBPP Easy": 0.07692307692307693
+          },
+          "source": "evaluated"
+        },
+        "0.8": {
+          "overall": 0.42741954474097327,
+          "subsets": {
+            "Arithmetic": 0.605,
+            "GSM8K Easy": 0.3877551020408163,
+            "Python Math": 0.64,
+            "MBPP Easy": 0.07692307692307693
+          },
+          "source": "evaluated"
+        },
+        "1.0": {
+          "overall": 0.36516483516483517,
+          "subsets": {
+            "Arithmetic": 0.51,
+            "GSM8K Easy": 0.2857142857142857,
+            "Python Math": 0.61,
+            "MBPP Easy": 0.054945054945054944
+          },
+          "source": "evaluated"
+        }
+      },
+      "peak_w": 0.35,
+      "peak_ws": [
+        0.35
+      ],
+      "peak_overall": 0.5081325222396651,
+      "mid_overall": 0.4980743066457352,
+      "peak_minus_mid_pp": 1.0058215593929887,
+      "paired_se_pp": 1.2717127763143135,
+      "item_ci95_pp": [
+        -1.5045558608058607,
+        3.465237441130295
+      ],
+      "mid_within_noise_of_peak": true,
+      "mid_minus_end_mean_pp": 9.628172422815279,
+      "mid_minus_end_max_pp": 5.965397697540553
+    }
+  ],
+  "recipes": [
+    {
+      "recipe_key": "w41b-split2",
+      "recipe": "W41b split2",
+      "n_replicates": 3,
+      "mean_curve": {
+        "0.0": {
+          "overall_mean": 0.39782029478458053,
+          "overall_sd": 0.025464938080519313,
+          "subsets": {
+            "Arithmetic": 0.5866666666666666,
+            "GSM8K Easy": 0.3219954648526077,
+            "Python Math": 0.6349999999999999,
+            "MBPP Easy": 0.047619047619047616
+          }
+        },
+        "0.2": {
+          "overall_mean": 0.4519398656898657,
+          "overall_sd": 0.018133353468348535,
+          "subsets": {
+            "Arithmetic": 0.6916666666666668,
+            "GSM8K Easy": 0.3968253968253968,
+            "Python Math": 0.6533333333333334,
+            "MBPP Easy": 0.06593406593406594
+          }
+        },
+        "0.35": {
+          "overall_mean": 0.4747747688819117,
+          "overall_sd": 0.005406444508813607,
+          "subsets": {
+            "Arithmetic": 0.73,
+            "GSM8K Easy": 0.4308390022675737,
+            "Python Math": 0.665,
+            "MBPP Easy": 0.07326007326007326
+          }
+        },
+        "0.5": {
+          "overall_mean": 0.47755603523460666,
+          "overall_sd": 0.009748199382763775,
+          "subsets": {
+            "Arithmetic": 0.6983333333333333,
+            "GSM8K Easy": 0.43764172335600904,
+            "Python Math": 0.6900000000000001,
+            "MBPP Easy": 0.08424908424908424
+          }
+        },
+        "0.65": {
+          "overall_mean": 0.47231837606837607,
+          "overall_sd": 0.01768172826700128,
+          "subsets": {
+            "Arithmetic": 0.6749999999999999,
+            "GSM8K Easy": 0.41269841269841273,
+            "Python Math": 0.71,
+            "MBPP Easy": 0.09157509157509158
+          }
+        },
+        "0.8": {
+          "overall_mean": 0.45116954474097337,
+          "overall_sd": 0.027927912713729526,
+          "subsets": {
+            "Arithmetic": 0.6383333333333333,
+            "GSM8K Easy": 0.3877551020408163,
+            "Python Math": 0.7016666666666667,
+            "MBPP Easy": 0.07692307692307693
+          }
+        },
+        "1.0": {
+          "overall_mean": 0.3962216553287982,
+          "overall_sd": 0.03418848094463401,
+          "subsets": {
+            "Arithmetic": 0.5833333333333334,
+            "GSM8K Easy": 0.3356009070294785,
+            "Python Math": 0.6183333333333333,
+            "MBPP Easy": 0.04761904761904762
+          }
+        }
+      },
+      "peak_mean_w": 0.5,
+      "peak_mean_overall": 0.47755603523460666,
+      "mid_mean_overall": 0.47755603523460666,
+      "beat_counts_1pp": {
+        "0.0": {
+          "count": 0,
+          "of": 3,
+          "hits": []
+        },
+        "0.2": {
+          "count": 0,
+          "of": 3,
+          "hits": []
+        },
+        "0.35": {
+          "count": 0,
+          "of": 3,
+          "hits": []
+        },
+        "0.65": {
+          "count": 0,
+          "of": 3,
+          "hits": []
+        },
+        "0.8": {
+          "count": 0,
+          "of": 3,
+          "hits": []
+        },
+        "1.0": {
+          "count": 0,
+          "of": 3,
+          "hits": []
+        }
+      },
+      "flagged_non_mid": [],
+      "mean_mid_minus_end_mean_pp": 8.053506017791733,
+      "mean_mid_minus_end_max_pp": 5.880036630036628
+    },
+    {
+      "recipe_key": "w51-s123-split2",
+      "recipe": "W51 s123-split2",
+      "n_replicates": 3,
+      "mean_curve": {
+        "0.0": {
+          "overall_mean": 0.44464263910692486,
+          "overall_sd": 0.020177610030403803,
+          "subsets": {
+            "Arithmetic": 0.7283333333333332,
+            "GSM8K Easy": 0.3696145124716554,
+            "Python Math": 0.6366666666666667,
+            "MBPP Easy": 0.04395604395604396
+          }
+        },
+        "0.2": {
+          "overall_mean": 0.47907160300017443,
+          "overall_sd": 0.013965872121498196,
+          "subsets": {
+            "Arithmetic": 0.8216666666666667,
+            "GSM8K Easy": 0.3900226757369614,
+            "Python Math": 0.635,
+            "MBPP Easy": 0.06959706959706959
+          }
+        },
+        "0.35": {
+          "overall_mean": 0.4972845804988662,
+          "overall_sd": 0.009681038502093139,
+          "subsets": {
+            "Arithmetic": 0.8366666666666666,
+            "GSM8K Easy": 0.41723356009070295,
+            "Python Math": 0.64,
+            "MBPP Easy": 0.09523809523809523
+          }
+        },
+        "0.5": {
+          "overall_mean": 0.5003514739229026,
+          "overall_sd": 0.017903035608742596,
+          "subsets": {
+            "Arithmetic": 0.8516666666666667,
+            "GSM8K Easy": 0.4195011337868481,
+            "Python Math": 0.6350000000000001,
+            "MBPP Easy": 0.09523809523809523
+          }
+        },
+        "0.65": {
+          "overall_mean": 0.49548207744636324,
+          "overall_sd": 0.028845594741725215,
+          "subsets": {
+            "Arithmetic": 0.8466666666666667,
+            "GSM8K Easy": 0.4013605442176871,
+            "Python Math": 0.635,
+            "MBPP Easy": 0.0989010989010989
+          }
+        },
+        "0.8": {
+          "overall_mean": 0.4877350427350427,
+          "overall_sd": 0.02693970276902521,
+          "subsets": {
+            "Arithmetic": 0.81,
+            "GSM8K Easy": 0.41269841269841273,
+            "Python Math": 0.6366666666666667,
+            "MBPP Easy": 0.09157509157509158
+          }
+        },
+        "1.0": {
+          "overall_mean": 0.4364063317634746,
+          "overall_sd": 0.015323841700541763,
+          "subsets": {
+            "Arithmetic": 0.7233333333333333,
+            "GSM8K Easy": 0.36734693877551017,
+            "Python Math": 0.6,
+            "MBPP Easy": 0.05494505494505495
+          }
+        }
+      },
+      "peak_mean_w": 0.5,
+      "peak_mean_overall": 0.5003514739229026,
+      "mid_mean_overall": 0.5003514739229026,
+      "beat_counts_1pp": {
+        "0.0": {
+          "count": 0,
+          "of": 3,
+          "hits": []
+        },
+        "0.2": {
+          "count": 0,
+          "of": 3,
+          "hits": []
+        },
+        "0.35": {
+          "count": 0,
+          "of": 3,
+          "hits": []
+        },
+        "0.65": {
+          "count": 0,
+          "of": 3,
+          "hits": []
+        },
+        "0.8": {
+          "count": 0,
+          "of": 3,
+          "hits": []
+        },
+        "1.0": {
+          "count": 0,
+          "of": 3,
+          "hits": []
+        }
+      },
+      "flagged_non_mid": [],
+      "mean_mid_minus_end_mean_pp": 5.9826988487702835,
+      "mean_mid_minus_end_max_pp": 5.169239490668066
+    },
+    {
+      "recipe_key": "w52-split2-t50",
+      "recipe": "W52 split2-t50",
+      "n_replicates": 2,
+      "mean_curve": {
+        "0.0": {
+          "overall_mean": 0.4289511381475667,
+          "overall_sd": 0.013391459076199718,
+          "subsets": {
+            "Arithmetic": 0.7,
+            "GSM8K Easy": 0.3163265306122449,
+            "Python Math": 0.6775,
+            "MBPP Easy": 0.02197802197802198
+          }
+        },
+        "0.2": {
+          "overall_mean": 0.4845270800627944,
+          "overall_sd": 0.002118360189582903,
+          "subsets": {
+            "Arithmetic": 0.8325,
+            "GSM8K Easy": 0.40816326530612246,
+            "Python Math": 0.6425000000000001,
+            "MBPP Easy": 0.054945054945054944
+          }
+        },
+        "0.35": {
+          "overall_mean": 0.4996582286760859,
+          "overall_sd": 0.011984460889144776,
+          "subsets": {
+            "Arithmetic": 0.8225,
+            "GSM8K Easy": 0.44217687074829937,
+            "Python Math": 0.69,
+            "MBPP Easy": 0.04395604395604395
+          }
+        },
+        "0.5": {
+          "overall_mean": 0.5018530873888016,
+          "overall_sd": 0.005344002976078857,
+          "subsets": {
+            "Arithmetic": 0.8275,
+            "GSM8K Easy": 0.43197278911564624,
+            "Python Math": 0.6875,
+            "MBPP Easy": 0.06043956043956045
+          }
+        },
+        "0.65": {
+          "overall_mean": 0.4886770669806384,
+          "overall_sd": 0.026382834841484685,
+          "subsets": {
+            "Arithmetic": 0.7875,
+            "GSM8K Easy": 0.4217687074829932,
+            "Python Math": 0.685,
+            "MBPP Easy": 0.06043956043956045
+          }
+        },
+        "0.8": {
+          "overall_mean": 0.45177295918367344,
+          "overall_sd": 0.034440928994959395,
+          "subsets": {
+            "Arithmetic": 0.665,
+            "GSM8K Easy": 0.40816326530612246,
+            "Python Math": 0.6625000000000001,
+            "MBPP Easy": 0.07142857142857142
+          }
+        },
+        "1.0": {
+          "overall_mean": 0.3798675431711146,
+          "overall_sd": 0.02079276906609186,
+          "subsets": {
+            "Arithmetic": 0.475,
+            "GSM8K Easy": 0.326530612244898,
+            "Python Math": 0.6575,
+            "MBPP Easy": 0.06043956043956044
+          }
+        }
+      },
+      "peak_mean_w": 0.5,
+      "peak_mean_overall": 0.5018530873888016,
+      "mid_mean_overall": 0.5018530873888016,
+      "beat_counts_1pp": {
+        "0.0": {
+          "count": 0,
+          "of": 2,
+          "hits": []
+        },
+        "0.2": {
+          "count": 0,
+          "of": 2,
+          "hits": []
+        },
+        "0.35": {
+          "count": 1,
+          "of": 2,
+          "hits": [
+            [
+              "w52-split2-t50-r02",
+              1.0058215593929887
+            ]
+          ]
+        },
+        "0.65": {
+          "count": 0,
+          "of": 2,
+          "hits": []
+        },
+        "0.8": {
+          "count": 0,
+          "of": 2,
+          "hits": []
+        },
+        "1.0": {
+          "count": 0,
+          "of": 2,
+          "hits": []
+        }
+      },
+      "flagged_non_mid": [],
+      "mean_mid_minus_end_mean_pp": 9.744374672946101,
+      "mean_mid_minus_end_max_pp": 7.290194924123494
+    }
+  ]
+}

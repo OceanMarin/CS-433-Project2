@@ -1,0 +1,5 @@
+               measured    estimated rel. error
+train        2.6213e+11   2.6213e+11      0.00%
+prefill      8.7376e+10   8.5738e+10     -1.87%
+decode       3.3494e+08   3.3494e+08      0.00%
+OK: estimates match the measured FLOPs
