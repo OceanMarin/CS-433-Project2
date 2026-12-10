@@ -140,12 +140,35 @@ Official evaluation scores the exact no-RL starts and each terminal RL checkpoin
 
 ### Part 1 execution
 
-Kuma array `5238409` passed input and Slurm preflight. Tasks 0–2 use the shortened parent, and tasks 3–5 use the full parent, both in seed order 1, 2, 42. Each short-parent task trains both RL branches sequentially on its one L40S. The array allows three concurrent tasks and gives each task a four-hour limit. Scratch root is `/scratch/bche/cs433-rl-in-budget-w25b-a71e30b4`. At the post-submit check all six tasks were validly queued on priority and the collector rendered the pending report.
+Kuma array `5238409` passed input and Slurm preflight. Tasks `5238409_0`–`5238409_2` use the shortened parent, and tasks `5238409_3`–`5238409_5` use the full parent, both in seed order 1, 2, 42. Each short-parent task trains both RL branches sequentially on its one L40S. The array allows three concurrent tasks and gives each task a four-hour limit. Scratch root is `/scratch/bche/cs433-rl-in-budget-w25b-a71e30b4`. The collector rendered the pending report after submission. Task `5238409_0` started at 18:01 CET on Dec 8 on `kl002` and had completed over 100 parent SFT updates at the startup check. The other five tasks were pending on priority at that check.
 
 ```bash
 ssh kuma 'bash /scratch/bche/cs433-rl-in-budget-w25b-a71e30b4/runner/collect.sh'
 ```
 
-### Part 2
+After completion, pass a new scratch catalog directory as the collector's optional argument to stage the verified `w25b-` evaluation triplets before copying them into the repository staging directory.
 
-The W28b stacked-parent RL comparison was cancelled when the project shifted its compute priority to pretraining.
+### Part 2 on the W28b stacked and control parents
+
+**Submitted.** Both arms use the same W2 pretraining weights and the same frozen RL pipeline. The control parent uses 192 positions and a 2,220-update schedule. The stacked parent combines 256 positions with the 1,416-update schedule. Both parents stop at 1,416 updates and share the same tail recipe through update 25. The comparison measures the combined change to parent SFT under RL.
+
+The runner reads the source metadata and verifies the W2 lineage, both SFT stages, data fingerprints, model configuration, and the W28b recipe. Each of the five tail checkpoints available at preflight had an exact lineage total of **2,991,539,444,731,084,800 FLOPs** and **8,460,555,268,915,200 FLOPs** of headroom. This supports the full **5M code-only RL tokens**. The nominal complete lineage is **2,999,231,364,301,084,800 FLOPs**, and the planning envelope including an allowance for the terminal update is **2,999,958,875,131,084,800 FLOPs**. Each job recomputes the dose from its own measured input ledger before training. The strict gate uses actual RL checkpoint ledgers before official evaluation.
+
+| Arm | SFT seed | W28b source task | Kuma RL job | Gate at submission |
+|---|---:|---|---|---|
+| Control | 1 | `5238352_0` | `5239724` | Verified ready marker |
+| Stacked | 1 | `5238352_2` | `5239725` | Verified ready marker |
+| Control | 2 | `5238352_3` | `5239726` | Verified ready marker |
+| Stacked | 2 | `5238352_5` | `5239727` | Verified ready marker |
+| Control | 42 | `5238352_6` | `5239728` | Verified ready marker |
+| Stacked | 42 | `5238352_8` | `5239729` | `afterok:5238352_8` and runtime marker check |
+
+All six jobs were pending at **19:20 CET on Dec 8, 2026**. The first five were eligible and waiting on priority. Job `5239729` was waiting on its W28b dependency. Every job checks the source `tail25-ready` marker again before loading its model. Jobs use one L40S each with a 55-minute limit.
+
+Each job evaluates its exact tail-25 start and, as in W25, RL updates **25, 50, and the terminal checkpoint**. The primary comparison is the terminal stacked+RL mean versus terminal control+RL. The report also pairs each RL readout against its own no-RL start and pairs both arms' starts and RL readouts against the historical **39.55%** tail-75 recipe. Item and seed intervals use the same paired protocol as W25.
+
+Scratch root is `/scratch/bche/cs433-rl-in-budget-w25b-stacked-b3686a9d`. The collector renders the paired report and can stage verified evaluation triplets under recipe names beginning `w25b-w28b-`. Results and catalog files are pending.
+
+```bash
+ssh kuma 'bash /scratch/bche/cs433-rl-in-budget-w25b-stacked-b3686a9d/runner/collect.sh /scratch/bche/cs433-rl-in-budget-w25b-stacked-b3686a9d/catalog'
+```

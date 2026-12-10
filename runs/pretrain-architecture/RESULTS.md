@@ -1,6 +1,6 @@
 # W35 d14 architecture at matched FLOPs
 
-**Queued on Kuma.** CPU FLOP checks passed for all four arms, and W5 capture scored all 638 official validation items through each candidate's checkpoint loader in a CPU smoke test. Trained pilot and full-screen results are pending. The primary endpoint is the official validation score at tail 75, averaged over SFT seeds 1, 2 and 42. A fresh W2-architecture base is the paired control. The historical W2 39.55% tail-75 mean is a reference.
+**Pilot and full pretraining completed (`soft-qk` selected); strict W34 stacked SFT relaunched (`5259751` screen, `5259753` gate, `5259755` conditional extend).** `soft-qk` won the four-arm pilot screen (weighted BPB 0.835549 vs 0.838942 for `w2`), and both full 4,737-update bases (`5240555` `w2` and `5240559` `soft-qk`) completed at `2,830,116,177,932,451,840` FLOPs each. The original SFT arrays (`5240557` and `5240561`) failed at launch (`exit 2:0`) because `sft.sh` passed `--run dummy` after `torchrun` without `--`, causing `torchrun: error: ambiguous option: --run could match --run-path, --run_path`. The relaunched SFT uses `--` before `launch.py`, `--run=dummy`, strict W27 deterministic mode, and the W34 stacked recipe (tails **25** and **75**) on seeds **1, 2, 42**, with an automatic gate to extend to seeds **3, 4, 5** only if `soft-qk` leads `w2` by at least **+1.0 pp** mean at either tail. No official validation score is available yet.
 
 ## Design
 
@@ -50,26 +50,74 @@ The pilot runs use abbreviated schedules, with matched warmup and warmdown rules
 
 | Arm | FineWeb BPB | FineMath BPB | CodeParrot BPB | Weighted BPB | Positions/s | Official evaluator integration |
 |---|---:|---:|---:|---:|---:|---|
-| w2 | Pending | Pending | Pending | Pending | Pending | Pending |
-| swiglu | Pending | Pending | Pending | Pending | Pending | Pending |
-| shared-ve | Pending | Pending | Pending | Pending | Pending | Pending |
-| soft-qk | Pending | Pending | Pending | Pending | Pending | Pending |
+| `w2` | 1.200248 | 0.865067 | 0.632164 | 0.838942 | 363,646 | 638/638 scored |
+| `swiglu` | 1.199360 | 0.864029 | 0.630907 | 0.837847 | 356,096 | 638/638 scored |
+| `shared-ve` | 1.207028 | 0.875208 | 0.643332 | 0.848822 | 385,230 | 638/638 scored |
+| `soft-qk` | 1.195911 | 0.862428 | 0.628489 | 0.835549 | 363,820 | 638/638 scored |
 
-The paired item interval resamples identical validation item IDs within each subset across the six SFT predictions. The paired seed interval uses the differences at seeds 1, 2 and 42 and conditions on the two pretrained bases. A second paired pretraining seed is needed for a claim about run-to-run reliability.
+`soft-qk` won the pilot screen with the lowest weighted BPB (`0.835549`) and advanced to full pretraining alongside `w2`.
+
+### Full-screen BPB (4,737 updates)
+
+| Arm | FineWeb BPB | FineMath BPB | CodeParrot BPB |
+|---|---:|---:|---:|
+| `w2` | 1.029846 | 0.681563 | 0.443754 |
+| `soft-qk` | 1.027649 | 0.682518 | 0.444224 |
+
+Official SFT and validation scores are pending in the relaunched W34 stacked SFT jobs below.
+
+### Relaunched W34 stacked SFT design and verification
+
+Both `w2` (`5240555`, SHA-256 `9e2f8541677139f64f27d06302319837c404de8e8bf5977cb5b182c568845e21`) and `soft-qk` (`5240559`, SHA-256 `0e6e7462de6d259230cde18439b54cf3f9ee916778471fc4f4d5bb3bb9cdedc2`) have identical counted FLOPs per position (`1,139,543,640`) and identical full pretraining ledgers (`2,830,116,177,932,451,840` FLOPs at step 4,737). Pre-submission checks passed on Kuma:
+- `scripts.check_flops` passed for both `w2` and `soft-qk` (`0.00%` train/decode error, `-2.17%` at d4×256 and `-0.95%` at d14×128).
+- Completed `base:soft-qk:4737` loaded cleanly in the fixed `nanochat.engine.Engine` and passed both single-prompt (`generate`) and ragged batched (`generate_multi`) KV-cache decode checks.
+- `torchrun --standalone --nproc_per_node=1 -- launch.py ... --run=dummy` passed `--help`-free dry argument parsing for both parent (`seq=256, stop_after=1416`) and tail (`seq=192, stop_after=75`).
+
+Each seed uses W27 strict deterministic mode (`adapter.py deterministic`, `CUBLAS_WORKSPACE_CONFIG=:4096:8`, `USE_FA3 = False`, math SDPA only) on one NVIDIA L40S:
+- **Stacked parent**: `--max-seq-len 256 --device-batch-size 24 --batch-size 384 --mixture gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1 --num-iterations 1416 --stop-after 1416 --init-lr-frac 0.8 --save-every -1` (`2,988,738,902,281,420,800` cumulative FLOPs).
+- **Tail**: `--max-seq-len 192 --device-batch-size 32 --batch-size 512 --mixture gsm8k:16,mbpp:8,tinygsm:0.125 --num-iterations 150 --stop-after 75 --save-every 25 --init-lr-frac 0.4 --embedding-lr 0.3 --unembedding-lr 0.008 --matrix-lr 0.02`.
+  - Cumulative FLOPs at **tail 25**: `2,991,539,444,731,084,800` (≤ 3e18).
+  - Cumulative FLOPs at **tail 75**: `2,997,140,529,630,412,800` (≤ 3e18).
+
+### Pending SFT results (tails 25 and 75)
+
+#### Per-seed stacked SFT evaluations
+
+| Architecture | Tail | SFT seed | Official | Arithmetic | GSM8K Easy | Python Math | MBPP Easy | Total FLOPs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `w2` / `soft-qk` | 25, 75 | 1, 2, 42 | Pending | Pending | Pending | Pending | Pending | ≤ 2.997140529630e+18 |
+
+#### Paired `soft-qk − w2` contrast (paired item-bootstrap 95% CI, paired seed 95% CI, per-task deltas)
+
+| Cohort | Tail | Official Δ | Item 95% CI | SFT seed 95% CI | Arithmetic Δ | GSM8K Easy Δ | Python Math Δ | MBPP Easy Δ |
+|---|---:|---:|---|---|---:|---:|---:|---:|
+| 3-seed screen (`1, 2, 42`) | 25 | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
+| 3-seed screen (`1, 2, 42`) | 75 | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
+| 6-seed panel (`1, 2, 42, 3, 4, 5`) | 25 | Conditional on ≥ +1.0 pp screen lead | — | — | — | — | — | — |
+| 6-seed panel (`1, 2, 42, 3, 4, 5`) | 75 | Conditional on ≥ +1.0 pp screen lead | — | — | — | — | — | — |
+
+The paired item interval resamples identical validation item IDs within each subset across the paired SFT predictions (20,000 draws). The paired seed interval uses the differences across SFT seeds and conditions on the two pretrained bases. Validation-selected peaks will be reported separately.
 
 ### Kuma receipts
 
-On 2026-12-08 at 21:12 CET, Slurm showed the pilot array pending for priority and the full-screen and SFT jobs pending for their expected dependencies.
+SFT scratch root on Kuma: `/scratch/bche/cs433-pretrain-architecture-sft-w35` (reading the completed bases in `/scratch/bche/cs433-pretrain-architecture-ctx_43051ba5a858/full/` read-only).
 
-| Stage | Slurm ID | Tasks and dependency |
+| Stage | Slurm ID | Status / Scope |
 |---|---:|---|
-| Four-rank pilot array | `5240553` | Tasks 0–3 are W2, SwiGLU, shared VE and soft QK, with at most two tasks active |
-| W2 full pretraining | `5240555` | After all pilot tasks succeed |
-| Candidate full pretraining | `5240559` | After all pilot tasks succeed, selects the pilot BPB winner |
-| W2 fixed final SFT | `5240557` | After 5240555. Tasks 0–2 use seeds 1, 2 and 42 |
-| Candidate fixed final SFT | `5240561` | After 5240559. Tasks 0–2 use seeds 1, 2 and 42 |
+| Four-rank pilot array | `5240553` (`0–3`) | COMPLETED (`0:0`, 15–18 min each) |
+| W2 full pretraining | `5240555` | COMPLETED (`0:0`, 01:57:15) |
+| Candidate (`soft-qk`) full pretraining | `5240559` | COMPLETED (`0:0`, 01:55:37) |
+| W2 fixed final SFT (superseded) | `5240557` (`0–2`) | FAILED (`2:0`, `torchrun` `--run` ambiguity) |
+| Candidate (`soft-qk`) fixed final SFT (superseded) | `5240561` (`0–2`) | FAILED (`2:0`, `torchrun` `--run` ambiguity) |
+| W34 stacked SFT screen (`1, 2, 42` × 2 arms) | `5259751` (`0–5%6`) | Queued (`--qos=academic -p l40s`, 1 L40S/task, 1h 40m limit) |
+| Automatic +1.0 pp extension gate | `5259753` | Queued (`afterok:5259751`, 5m limit) |
+| W34 stacked SFT extend (`3, 4, 5` × 2 arms) | `5259755` (`0–5%6`) | Queued (`afterok:5259753`, 1 L40S/task, 1h 40m limit; runs only if gate passes) |
 
-Allow about 3–4 hours after the first pilot starts if the second pilot wave, both full runs and the dependent SFT jobs can acquire GPUs promptly. Slurm supplied no start time for the actual queued array. Logs are under `logs/` in the study scratch root.
+Collect live SFT status and rendered per-seed / paired-CI / per-task tables with:
+
+```bash
+ssh kuma 'bash /scratch/bche/cs433-pretrain-architecture-sft-w35/runner/sft_collect.sh'
+```
 
 ## Reproduction and W34
 

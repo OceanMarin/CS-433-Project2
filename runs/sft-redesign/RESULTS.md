@@ -1,6 +1,6 @@
 # W38 SFT redesign
 
-**Pending official results.** W38 tests whole-conversation attention, catalog mixture, update count, and two transfers of pretraining FLOPs into SFT. The submission reference is the stacked parent with 256-position rows and a 1,416-update LR horizon. At tail 25, W34 measured 42.31% versus 37.59% on fresh SFT seeds 3, 4 and 5, a gain of +4.72 pp with paired item 95% CI [+2.63, +6.79]. The earlier seeds 1, 2 and 42 gave +3.99 pp at tail 25 and +3.54 pp at tail 75. W38 tests stacked at tail 75 in strict mode on both frozen bases. [W34 confirmation](../reliability-gate/RESULTS.md) · [W28b recipe](../sft-parent-d14b/RESULTS.md)
+**Stack512 scored 41.56% on W2 and 40.63% on the seed-123 base at tail 75, ahead of stacked by +1.37 and +1.70 pp.** Both paired item intervals crossed zero, so stack512 did not clear the prespecified win criterion. Rich512 and stack512-short had stronger effects on seed 123. Cut10 and cut20 reallocation scored 39.34% and 37.05%, versus 34.17% for the contemporaneous full-length control.
 
 ## Parent context, mixture and updates
 
@@ -57,24 +57,100 @@ Scratch root is `/scratch/bche/cs433-sft-redesign-e4c296a-w38`.
 | Stage | Job | Scope |
 |---|---|---|
 | Strict GPU probe | `5243625` | Completed. The 1,024 arm passed the throughput gate |
-| Frozen-base recipe array | `5243628_[0-29%4]` | Queued. W2 in slots 0–14 and seed-123 in slots 15–29 |
-| Four-rank pretrained bases | `5243630` | Queued. Full, cut10 and cut20 in one allocation |
-| Strict compute transfer array | `5243632_[0-23%4]` | Pending after base job. Full in slots 0–5, cut10 in 6–14 and cut20 in 15–23 |
-| W2 stacked reference and combined arm | `5244026_[0-5%2]` | Supplemental array. Stacked in slots 0–2 and stack512-short in slots 3–5 |
-| Seed-123 stacked reference and combined arm | `5244028_[6-11%2]` | Supplemental array. Stacked in slots 6–8 and stack512-short in slots 9–11 |
+| Frozen-base recipe array | `5243628_[0-29%4]` | Completed. W2 in slots 0–14 and seed-123 in slots 15–29 |
+| Four-rank pretrained bases | `5243630` | Completed. Full, cut10 and cut20 in one allocation |
+| Strict compute transfer array | `5243632_[0-23%4]` | Completed. Full in slots 0–5, cut10 in 6–14 and cut20 in 15–23 |
+| W2 stacked reference and combined arm | `5244026_[0-5%2]` | Completed. Stacked in slots 0–2 and stack512-short in slots 3–5 |
+| Seed-123 stacked reference and combined arm | `5244028_[6-11%2]` | Completed. Stacked in slots 6–8 and stack512-short in slots 9–11 |
 
-The probe measured median strict parent update times of 1.155 seconds at 192 positions, 1.389 seconds at 512, and 1.790 seconds at 1,024. Once scheduled, budget roughly 7–9 hours for the three sequential bases. The frozen-base and compute-transfer arrays need several further hours each with four tasks active. Queue delays determine the calendar completion time. The first submission check rejected 48 GiB across eight CPU cores under the partition memory limit. The accepted launches use 40 GiB.
+The probe measured median strict parent update times of 1.155 seconds at 192 positions, 1.389 seconds at 512, and 1.790 seconds at 1,024. The first submission check rejected 48 GiB across eight CPU cores under the partition memory limit. The accepted launches use 40 GiB.
 
-The supplemental arrays use `/scratch/bche/cs433-sft-redesign-stacked-e4c296a-w38`. Their preflight verified the original staged files and frozen input hashes, checked both inherited base ledgers, and reproduced the original control's tail-75 FLOP total for both new arms. Both supplemental arrays were pending priority at 02:27 CET on 2026-12-09. Their launch uses a separate runner snapshot and leaves the original job definitions in place.
+The supplemental arrays use `/scratch/bche/cs433-sft-redesign-stacked-e4c296a-w38`. Their preflight verified the original staged files and frozen input hashes, checked both inherited base ledgers, and reproduced the original control's tail-75 FLOP total for both new arms. Their launch uses a separate runner snapshot and leaves the original job definitions in place.
 
-## Pending results
+## Official validation at tail 75
 
-The primary endpoint is official validation at tail 75. Collect the unweighted mean of the four subset accuracies over SFT seeds 1, 2 and 42. The paired item bootstrap resamples 20,000 times within official subsets, preserving item and seed pairs. The paired seed t interval conditions on the trained bases. Report every frozen-base candidate against the old control and against stacked. Comparisons between the original and supplemental jobs pair the same seed, item and frozen base across arrays. The combined arm and stacked share the supplemental array on each base. A recipe win requires a positive tail-75 contrast and an item interval above zero on both bases against stacked. Retain the prespecified mixture, update-count and 512-horizon contrasts for interpretation. The fresh-base reallocation screen retains both comparisons against its contemporaneous full-length controls. Tail 50 and tail 100 where available, and validation-selected peaks over measured endpoints, are secondary.
+Means use SFT seeds 1, 2 and 42. The main table pairs each arm with its same-base 192-position control. The contrasts below give the stacked-reference and compute-reallocation readouts. The collector verified **192** scored lineages and found no missing or skipped arms. The largest exact ledger was **2,999,941,072,080,076,800 FLOPs**.
 
-| Primary recipe comparison | Arithmetic | GSM8K Easy | Python Math | MBPP Easy | Official |
-|---|---:|---:|---:|---:|---:|
-| Frozen-base controls and candidates | Pending | Pending | Pending | Pending | Pending |
-| Fresh bases and reallocated lineages | Pending | Pending | Pending | Pending | Pending |
+| Base | Recipe | Tail | Overall | Arithmetic | GSM8K Easy | Python Math | MBPP Easy | Δ vs same-base control (pp) | Paired item 95% CI | Paired seed 95% CI |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| w2 | control | 75 | 36.72% | 47.00% | 33.33% | 62.17% | 4.40% | — | — | — |
+| w2 | stack512 | 75 | 41.56% | 54.67% | 40.59% | 67.33% | 3.66% | +4.84 | [+2.72, +6.96] | [-3.91, +13.59] |
+| w2 | stack1024 | 75 | 38.07% | 45.17% | 34.69% | 65.83% | 6.59% | +1.35 | [-0.77, +3.49] | [-17.21, +19.91] |
+| w2 | rich512 | 75 | 40.79% | 51.83% | 39.23% | 67.33% | 4.76% | +4.07 | [+1.82, +6.28] | [-8.18, +16.31] |
+| w2 | rich512-more | 75 | 40.75% | 55.00% | 38.32% | 66.00% | 3.66% | +4.02 | [+1.93, +6.19] | [-4.38, +12.42] |
+| s123 | control | 75 | 35.04% | 44.83% | 32.43% | 60.33% | 2.56% | — | — | — |
+| s123 | stack512 | 75 | 40.63% | 57.00% | 34.24% | 66.50% | 4.76% | +5.59 | [+3.25, +8.00] | [+1.50, +9.68] |
+| s123 | stack1024 | 75 | 39.65% | 53.00% | 39.68% | 63.00% | 2.93% | +4.61 | [+2.56, +6.71] | [-11.60, +20.83] |
+| s123 | rich512 | 75 | 42.97% | 65.83% | 39.46% | 63.67% | 2.93% | +7.93 | [+5.80, +10.08] | [-6.26, +22.13] |
+| s123 | rich512-more | 75 | 42.23% | 61.67% | 38.78% | 63.33% | 5.13% | +7.19 | [+4.91, +9.46] | [-3.99, +18.36] |
+| w2 | stacked | 75 | 40.20% | 55.67% | 36.05% | 64.67% | 4.40% | +3.47 | [+1.45, +5.53] | [-15.75, +22.69] |
+| w2 | stack512-short | 75 | 38.66% | 44.33% | 40.36% | 65.17% | 4.76% | +1.93 | [-0.39, +4.27] | [-2.13, +6.00] |
+| s123 | stacked | 75 | 38.93% | 48.67% | 37.41% | 64.50% | 5.13% | +3.89 | [+1.64, +6.19] | [-9.53, +17.30] |
+| s123 | stack512-short | 75 | 44.96% | 69.67% | 39.23% | 66.17% | 4.76% | +9.92 | [+7.67, +12.19] | [-1.27, +21.11] |
+| full | control | 75 | 34.17% | 33.83% | 35.60% | 62.50% | 4.76% | — | — | — |
+| full | rich512 | 75 | 32.62% | 26.83% | 35.83% | 62.33% | 5.49% | -1.55 | [-3.75, +0.66] | [-10.79, +7.69] |
+| cut10 | control | 75 | 32.92% | 32.17% | 33.79% | 61.33% | 4.40% | — | — | — |
+| cut10 | rich512 | 75 | 36.70% | 42.33% | 36.05% | 64.00% | 4.40% | +3.78 | [+1.62, +5.97] | [+2.35, +5.20] |
+| cut10 | reallocate | 75 | 39.34% | 47.33% | 39.91% | 66.83% | 3.30% | +6.42 | [+4.12, +8.76] | [-10.87, +23.72] |
+| cut20 | control | 75 | 35.73% | 37.83% | 36.51% | 63.83% | 4.76% | — | — | — |
+| cut20 | rich512 | 75 | 39.10% | 46.00% | 39.68% | 68.17% | 2.56% | +3.37 | [+0.99, +5.77] | [-2.20, +8.93] |
+| cut20 | reallocate | 75 | 37.05% | 44.50% | 43.99% | 57.50% | 2.20% | +1.31 | [-1.00, +3.59] | [-5.34, +7.97] |
+
+### Paired contrasts against stacked and planned recipe or budget contrasts
+
+| Candidate | Control | Mean difference (pp) | Paired item 95% CI | Paired seed 95% CI |
+|---|---|---:|---|---|
+| w2/rich512 | w2/stack512 | -0.77 | [-2.93, +1.38] | [-17.55, +16.00] |
+| w2/rich512-more | w2/rich512 | -0.04 | [-1.83, +1.72] | [-5.93, +5.84] |
+| w2/control | w2/stacked | -3.47 | [-5.50, -1.43] | [-22.69, +15.75] |
+| w2/stack512 | w2/stacked | +1.37 | [-0.64, +3.39] | [-9.30, +12.03] |
+| w2/stack1024 | w2/stacked | -2.12 | [-4.22, -0.01] | [-33.27, +29.02] |
+| w2/rich512 | w2/stacked | +0.59 | [-1.46, +2.67] | [-26.05, +27.24] |
+| w2/rich512-more | w2/stacked | +0.55 | [-1.62, +2.74] | [-25.62, +26.72] |
+| w2/stack512-short | w2/stacked | -1.54 | [-3.68, +0.68] | [-20.07, +16.99] |
+| w2/stack512-short | w2/stack512 | -2.91 | [-5.09, -0.73] | [-10.85, +5.04] |
+| s123/rich512 | s123/stack512 | +2.35 | [+0.15, +4.58] | [-8.63, +13.32] |
+| s123/rich512-more | s123/rich512 | -0.75 | [-2.54, +1.09] | [-3.84, +2.35] |
+| s123/control | s123/stacked | -3.89 | [-6.18, -1.65] | [-17.30, +9.53] |
+| s123/stack512 | s123/stacked | +1.70 | [-0.48, +3.85] | [-9.24, +12.64] |
+| s123/stack1024 | s123/stacked | +0.73 | [-1.41, +2.88] | [-21.11, +22.56] |
+| s123/rich512 | s123/stacked | +4.04 | [+1.71, +6.43] | [+0.85, +7.24] |
+| s123/rich512-more | s123/stacked | +3.30 | [+0.89, +5.72] | [+0.24, +6.35] |
+| s123/stack512-short | s123/stacked | +6.03 | [+3.78, +8.28] | [-8.26, +20.32] |
+| s123/stack512-short | s123/stack512 | +4.33 | [+2.02, +6.61] | [-3.35, +12.01] |
+| cut10/reallocate | full/control | +5.17 | [+2.89, +7.38] | [-14.98, +25.32] |
+| cut10/reallocate | full/rich512 | +6.72 | [+4.44, +9.08] | [-6.85, +20.29] |
+| cut10/reallocate | cut10/rich512 | +2.65 | [+0.41, +4.88] | [-15.47, +20.77] |
+| cut20/reallocate | full/control | +2.87 | [+0.54, +5.24] | [-3.91, +9.66] |
+| cut20/reallocate | full/rich512 | +4.42 | [+2.03, +6.80] | [-2.77, +11.62] |
+| cut20/reallocate | cut20/rich512 | -2.06 | [-4.32, +0.22] | [-7.14, +3.03] |
+
+The two cuts use one matched pretraining block. The reallocated arms beat the contemporaneous full-length controls, which scored 34.17% (control SFT) and 32.62% (rich512). Cut10 gained +2.65 pp from the larger rich512 parent on its own base, while the corresponding cut20 contrast was −2.06 pp. The reallocated arms both scored below the 40.20% W2 stacked reference with different base lineages.
+
+## Validation-selected checkpoints
+
+- w2/control, tail 50, 39.10%.
+- w2/stack512, tail 50, 42.22%.
+- w2/stack1024, tail 100, 40.14%.
+- w2/rich512, tail 75, 40.79%.
+- w2/rich512-more, tail 75, 40.75%.
+- s123/control, tail 75, 35.04%.
+- s123/stack512, tail 100, 40.84%.
+- s123/stack1024, tail 50, 40.86%.
+- s123/rich512, tail 75, 42.97%.
+- s123/rich512-more, tail 50, 42.56%.
+- w2/stacked, tail 100, 41.50%.
+- w2/stack512-short, tail 100, 42.52%.
+- s123/stacked, tail 100, 40.01%.
+- s123/stack512-short, tail 100, 45.40%.
+- full/control, tail 100, 34.58%.
+- full/rich512, tail 100, 35.15%.
+- cut10/control, tail 75, 32.92%.
+- cut10/rich512, tail 100, 38.89%.
+- cut10/reallocate, tail 75, 39.34%.
+- cut20/control, tail 50, 36.95%.
+- cut20/rich512, tail 75, 39.10%.
+- cut20/reallocate, tail 100, 37.96%.
 
 ## Reproduction and collection
 

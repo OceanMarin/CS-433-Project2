@@ -1,0 +1,20 @@
+{
+  "selected": {
+    "fineweb_arith": "c3e478bce0f90ad13a4937ffd59cf119ea6d1cc596b1e7ff2d400562fa68aed4",
+    "finemath_arith": "f2e0c5bb4babc6999e0a6e84ad91ad00cf9eb76074b01ece4fd03bfac435d841",
+    "finemath_arith_half": "3b92eb17fd0eff2d22d44e2497cd8477bf2fbdb1fc342f0bc103e41a16a1ee45"
+  },
+  "mixtures": {
+    "a": {
+      "fineweb_arith": 0.0029774310199530488,
+      "finemath_arith": 0.19702256898004697,
+      "finemath_fullbudget": 0.4,
+      "codeparrot_fullbudget": 0.4
+    },
+    "b": {
+      "fineweb": 0.1,
+      "finemath_arith_half": 0.5,
+      "codeparrot_fullbudget": 0.4
+    }
+  }
+}

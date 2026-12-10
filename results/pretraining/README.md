@@ -4,7 +4,7 @@ All task scores below use the same 638 public validation problems. Read across S
 
 ## How the score went up
 
-Validation score after each experiment, in order. From step 3 on, scores are means over SFT seeds 1, 2 and 42.
+Validation score after each experiment, in order. Steps 3–8 average SFT seeds 1, 2 and 42. Step 9 averages six SFT seeds.
 
 1. Course baseline, d12 FineWeb: **7.86%**
 2. Full budget, d12 FineWeb, original SFT: **6.67%**
@@ -14,11 +14,11 @@ Validation score after each experiment, in order. From step 3 on, scores are mea
 6. Same base, SFT Combo B (double pass + calculator tail): **38.10%**
 7. Same base, Combo B with tail LR fraction 0.4, update 75: **39.55%**
 8. Same base, tail update 25 then 5M tokens of code RL, within 3e18: **40.75%** (RL is now out of scope; see below)
-9. Same base, stacked SFT parent, tail update 25, fresh SFT seeds 3, 4 and 5: **42.31%**, against **37.59%** for the same-array control
+9. Same base, stacked SFT parent, tail update 25: **41.80%** across SFT seeds 1, 2, 42, 3, 4 and 5, against **37.60%** for the paired control
 
 ## Current best recipe and what is reliable (2026-12-09)
 
-**Scope.** The submission is pretraining + SFT only, with no RL. Its total training compute is at most 3e18 FLOPs on the strict ledger, without the 5% tolerance. Every number is an SFT-only three-seed mean on the 638 public validation problems. The validation suite was used only for evaluation, recipe selection and checkpoint selection, never for training. All SFT sources passed the mandatory pipeline decontamination: it removed 5 MBPP rows, 1 TinyGSM row, and none from GSM8K or MetaMathQA.
+**Scope.** The submission is pretraining + SFT only, with no RL. Its total training compute is at most 3e18 FLOPs on the strict ledger, without the 5% tolerance. The SFT-only scores use the 638 public validation problems and average seeds 1, 2 and 42 unless stated otherwise. The validation suite was used only for evaluation, recipe selection and checkpoint selection, never for training. The mandatory decontamination removed five MBPP rows and one TinyGSM row from the reference SFT mixture.
 
 **Recipe.** The recipe uses the unchanged course scripts with different arguments. `scripts/chat_sft.py` gains only `--seed` and `--stop-after`, so that it can stop early on a longer LR schedule.
 
@@ -29,13 +29,13 @@ Validation score after each experiment, in order. From step 3 on, scores are mea
 | SFT tail | From the parent, fresh optimizer, `--max-seq-len 192 --batch-size 512 --device-batch-size 32 --num-iterations 150 --stop-after 100 --init-lr-frac 0.4 --embedding-lr 0.3 --unembedding-lr 0.008 --matrix-lr 0.02 --mixture gsm8k:16,mbpp:8,tinygsm:0.125`, checkpoint at update 25 | ~0.003e18 |
 | Total | | **2.9915e18** |
 
-The stacked parent differs from the earlier recipe in two places. It uses 256-position rows instead of 192, with the same positions per update. Its LR horizon is the 1,416-update stop instead of 2,220, so the parent warmdown completes. Exact commands are in [W28b](../../runs/sft-parent-d14b/run.sh). The tail-25 endpoint was inherited from the RL start. W34 is sweeping tails 25, 50, 75 and 100 on six SFT seeds to fix a pre-registered endpoint, so the headline number may move within about 40–42%.
+The stacked parent uses 256-position rows at the same positions per update and ends its LR schedule at update 1,416. [W28b launcher](../../runs/sft-parent-d14b/run.sh)
 
 **Evidence status.** A change counts as confirmed when a fresh-seed repeat reproduces at least half of the original paired effect.
 
 | Change | Status | Evidence |
 |---|---|---|
-| Stacked SFT parent | **Confirmed** | +3.99 pp at tail 25 on seeds 1, 2, 42 (+3.54 at tail 75), and +4.72 pp on fresh seeds 3, 4, 5, item 95% [+2.63, +6.79]. [W34](../../runs/reliability-gate/RESULTS.md) |
+| Stacked SFT parent | **Confirmed at tail 25** | W34 selected tail 25 by the six-seed mean minus one standard error. At that checkpoint stacked scored **41.80% vs 37.60%** (+4.20 pp), while the fresh-seed repeat at fixed tail 75 was −1.57 pp. [W34](../../runs/reliability-gate/RESULTS.md) |
 | Tail LR fraction 0.4 | Single screen | +4.44 pp against Combo B on one base. [Final SFT search](../../runs/sft-final-d14/RESULTS.md) |
 | 0/60/40 warmdown anneal | **Refuted** | +2.55 pp on pretraining seed 42 and −4.11 pp on seed 123 (item [−6.28, −1.93]). [W21](../../runs/pretrain-anneal-d14/RESULTS.md) · [W34](../../runs/reliability-gate/RESULTS.md) |
 | SFT parent at 256 positions alone | Not reproduced | +3.44 pp (W28), then −0.89 pp (W28b). [W28](../../runs/sft-parent-d14/RESULTS.md) · [W28b](../../runs/sft-parent-d14b/RESULTS.md) |
@@ -46,15 +46,23 @@ The stacked parent differs from the earlier recipe in two places. It uses 256-po
 
 **Where the remaining points are.** At the reference recipe the subsets score about 46–62% on Arithmetic, 34–39% on GSM8K Easy, 57–70% on Python Math and 3–6% on MBPP Easy. MBPP failures are mostly a matter of code competence (91% wrong answers, runtime errors or syntax errors), not format ([W37](../../runs/mbpp-lift/RESULTS.md)). At 192 positions the SFT loader cuts the end of 22% of MBPP rows and 70% of TinyGSM rows.
 
-**In progress.**
-- [W37](../../runs/mbpp-lift/RESULTS.md): Magicoder whole rows at 512 positions on the stacked parent, and a 10/40/50 code-heavier pretraining pair.
-- [W38](../../runs/sft-redesign/RESULTS.md): 512/1,024 whole-row SFT with conversation isolation, a richer catalog mixture, and moving 10–20% of pretraining FLOPs into SFT.
-- [W39](../../runs/pretrain-sft-only/RESULTS.md): warmdown and stable-phase mixtures, read out under both the earlier and the stacked SFT recipes.
-- Pretraining screens: W23 weight averaging, W24 data budget, W29 document packing, W31 mixture, W35 architecture.
+**Recent screens**
+
+- W37 Magicoder at 512 positions scored **43.45% and 43.20% vs 38.66%** at tail 75. Both doses gained over 3 pp on MBPP Easy, with overall paired item intervals above zero and seed intervals spanning zero. [W37](../../runs/mbpp-lift/RESULTS.md), [Magicoder follow-up](../../runs/mbpp-lift/magicoder512/RESULTS.md)
+- W38 Stack512 gained **+1.37 pp on W2** and **+1.70 pp on the seed-123 base** against stacked at tail 75, with both paired item intervals spanning zero. Cut10 and cut20 reallocation scored 39.34% and 37.05% against the fresh full-length control at 34.17%. [W38](../../runs/sft-redesign/RESULTS.md)
+- W39 retain and targeted lost **3.47 pp** and **2.22 pp** under the original tail-75 recipe. Targeted gained **1.42 pp** at stacked tail 25 with an item interval spanning zero, and seed 123 had zero SFT arrays. [W39](../../runs/pretrain-sft-only/RESULTS.md)
+- W17 arithmetic-dense pretraining (`A` 36.37%, `B` 37.37% vs W2 37.71% five-seed primary mean; tail 75: 35.60%, 38.33% vs 38.36%) did not clear the +3 pp gate. [W17](../../runs/pretrain-arith/RESULTS.md)
+- W19 optimization (half batch `a-s42` 38.64%, matrix LR 0.03 `b-s42` 34.95%, LR 0.014 `c-s42` 32.48%, 13×912 `d-s42` 34.26% vs W2 38.63% nine-eval screen) all stopped after screening. [W19](../../runs/pretrain-opt-d14/RESULTS.md)
+- W23 weight averaging (`mean600` 32.25% vs `raw` 32.20% at tail 75, +0.05 pp, item [−2.21, +2.30]) showed no gain on a single-GPU W2 trajectory. [W23](../../runs/pretrain-weight-avg/RESULTS.md)
+- W24 data budget (`quality` 32.03%, `fresh` 33.11% vs fresh `control` 38.93% at tail 75) lost 6.90 pp and 5.82 pp. [W24](../../runs/pretrain-data-budget/RESULTS.md)
+- W29 document-aware pretraining (`document` 36.62%, `packing` 34.83% vs fresh `control` 38.42% at tail 75) lost 1.80 pp and 3.59 pp. [W29](../../runs/pretrain-doc-packing/RESULTS.md)
+- W31 constant mixtures (`40/40/20` 35.71%, `10/45/45` 36.22% vs fresh `20/40/40` 35.37% at tail 75) showed no reliable separation (item CIs cross zero). [W31](../../runs/pretrain-mixture-d14/RESULTS.md)
+
+**In progress.** W35 architecture (pilot selected `soft-qk`; both `w2` and `soft-qk` 4,737-update bases finished, SFT arrays `5240557` and `5240561` failed at launch on `torchrun` `--run` ambiguity). [W35](../../runs/pretrain-architecture/RESULTS.md)
 
 Pretrained base: `/scratch/bche/results/checkpoints/pretraining/fullbudget-mixture/d14-20-40-40-s42/base/model_004737.pt`
 
-SFT checkpoint (seed 1, 40.30%): `/scratch/bche/results/checkpoints/pretraining/fullbudget-mixture/d14-20-40-40-s42/sft/final-tlr04-s1-t75/model_000075.pt`
+SFT checkpoint (stacked, seed 1, 42.23%): `/scratch/bche/results/checkpoints/sft/fullbudget-mixture/d14-20-40-40-s42/w34-stacked-s1-t25/model_000025.pt`
 
 Tokenizer: `/scratch/bche/results/checkpoints/pretraining/fullbudget-mixture/d14-20-40-40-s42/tokenizer/`
 

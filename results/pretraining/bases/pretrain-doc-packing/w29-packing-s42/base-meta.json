@@ -1,0 +1,159 @@
+{
+  "step": 4737,
+  "val_bpb": 0.871324396943177,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 14,
+    "n_head": 7,
+    "n_kv_head": 7,
+    "n_embd": 896,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "dummy",
+    "device_type": "",
+    "fp8": false,
+    "fp8_recipe": "tensorwise",
+    "mixture": "/scratch/bche/cs433-fullbudget-pretrain-a5c7c4a/runner/configs/mixtures/fullbudget-pretrain.json",
+    "depth": 14,
+    "aspect_ratio": 64,
+    "head_dim": 128,
+    "max_seq_len": 1024,
+    "window_pattern": "L",
+    "init_from": null,
+    "num_iterations": 4737,
+    "device_batch_size": 32,
+    "batch_size": 512,
+    "embedding_lr": 0.3,
+    "unembedding_lr": 0.008,
+    "weight_decay": 0.28,
+    "matrix_lr": 0.02,
+    "scalar_lr": 0.5,
+    "warmup_steps": 40,
+    "warmdown_ratio": 0.25,
+    "final_lr_frac": 0.05,
+    "resume_from_step": -1,
+    "eval_every": 250,
+    "eval_tokens": 10485760,
+    "sample_every": 2000,
+    "save_every": 1000,
+    "model_tag": "packing"
+  },
+  "device_batch_size": 32,
+  "max_seq_len": 1024,
+  "batch_size": 512,
+  "total_batch_size": 524288,
+  "dataloader_state_dict": {
+    "sources": {
+      "fineweb": {
+        "pq_idx": 6,
+        "rg_idx": 24,
+        "epoch": 1
+      },
+      "finemath_fullbudget": {
+        "pq_idx": 3,
+        "rg_idx": 92,
+        "epoch": 1
+      },
+      "codeparrot_fullbudget": {
+        "pq_idx": 0,
+        "rg_idx": 92,
+        "epoch": 1
+      }
+    },
+    "tokens": {
+      "fineweb": 213928573,
+      "finemath_fullbudget": 290670340,
+      "codeparrot_fullbudget": 116689351
+    },
+    "packing": {
+      "fineweb": {
+        "fetched_documents": 307456,
+        "fetched_with_bos": 213928573,
+        "whole_short_documents": 257610,
+        "bos_targets": 361534,
+        "body_targets": 213484520,
+        "cuts_token": 166705,
+        "split_body_targets": 113168714,
+        "packed_targets": 213846054,
+        "cuts_line": 96496,
+        "long_files_finished": 49558,
+        "buffered_body": 136597,
+        "discarded_body": 0
+      },
+      "finemath_fullbudget": {
+        "fetched_documents": 174976,
+        "fetched_with_bos": 290670340,
+        "cuts_line": 208943,
+        "split_body_targets": 232950654,
+        "bos_targets": 357941,
+        "body_targets": 290121524,
+        "cuts_token": 257822,
+        "packed_targets": 290479465,
+        "whole_short_documents": 96383,
+        "long_files_finished": 78464,
+        "buffered_body": 373840,
+        "discarded_body": 0
+      },
+      "codeparrot_fullbudget": {
+        "fetched_documents": 24192,
+        "fetched_with_bos": 116689351,
+        "whole_short_documents": 6229,
+        "bos_targets": 152551,
+        "body_targets": 116409994,
+        "cuts_line": 114822,
+        "split_body_targets": 112103049,
+        "cuts_token": 102318,
+        "packed_targets": 116562545,
+        "cuts_code_top_level": 25121,
+        "long_files_finished": 17891,
+        "buffered_body": 255165,
+        "discarded_body": 0
+      }
+    },
+    "trained_batches": 18948
+  },
+  "mixture": {
+    "fineweb": 0.2,
+    "finemath_fullbudget": 0.4,
+    "codeparrot_fullbudget": 0.4
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "fee6410341b74e81a1848eb5bb6b1470",
+        "stage": "base_train",
+        "flops": 2.830116177932452e+18,
+        "finished_at": "2026-12-09T01:29:36+00:00",
+        "run": "dummy",
+        "model_tag": "packing",
+        "step": 4737,
+        "tokens": 2483552256,
+        "mixture": {
+          "fineweb": 0.2,
+          "finemath_fullbudget": 0.4,
+          "codeparrot_fullbudget": 0.4
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath_fullbudget": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27",
+            "codeparrot_fullbudget": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71"
+          }
+        }
+      }
+    ],
+    "train_flops": 2.830116177932452e+18
+  },
+  "parent_ledger": {
+    "stages": [],
+    "train_flops": 0.0
+  },
+  "loop_state": {
+    "min_val_bpb": 0.871324396943177,
+    "smooth_train_loss": 2.0325137991196027,
+    "total_training_time": 6639.667178630829
+  }
+}

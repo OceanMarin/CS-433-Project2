@@ -1,6 +1,6 @@
 # W31 constant pretraining mixtures at d14
 
-**Pending.** Two constant mixture candidates, 40/40/20 and 10/45/45 FineWeb/FineMath/CodeParrot, will be compared with a fresh 20/40/40 W2-recipe control. The primary endpoint is the official 638-item validation mean at tail update 75 over SFT seeds 1, 2 and 42.
+**Neither constant mixture separated from the fresh 20/40/40 control at the prespecified tail-75 endpoint.** Control averaged **35.37%**, `40/40/20` (`web40`) averaged **35.71%** (**+0.34 pp**, paired item 95% CI [−2.00, +2.69], paired SFT-seed 95% CI [−11.19, +11.86]), and `10/45/45` (`targeted45`) averaged **36.22%** (**+0.84 pp**, paired item 95% CI [−1.50, +3.18], paired SFT-seed 95% CI [−12.68, +14.37]). The fresh control trailed historical W2 (39.55%) by −4.18 pp (item [−6.43, −1.90]). Max lineage FLOPs is 2.999941072080e18 (within 3e18).
 
 ## Candidate selection
 
@@ -28,19 +28,49 @@ The scratch root is `/scratch/bche/cs433-pretrain-mixture-d14-w31-86676bb`.
 
 | Kuma job | Tasks | Verified state at 17:48 CET, December 8 |
 |---|---|---|
-| `5238677` | Pretraining and common BPB. Tasks 0, 1 and 2 are control, web40 and targeted45, respectively. Four L40S per task, one task at a time, five-hour limit each. | All three pending on priority. |
-| `5238679` | Final recipe SFT and official evaluation. Tasks 0–2 use control, 3–5 use web40 and 6–8 use targeted45. Seed order is 1, 2, 42 within each block. One L40S per task, up to three concurrent, 90-minute limit each. | All nine pending on successful completion of `5238677`. |
+| `5238677` (`0–2`) | Pretraining and common BPB. Tasks 0, 1 and 2 are control, web40 and targeted45, respectively. Four L40S per task, one task at a time, five-hour limit each. | COMPLETED (`0:0`, ~1h 56–58m each) |
+| `5238679` (`0–8`) | Final recipe SFT and official evaluation. Tasks 0–2 use control, 3–5 use web40 and 6–8 use targeted45. Seed order is 1, 2, 42 within each block. One L40S per task, up to three concurrent, 90-minute limit each. | COMPLETED (`0:0`, 31–32 min each) |
 
 The CPU preflight computed exactly `2,830,116,177,932,451,840` base training FLOPs and `2,999,941,072,080,076,800` total at tail 100. Bash syntax, Python compilation, frozen inputs and SFT/evaluator hashes passed. The collector rendered the historical W2 reference and pending new arms. The first queue snapshot estimated a 20:51 CET start on December 8, and the submission dry run had estimated 06:26 CET on December 9. Allow about 8–11 hours from first start if jobs run consecutively. Any additional GPU queue delay can shift completion. [Preflight receipt](evidence/preflight.json) · [Queue receipt](evidence/queue.txt)
 
-## Pending results
+## Results
 
-| Base | FineWeb BPB | FineMath BPB | CodeParrot BPB | Official tail 50 | Official tail 75 | Official tail 100 |
-|---|---:|---:|---:|---:|---:|---:|
-| Historical W2 | 1.029535 | 0.681865 | 0.443802 | 38.04% | 39.55% | 38.31% |
-| 20/40/40 control | Pending | Pending | Pending | Pending | Pending | Pending |
-| 40/40/20 | Pending | Pending | Pending | Pending | Pending | Pending |
-| 10/45/45 | Pending | Pending | Pending | Pending | Pending | Pending |
+### Held-out BPB and final loader epochs
+
+| FineWeb/FineMath/CodeParrot | FineWeb BPB | FineMath BPB | CodeParrot BPB | Final rank-0 epochs |
+|---|---:|---:|---:|---|
+| 20/40/40 control | 1.030377 | 0.682049 | 0.443773 | 1 / 2 / 2 |
+| 40/40/20 | 0.998975 | 0.696435 | 0.532196 | 1 / 2 / 1 |
+| 10/45/45 | 1.067243 | 0.667860 | 0.426804 | 1 / 2 / 2 |
+| 20/40/40 historical W2 | 1.029535 | 0.681865 | 0.443802 | — |
+
+### Official validation (three-seed means, seeds 1, 2, 42)
+
+| Base | Tail 50 | Tail 75 (primary) | Tail 100 |
+|---|---:|---:|---:|
+| Historical W2 | 38.04% | 39.55% | 38.31% |
+| 20/40/40 control | 35.59% | **35.37%** | 33.94% |
+| 40/40/20 (`web40`) | 37.62% | **35.71%** | 37.69% |
+| 10/45/45 (`targeted45`) | 37.26% | **36.22%** | 35.82% |
+
+### Paired changes in percentage points
+
+| Contrast | Tail step | Official Δ | Item 95% CI | SFT seed 95% CI | Arithmetic Δ | GSM8K Easy Δ | Python Math Δ | MBPP Easy Δ |
+|---|---:|---:|---|---|---:|---:|---:|---:|
+| `40/40/20 − control` | 50 | +2.03 | [-0.46, +4.53] | [-8.66, +12.72] | +4.83 | +4.08 | +0.67 | -1.47 |
+| `40/40/20 − control` | **75** | **+0.34** | [-2.00, +2.69] | [-11.19, +11.86] | -0.83 | +0.68 | +1.50 | +0.00 |
+| `40/40/20 − control` | 100 | +3.75 | [+1.57, +5.98] | [-11.22, +18.73] | +11.33 | +2.95 | +1.83 | -1.10 |
+| `10/45/45 − control` | 50 | +1.67 | [-0.85, +4.14] | [-3.86, +7.21] | -1.17 | +8.16 | +1.17 | -1.47 |
+| `10/45/45 − control` | **75** | **+0.84** | [-1.50, +3.18] | [-12.68, +14.37] | -3.83 | +3.17 | +3.67 | +0.37 |
+| `10/45/45 − control` | 100 | +1.88 | [-0.55, +4.31] | [-16.88, +20.65] | +4.83 | +2.27 | +1.17 | -0.73 |
+| `control − historical W2` | **75** | **-4.18** | [-6.43, -1.90] | [-15.05, +6.68] | -7.83 | -3.63 | -4.17 | -1.10 |
+
+### Validation-selected peaks
+
+- 20/40/40 control: peak three-seed mean 35.59% at tail 50; peak individual checkpoint 40.46% at tail 75, seed 42.
+- 40/40/20: peak three-seed mean 37.69% at tail 100; peak individual checkpoint 43.40% at tail 50, seed 42.
+- 10/45/45: peak three-seed mean 37.26% at tail 50; peak individual checkpoint 40.38% at tail 100, seed 1.
+- 20/40/40 historical W2: peak three-seed mean 39.55% at tail 75; peak individual checkpoint 41.28% at tail 50, seed 2.
 
 ## Reproduction
 

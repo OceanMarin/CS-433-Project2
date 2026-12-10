@@ -1,5 +1,7 @@
 # W37 MBPP Easy failure taxonomy and paired intervention screen
 
+**Magicoder at 512 positions raised tail-75 overall accuracy to 43.45% and 43.20% versus 38.66% for its matched control.** Both doses improved MBPP Easy by over 3 pp. The paired item intervals excluded zero and the paired seed intervals crossed zero. The 384-position tail and 10/40/50 pretraining each had a lower primary overall mean than their own control. [Magicoder dose screen](magicoder512/RESULTS.md)
+
 At tail 75, the archived W2 final recipe passed **14 of 273 MBPP Easy seed-item trials (5.13%)**. The earlier CPU replay classified the 259 failures as 99 wrong answers, 73 runtime errors, 68 syntax or compile errors, 9 wrong signatures, 2 wrong or missing names, 8 likely truncations at the generation limit, and 0 failures attributable to empty or malformed retained text. Implementation and syntax failures account for 240 of 259 failures. The W37 replay covers all three archived cohorts at the predeclared tail-75 endpoint and uses seeds 1, 2 and 42. [Earlier item-level W2 replay](../failure-analysis-d14/RESULTS.md)
 
 | Primary result at tail 75 | W2 final | W28 control | W28b control |
@@ -37,7 +39,7 @@ The loader renders up to 193 IDs at 192 input positions because the shifted targ
 | Magicoder Broad | 613 | 593 (96.74%) | 529 | 487 | 0 | 27.29% / 100.00% |
 | SmolTalk (general chat) | 46,000 | 41,554 (90.33%) | 6,456 | 38,499 | 33,605 | 15.11% / 34.84% |
 
-At 192, one of the MBPP rows and 85 TinyGSM rows retain zero supervised assistant tokens. At 384 every row in those two builds retains at least one. For the unfiltered Magicoder Python build, 33,823 rows (89.52%) have zero supervised targets at 192, and 10,938 (28.95%) still have zero at 384. Its catalog prompts are often long enough to consume the row before the answer. The standard audit build produced 37,784 train and 500 held-out rows with fingerprint `bd343186f6f0b3fc79b635a5477bd30f25e3c72a57829f75343e7dfcc6eb301d`. No Magicoder rows were added to the GPU study. These are tokenization censuses. The actual mixture, ordering and packing determine the consumed dose.
+At 192, one of the MBPP rows and 85 TinyGSM rows retain zero supervised assistant tokens. At 384 every row in those two builds retains at least one. For the unfiltered Magicoder Python build, 33,823 rows (89.52%) have zero supervised targets at 192, and 10,938 (28.95%) still have zero at 384. Its catalog prompts are often long enough to consume the row before the answer. The standard audit build produced 37,784 train and 500 held-out rows with fingerprint `bd343186f6f0b3fc79b635a5477bd30f25e3c72a57829f75343e7dfcc6eb301d`. The original length and pretraining screens used the four-source SFT mixture. These are tokenization censuses. The actual mixture, ordering and packing determine the consumed dose.
 
 The MBPP catalog formatter uses the same evaluation helper for the natural-language problem and one visible assert, which shows the function name and its call shape. The assistant target is fenced Python with an end-of-turn token. All 446 built training prompts reproduce the official template, as do all 91 validation prompts. The prior audit checked that the shown assert and the reference have a function name in common for all 446 training rows. TinyGSM instead uses the official Python Math prompt and a fixed `solution()` entry point. Magicoder copies the catalog problem and solution fields; function names and example tests depend on the row. Magicoder Code and Magicoder Broad are selected standard-pipeline builds from W6. Their observed cut rates are specific to those populations. The whole-catalog Python census includes 37,460 rows whose first assistant message has a fenced block. [Prompt and loader audit](../failure-analysis-d14/RESULTS.md) · [W6 source builds](../sft-code/RESULTS.md)
 
@@ -74,7 +76,7 @@ Scratch root is `/scratch/bche/cs433-mbpp-lift-w37`. Training inputs come from t
 | `5243589` | 0–2 tail control, 3–5 tail SL384 | One L40S per task, up to three concurrent, 30 min limit |
 | `5243590` | 0–2 SFT on fresh 20/40/40, 3–5 SFT on fresh 10/40/50 | One L40S per task, up to three concurrent, 90 min limit, after both tasks of `5243588` succeed |
 
-Seed order within each SFT block is 1, 2 and 42. All six fixed-parent tasks completed with exit code `0:0` in 5:01–6:00 each. Both four-rank bases are training. Control task `5243588_0` started at 02:08 CET on `kl014`, and treatment `5243588_1` started at 02:20 CET on `kl003`. Their startup logs verified the four-rank recipe and expected mixture for each arm. At 02:22 CET on December 9 the treatment estimated about 110 minutes remaining. Fresh-base SFT remains queued on the valid dependency. If the base ETA holds and SFT allocates without additional delay, allow until roughly 05:30–06:00 CET for the six SFT tasks in two waves.
+Seed order within each SFT block is 1, 2 and 42. All six fixed-parent tasks completed with exit code `0:0` in 5:01–6:00 each. Both four-rank bases and all six dependent SFT lineages completed. The startup logs verified the four-rank recipe and expected mixture for each base.
 
 ```sh
 ssh kuma 'bash /scratch/bche/cs433-mbpp-lift-w37/runner/collect.sh'
@@ -101,14 +103,19 @@ Validation selected tail 75 as the highest observed three-seed mean in each arm.
 
 W34 showed a +4.72 pp overall advantage at tail 25 with stacked parents on fresh SFT seeds 3, 4 and 5. The W37 follow-up uses the existing W28b stacked parents for seeds 1, 2 and 42, which use 256 positions and a 1,416-update LR horizon with the same position budget. Within each seed, both strict deterministic tails start from the same frozen stacked checkpoint, and the sole recipe change is 192 versus 384 tail positions at matched positions per update. The earlier 384 result motivates testing the modest MBPP gain on the stronger parent even though it lost overall at tail 75. The follow-up retains tail 75 as the primary endpoint. [W34 stacked SFT evidence](../reliability-gate/RESULTS.md)
 
-Kuma accepted array `5244013` in fresh scratch root `/scratch/bche/cs433-mbpp-lift-w37-stacked`. The CPU preflight verified all three frozen stacked parent ledgers, the W28b evaluation receipts, and the parent SHA-256 checks. Tasks 0–2 are the 192-position stacked control and tasks 3–5 are the 384-position stacked arm, in seed order 1, 2 and 42 within each block. At 02:27 CET on December 9, all six tasks were validly queued on priority. Slurm estimated a 03:53 CET first start. If the first two waves receive resources without an additional delay, their results should be available around 04:05–04:15 CET.
+Kuma accepted array `5244013` in fresh scratch root `/scratch/bche/cs433-mbpp-lift-w37-stacked`. The CPU preflight verified all three frozen stacked parent ledgers, the W28b evaluation receipts, and the parent SHA-256 checks. Tasks 0–2 are the 192-position stacked control and tasks 3–5 are the 384-position stacked arm, in seed order 1, 2 and 42 within each block. The collector verified all six completed lineages.
 
 ```sh
 ssh kuma 'bash /scratch/bche/cs433-mbpp-lift-w37-stacked/runner/collect.sh'
 ```
 
-## Pending
+## Stacked-tail and code-heavier pretraining results
 
-The stacked-parent comparison and the paired pretraining screen are pending.
+All means use SFT seeds 1, 2 and 42 at the prespecified tail 75. In the stacked pair the longer tail gained 6.33 pp on Python Math and lost 1.83 pp on MBPP Easy. The code-heavier fresh base gained 0.73 pp on MBPP Easy and lost 0.29 pp overall.
 
-The [Magicoder 512-position dose screen](magicoder512/RESULTS.md) uses the same whole-row `stack512-short` control as W38 and records the treatment array.
+| Comparison | Control overall | Candidate overall | Control → candidate MBPP Easy | Overall Δ (pp) | Paired item 95% CI (pp) | Paired SFT-seed 95% CI (pp) |
+|---|---:|---:|---:|---:|---|---|
+| Stacked parent, 192 → 384 tail | 40.70% | 39.96% | 6.23% → 4.40% | −0.74 | [−2.83, +1.35] | [−2.44, +0.95] |
+| Fresh base, 20/40/40 → 10/40/50 | 33.12% | 32.83% | 2.56% → 3.30% | −0.29 | [−2.54, +1.97] | [−2.77, +2.19] |
+
+Validation selected tail 75 for both stacked arms (40.70% and 39.96%), tail 50 for the fresh control (35.90%), and tail 100 for the code-heavier base (34.91%). The two collectors verified 54 scored lineages, with a maximum of **2,999,941,072,080,076,800 FLOPs**. The [Magicoder follow-up](magicoder512/RESULTS.md) adds 18 treatment evaluations and reuses the W38 stack512-short control.

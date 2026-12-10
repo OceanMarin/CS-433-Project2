@@ -1,0 +1,113 @@
+{
+  "step": 4892,
+  "val_bpb": 0.8447836642217217,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 13,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 912,
+    "window_pattern": "L"
+  },
+  "user_config": {
+    "run": "dummy",
+    "device_type": "",
+    "fp8": false,
+    "fp8_recipe": "tensorwise",
+    "mixture": "fineweb:0.2,finemath_fullbudget:0.4,codeparrot_fullbudget:0.4",
+    "depth": 13,
+    "aspect_ratio": 70,
+    "head_dim": 152,
+    "max_seq_len": 1024,
+    "window_pattern": "L",
+    "init_from": null,
+    "num_iterations": 4892,
+    "device_batch_size": 32,
+    "batch_size": 512,
+    "embedding_lr": 0.3,
+    "unembedding_lr": 0.008,
+    "weight_decay": 0.28,
+    "matrix_lr": 0.02,
+    "scalar_lr": 0.5,
+    "warmup_steps": 40,
+    "warmdown_ratio": 0.25,
+    "final_lr_frac": 0.05,
+    "resume_from_step": -1,
+    "eval_every": 250,
+    "eval_tokens": 10485760,
+    "sample_every": 2000,
+    "save_every": 2000,
+    "model_tag": "d-s42"
+  },
+  "device_batch_size": 32,
+  "max_seq_len": 1024,
+  "batch_size": 512,
+  "total_batch_size": 524288,
+  "dataloader_state_dict": {
+    "sources": {
+      "fineweb": {
+        "pq_idx": 9,
+        "rg_idx": 124,
+        "epoch": 1
+      },
+      "finemath_fullbudget": {
+        "pq_idx": 2,
+        "rg_idx": 168,
+        "epoch": 2
+      },
+      "codeparrot_fullbudget": {
+        "pq_idx": 0,
+        "rg_idx": 152,
+        "epoch": 2
+      }
+    },
+    "tokens": {
+      "fineweb": 336916602,
+      "finemath_fullbudget": 674145089,
+      "codeparrot_fullbudget": 674375660
+    }
+  },
+  "mixture": {
+    "fineweb": 0.2,
+    "finemath_fullbudget": 0.4,
+    "codeparrot_fullbudget": 0.4
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "f3b05b6e31724b5998010044eb7eac92",
+        "stage": "base_train",
+        "flops": 2.8302974406057e+18,
+        "finished_at": "2026-12-09T08:21:45+00:00",
+        "run": "dummy",
+        "model_tag": "d-s42",
+        "step": 4892,
+        "tokens": 2564816896,
+        "mixture": {
+          "fineweb": 0.2,
+          "finemath_fullbudget": 0.4,
+          "codeparrot_fullbudget": 0.4
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath_fullbudget": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27",
+            "codeparrot_fullbudget": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71"
+          }
+        }
+      }
+    ],
+    "train_flops": 2.8302974406057e+18
+  },
+  "parent_ledger": {
+    "stages": [],
+    "train_flops": 0.0
+  },
+  "loop_state": {
+    "min_val_bpb": 0.8447836642217217,
+    "smooth_train_loss": 1.8216820729180843,
+    "total_training_time": 6995.827689886093
+  }
+}

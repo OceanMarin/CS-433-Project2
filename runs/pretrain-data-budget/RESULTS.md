@@ -1,5 +1,7 @@
 # W24 pretraining data budget
 
+**Both data-budget interventions trailed the freshly trained W2-recipe control at the prespecified tail-75 endpoint.** Control averaged **38.93%**, Quality scored **32.03%** (**−6.90 pp**, paired item 95% CI [−9.03, −4.79], paired SFT-seed 95% CI [−11.42, −2.38]), and Fresh scored **33.11%** (**−5.82 pp**, paired item 95% CI [−7.99, −3.61], paired SFT-seed 95% CI [−20.37, +8.72]). Neither arm met the +5 pp screen threshold; both lost primarily on Arithmetic (−26.50 pp and −16.00 pp). Max lineage FLOPs is 2.999941072080077e18 (within 3e18).
+
 W2 repeated FineMath and CodeParrot on every rank. The four-rank replay counted **391,497,728 FineMath** and **120,864,768 CodeParrot** loss positions supplied by documents fetched on their second traversal. Together they supplied **20.63%** of W2's 2,483,552,256 loss positions. W2 fetched FineMath and CodeParrot at about 40% each, while their packed loss shares were **46.87%** and **18.50%**. CodeParrot's long documents and the 1,025-token packed-row capacity explain why its fetched share alone overstates its use in the loss.
 
 ## W2 token and catalog audit
@@ -62,25 +64,44 @@ Scratch root on Jed and Kuma is `/scratch/bche/cs433-pretrain-data-budget-w24-82
 | Jed | `42643326` | Four-rank Fresh and Quality CPU exposure projections completed |
 | Kuma | `5236867` | Archived cold-control SFT cancelled while pending when the design switched to a new control |
 | Kuma | `5237123`, `5237125`, `5237127` | Original two-arm allocation and SFT arrays superseded before any task started |
-| Kuma | `5238681` | Control, Quality and Fresh in sequence on four L40S GPUs |
-| Kuma | `5238683` | Control SFT, seeds 1, 2 and 42, after `5238681` |
-| Kuma | `5238685` | Quality SFT, seeds 1, 2 and 42, after `5238681` |
-| Kuma | `5238687` | Fresh SFT, seeds 1, 2 and 42, after `5238681` |
+| Kuma | `5238681` | COMPLETED (`0:0`, 05:52:48): Control, Quality and Fresh in sequence on four L40S GPUs |
+| Kuma | `5238683` (`0–2`) | COMPLETED (`0:0`, 31–32 min each): Control SFT, seeds 1, 2 and 42 |
+| Kuma | `5238685` (`0–2`) | COMPLETED (`0:0`, 31–32 min each): Quality SFT, seeds 1, 2 and 42 |
+| Kuma | `5238687` (`0–2`) | COMPLETED (`0:0`, 31–32 min each): Fresh SFT, seeds 1, 2 and 42 |
 
 The three corpus manifests, membership receipts and archive checksums passed on Kuma. After staging, the replacement allocation became eligible at **18:12 CET on December 8**. Slurm reported it pending on priority with no start time. Based on W2's measured base duration, allow about six hours for the three bases after the allocation starts, then SFT runtime and queueing. The Slurm limits are 16 hours for pretraining and 90 minutes per SFT task. The SFT arrays require successful completion of all three bases. W24b's compute preflight matched the original W24 preflight byte for byte. [Kuma queue receipt](evidence/w24b-queue-receipt.psv) · [Jed job receipts](evidence/w24b-jed-receipts.psv) · [Corpus fingerprints](evidence/variants.json) · [Compute preflight](evidence/preflight.json)
 
-## Pending results
+## Results
 
-Common held-out BPB is the early readout. The scorer uses the same W2 held-outs and 10,485,760 ordered positions per source for each base. The analysis checks the source fingerprints, per-batch byte counts and ordered token digests against W2. Held-out losses and official problem-solving scores are reported independently.
+Common held-out BPB uses the same W2 held-outs and 10,485,760 ordered positions per source for each base.
 
 | Base | FineWeb BPB | FineMath BPB | CodeParrot BPB | Official tail 50 | Official tail 75 | Official tail 100 |
 |---|---:|---:|---:|---:|---:|---:|
 | Historical W2 | 1.029535 | 0.681865 | 0.443802 | 38.04% | 39.55% | 38.31% |
-| Freshly trained control | Pending | Pending | Pending | Pending | Pending | Pending |
-| Quality | Pending | Pending | Pending | Pending | Pending | Pending |
-| Fresh | Pending | Pending | Pending | Pending | Pending | Pending |
+| Freshly trained control | 1.029539 | 0.681622 | 0.444101 | 35.48% | **38.93%** | 37.33% |
+| Quality | 1.035330 | 0.767918 | 0.447125 | 31.36% | **32.03%** | 31.15% |
+| Fresh | 1.029045 | 0.680200 | 0.450962 | 34.32% | **33.11%** | 34.56% |
 
-Tail 75 is the prespecified primary endpoint. A gain of at least +5 pp against the matched control, or a clear shift in common BPB on an affected source, warrants a closer look. Each candidate has one base comparison and shares the W24 control. The report gives all three fixed tail means, score differences against the matched control and archived W2, and paired item and SFT-seed intervals. Items are resampled within their official subsets while maintaining pairings across SFT seeds. The seed intervals condition on these base checkpoints. Validation-selected peaks are reported separately from fixed-tail means.
+### Paired official changes in percentage points
+
+| Contrast | Tail | Official Δ | Item 95% CI | SFT seed 95% CI | Arithmetic Δ | GSM8K Easy Δ | Python Math Δ | MBPP Easy Δ |
+|---|---:|---:|---|---|---:|---:|---:|---:|
+| `quality − control` | 50 | -4.12 | [-6.32, -1.94] | [-15.24, +7.00] | -19.33 | +4.08 | -2.33 | +1.10 |
+| `quality − control` | **75** | **-6.90** | [-9.03, -4.79] | [-11.42, -2.38] | -26.50 | +2.72 | -3.83 | +0.00 |
+| `quality − control` | 100 | -6.19 | [-8.50, -3.84] | [-21.69, +9.31] | -28.00 | +4.08 | -0.83 | -0.00 |
+| `fresh − control` | 50 | -1.16 | [-3.39, +1.13] | [-3.13, +0.80] | -5.83 | +1.81 | -2.83 | +2.20 |
+| `fresh − control` | **75** | **-5.82** | [-7.99, -3.61] | [-20.37, +8.72] | -16.00 | -1.59 | -5.33 | -0.37 |
+| `fresh − control` | 100 | -2.78 | [-5.08, -0.42] | [-11.44, +5.89] | -10.17 | +3.40 | -6.17 | +1.83 |
+| `control − W2 historical` | 75 | -0.62 | [-2.81, +1.60] | [-10.59, +9.35] | -5.00 | -0.45 | +3.33 | -0.37 |
+
+### Validation-selected peaks
+
+- Historical W2: best three-seed mean 39.55% at tail 75; best individual checkpoint 41.28% at tail 50, SFT seed 2.
+- Control: best three-seed mean 38.93% at tail 75; best individual checkpoint 43.88% at tail 75, SFT seed 42.
+- Quality: best three-seed mean 32.03% at tail 75; best individual checkpoint 37.83% at tail 50, SFT seed 42.
+- Fresh: best three-seed mean 34.56% at tail 100; best individual checkpoint 38.46% at tail 100, SFT seed 1.
+
+Tail 75 is the prespecified primary endpoint. Each candidate has one base comparison and shares the W24 control. Items are resampled within their official subsets while maintaining pairings across SFT seeds. The seed intervals condition on these base checkpoints.
 
 ## Reproduction
 

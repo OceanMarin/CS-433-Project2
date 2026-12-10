@@ -2,7 +2,7 @@
 
 **Calculator outputs differed from their stored training text in 6,026 of 22,554 calls (26.72%).** Pure division differed in 98.01% of cases. Packing also let tokens from one conversation change the next conversation's logits on a frozen W2 checkpoint. The two tail experiments test byte-exact calculator row selection and conversation isolation separately, with the historical W2 parents held fixed.
 
-**Conversation isolation scored 41.03% versus 39.88% for the same-array control at tail 75**, a three-seed paired difference of **+1.16 percentage points**. Both primary intervals span zero (item 95% CI [−0.26, +2.56], seed 95% CI [−4.26, +6.58]). The calculator-parity retry is training.
+**Conversation isolation scored 41.03% versus 39.88% for the same-array control at tail 75**, a three-seed paired difference of **+1.16 percentage points**. Both primary intervals span zero (item 95% CI [−0.26, +2.56], seed 95% CI [−4.26, +6.58]). The calculator-parity retry scored 39.35% at the same endpoint.
 
 ## Calculator parity
 
@@ -128,4 +128,21 @@ Collect and render current status or final results from any host with the Kuma a
 ssh kuma 'bash /scratch/bche/cs433-train-infer-consistency-5c6511b/runner/collect.sh'
 ```
 
-**Pending** calculator-parity validation scores and paired intervals.
+## W36c parent and tail isolation
+
+W36c compares the archived recipe with isolation applied in both SFT stages. Both arms start from the frozen W2 d14 base at update 4,737, use SFT seeds 1, 2, and 42, and keep the same recipe schedule, packing geometry, and data sources. The 1,416-update parent uses the 2,220-update LR horizon, initial LR fraction 0.8, and mixture `gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1`. The 100-update tail uses the 150-update horizon, initial LR fraction 0.4, and mixture `gsm8k:16,mbpp:8,tinygsm:0.125`. The W28 runner checks the base-to-parent and parent-to-tail ledgers and evaluates the unchanged official suite at tail 50, 75, and 100. Tail 75 is the primary endpoint.
+
+| Arm | Parent | Tail |
+|---|---|---|
+| Control | Default packing | Default packing |
+| Boundary | Isolated conversations | Isolated conversations |
+
+The parity-only W36 retry did not qualify for a combined arm. The deployed submit-time gate required all prior jobs to have finished. The three primary receipts were independently checked by timestamp and score and show **39.35% for parity-only versus 39.88% for its original control** (−0.52 pp, item 95% CI [−2.62, +1.55], seed 95% CI [−12.87, +11.82]). The source runner now gates on the primary receipts directly.
+
+The preflight verified the W2 base, tokenizer, catalog manifests and data, and the code reused from W28 and W36 by SHA-256. Each arm retains 98,304 positions and 112,021,697,986,560 analytic FLOPs per update. Projected lineage reaches 2,997,140,529,630,412,800 FLOPs at tail 75 and 2,999,941,072,080,076,800 at tail 100, within the strict cap of 3e18. The runner verifies the actual checkpoints before official evaluation.
+
+Kuma array `5240920` is in `/scratch/bche/cs433-w36c-parent-boundary-1deecac`. Tasks 0/1 are control/boundary for seed 1, 2/3 for seed 2, and 4/5 for seed 42. The array throttle was raised from four to six so all six jobs could start without waiting for another lineage to finish. All six tasks logged parent optimizer updates, with latest observed updates of 129, 124, 128, 127, 113, and 14, respectively. The scratch directory contains `preflight.json`, `gate.json`, `gate-primary-receipts.json`, and the Slurm logs. Official scores and checkpoint ledger verification are pending.
+
+```bash
+ssh kuma 'bash /scratch/bche/cs433-w36c-parent-boundary-1deecac/runner/collect.sh'
+```

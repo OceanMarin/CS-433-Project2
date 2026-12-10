@@ -1,5 +1,7 @@
 # W37 Magicoder on the whole-row 512-position stacked recipe
 
+**At the primary tail-75 endpoint, low and high Magicoder scored 43.45% and 43.20% against 38.66% for W38 stack512-short.** The gains were +4.80 and +4.55 pp across seeds 1, 2 and 42. Item intervals excluded zero for both doses. Seed intervals crossed zero, and most of the overall gain came from Arithmetic.
+
 The W37 failure taxonomy found that 711 of 781 archived MBPP Easy failures were wrong answers, runtime exceptions or syntax errors. The catalog MBPP training build has 446 rows. The W37 census found zero supervised targets at 192 positions in 33,823 of 37,784 rows in the whole catalog Magicoder Python build. This study tests whether adding complete Magicoder conversations raises MBPP Easy accuracy at matched compute. [W37 diagnosis](../RESULTS.md)
 
 ## Matched control and design
@@ -33,6 +35,18 @@ The runner lives in `runs/mbpp-lift/magicoder512/` and uses the deployed W38 run
 ssh kuma 'bash /scratch/bche/cs433-mbpp-lift-w37-magicoder512/runner/collect.sh'
 ```
 
-## Pending results
+## Official validation
 
-At 02:33 CET on December 9, 2026, both the treatment and shared control arrays were validly queued on priority. Slurm estimated first starts at 05:38 CET for the treatment and 04:48 CET for the W38 array. W38's measured strict 512-position throughput implies roughly 35–45 minutes per treatment lineage including evaluation. With two concurrent tasks and no additional queue delay, expect the treatment results around 07:25–07:55 CET. The collector verified the deployed hashes and rendered the nine pending lineages.
+| Arm | Tail | Overall | Arithmetic | GSM8K Easy | Python Math | MBPP Easy | Δ overall | Paired item 95% CI | Paired seed 95% CI |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| control | 75 | 38.66% | 44.33% | 40.36% | 65.17% | 4.76% | — | — | — |
+| low | 75 | 43.45% | 63.67% | 37.41% | 64.67% | 8.06% | +4.80 pp | [+2.59, +7.00] | [-3.20, +12.80] |
+| high | 75 | 43.20% | 66.33% | 33.56% | 64.50% | 8.42% | +4.55 pp | [+2.22, +6.88] | [-1.70, +10.79] |
+
+The low dose consumed 4.79–4.84M Magicoder assistant targets per seed (5.36–5.41%). The high dose consumed 13.06–13.07M (15.40–15.42%). All 27 scored lineages from the treatment and shared control passed the ledger and official evaluation checks. Tail 100 used **2,999,941,072,080,076,800 FLOPs**.
+
+## Validation-selected checkpoints
+
+- control peaked at tail 100 with 42.52%.
+- low peaked at tail 50 with 43.70%.
+- high peaked at tail 50 with 44.52%.

@@ -1,6 +1,6 @@
 # W39 pretraining mixtures at the SFT-only endpoint
 
-**Pending.** W39 evaluates both warmdown candidates and the fresh seed-42 W2 control with two strict SFT recipes. The original recipe retains W39's prespecified tail-75 endpoint. The stacked recipe adds the submission-aligned tail-25 endpoint and also reports tail 75. Both use the official 638-item suite and the mean over SFT seeds 1, 2 and 42. A candidate needs a fresh, same-seed control pair at pretraining seed 123 before W39 calls its gain repeated.
+**Both mixtures trailed the fresh control at the prespecified original-recipe tail 75.** Retain and targeted scored 33.87% and 35.12% versus 37.34% (−3.47 and −2.22 pp). With stacked SFT at submission-aligned tail 25, targeted scored 44.15% versus 42.73% (+1.42 pp), with paired item 95% CI [−0.83, +3.70]. Retain scored 42.09% (−0.64 pp). Neither arm qualified for the seed-123 repeat.
 
 ## Design
 
@@ -40,28 +40,66 @@ Scratch root is `/scratch/bche/cs433-pretrain-sft-only-w39-e4c296a`.
 | Retain | `5243604` | `5243606` | `5244039` |
 | Targeted | `5243604` | `5243607` | `5244040` |
 
-The base allocation started at **02:17 CET on December 9** on `kl016`. The control log passed update 321. At the subsequent queue check all six SFT arrays were pending on `afterok:5243604`, and each maps tasks 0, 1 and 2 to SFT seeds 1, 2 and 42. The bases run consecutively inside one allocation, so Slurm releases the arrays when the shared allocation completes. Each SFT task requests 90 minutes. The new stacked jobs and original-recipe jobs have separate checkpoint tags and result paths.
+The three seed-42 bases trained consecutively in one four-GPU allocation. All six SFT arrays completed, with tasks 0, 1 and 2 mapping to SFT seeds 1, 2 and 42. The new stacked jobs and original-recipe jobs have separate checkpoint tags and result paths.
 
-Kuma preflight checked the frozen source fingerprints, tokenizer and validation SHA-256 values, final-recipe trainer and evaluator copies, and the per-lineage FLOP cap. The adapted loader matched the native inputs, targets and cursors across the first update on all four ranks. A simulated early boundary also exercised the quota reset with an existing document buffer. Slurm accepted all four resource requests. The collector rendered the historical W2 reference and marked the new arms pending.
+Kuma preflight checked the frozen source fingerprints, tokenizer and validation SHA-256 values, final-recipe trainer and evaluator copies, and the per-lineage FLOP cap. The adapted loader matched the native inputs, targets and cursors across the first update on all four ranks. A simulated early boundary also exercised the quota reset with an existing document buffer. Slurm accepted all four resource requests.
 
-The stacked preflight checked the confirmed parent dimensions and horizon, the unchanged input checksums, and **2,991,539,444,731,084,800 projected FLOPs at tail 25**. Slurm accepted all three new requests, and the combined collector rendered both readouts with the new results pending.
+The stacked preflight checked the confirmed parent dimensions and horizon, the unchanged input checksums, and **2,991,539,444,731,084,800 projected FLOPs at tail 25**.
 
-## Pending results
+## Official validation
 
-| Base recipe | Tail 75 overall | Arithmetic | GSM8K Easy | Python Math | MBPP Easy |
+| SFT profile | Tail | Arm | Mean | Δ vs fresh control (pp) | Paired item 95% CI (pp) | Paired SFT-seed 95% CI (pp) |
+|---|---:|---|---:|---:|---|---|
+| Original | 75 | Control | 37.34% | — | — | — |
+| Original | 75 | Retain | 33.87% | −3.47 | [−5.78, −1.12] | [−16.32, +9.39] |
+| Original | 75 | Targeted | 35.12% | −2.22 | [−4.52, +0.09] | [−5.36, +0.92] |
+| Stacked | 25 | Control | 42.73% | — | — | — |
+| Stacked | 25 | Retain | 42.09% | −0.64 | [−2.79, +1.54] | [−7.00, +5.73] |
+| Stacked | 25 | Targeted | 44.15% | +1.42 | [−0.83, +3.70] | [−4.76, +7.61] |
+| Stacked | 75 | Control | 39.17% | — | — | — |
+| Stacked | 75 | Retain | 39.14% | −0.02 | [−2.33, +2.28] | [−4.59, +4.55] |
+| Stacked | 75 | Targeted | 39.68% | +0.51 | [−1.80, +2.88] | [−10.55, +11.57] |
+
+The original tail-75 Arithmetic changes were −17.83 pp for retain and −6.33 pp for targeted. At stacked tail 25, targeted gained 4.50 pp on Arithmetic and 4.67 pp on Python Math, with a 2.56 pp loss on MBPP Easy. The targeted-minus-retain contrast was +1.25 pp (item 95% [−1.04, +3.52]) at original tail 75 and +2.06 pp ([−0.22, +4.39]) at stacked tail 25.
+
+The **63** new scored lineages passed the ledger checks, with a maximum of **2,999,941,072,080,076,800 FLOPs**. No SFT arrays were submitted for the seed-123 arms in either profile. The original tail-75 effects were below the repeat threshold.
+
+### Held-out pretraining BPB
+
+Each cell uses the same 10,485,760 ordered token positions within its source. SHA-256 verifies the order. The loader can cycle through the 2,000 held-out documents, so the position count includes replays.
+
+| FineWeb/FineMath/CodeParrot | FineWeb BPB | FineMath BPB | CodeParrot BPB |
+|---|---:|---:|---:|
+| W2 historical | 1.029535 | 0.681865 | 0.443802 |
+| control (base seed 42) | 1.029633 | 0.681800 | 0.443555 |
+| retain (base seed 42) | 1.048036 | 0.672525 | 0.440527 |
+| targeted (base seed 42) | 1.068287 | 0.665822 | 0.433809 |
+
+### Fetched-token shares by phase
+
+The same packing buffer continues across the boundary. These counters measure source fetches.
+
+| Arm | Stable FineWeb / FineMath / CodeParrot | Warmdown FineWeb / FineMath / CodeParrot |
+|---|---|---|
+| control (base seed 42) | 19.991% / 39.996% / 40.013% | 20.006% / 39.987% / 40.007% |
+| retain (base seed 42) | 19.991% / 39.996% / 40.013% | 9.985% / 49.977% / 40.038% |
+| targeted (base seed 42) | 9.997% / 44.990% / 45.014% | 9.990% / 50.000% / 40.011% |
+
+## Validation-selected checkpoints
+
+Original profile, across tails 50, 75 and 100.
+
+| Arm | Best three-seed mean | Tail | Best individual | Seed | Tail |
 |---|---:|---:|---:|---:|---:|
-| Historical W2 | 39.55% | 55.17% | 34.92% | 63.00% | 5.13% |
-| W39 control, seed 42 | Pending | Pending | Pending | Pending | Pending |
-| W39 retain, seed 42 | Pending | Pending | Pending | Pending | Pending |
-| W39 targeted, seed 42 | Pending | Pending | Pending | Pending | Pending |
+| control (base seed 42) | 39.06% | 100 | 40.91% | 2 | 100 |
+| retain (base seed 42) | 33.87% | 75 | 39.15% | 42 | 100 |
+| targeted (base seed 42) | 35.79% | 100 | 38.80% | 42 | 50 |
 
-Tail updates 50 and 100 are sensitivity endpoints. The collector reports validation-selected peaks separately from the fixed-tail scores.
+Stacked profile, across tails 25, 50, 75 and 100.
 
-| Stacked base recipe | Tail 25 | Tail 75 | Arithmetic | GSM8K Easy | Python Math | MBPP Easy |
-|---|---:|---:|---:|---:|---:|---:|
-| W39 control, seed 42 | Pending | Pending | Pending | Pending | Pending | Pending |
-| W39 retain, seed 42 | Pending | Pending | Pending | Pending | Pending | Pending |
-| W39 targeted, seed 42 | Pending | Pending | Pending | Pending | Pending | Pending |
+- control (base seed 42) reached 42.73% at tail 25.
+- retain (base seed 42) reached 42.09% at tail 25.
+- targeted (base seed 42) reached 44.15% at tail 25.
 
 ## Reproduction and collection
 

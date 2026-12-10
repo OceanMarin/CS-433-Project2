@@ -1,5 +1,7 @@
 # W29 document-aware pretraining
 
+**Both document-local attention and whole-document packing trailed the paired W2-recipe control at the prespecified tail-75 endpoint.** Control averaged **38.42%**, `document` scored **36.62%** (**−1.80 pp**, paired item 95% CI [−4.11, +0.59], paired SFT-seed 95% CI [−17.79, +14.20]), and `packing` scored **34.83%** (**−3.59 pp**, paired item 95% CI [−5.94, −1.27], paired SFT-seed 95% CI [−19.51, +12.32]). On standard-attention held-out BPB, `packing` degraded CodeParrot BPB from 0.444064 to 0.546246. Max lineage FLOPs is 2.999941072080077e18 (within 3e18).
+
 **Screen document-local attention.** In the exact four-rank W2 replay, **16.18%** of eligible causal query–key pairs crossed document boundaries, and **43.31%** of input rows contained multiple documents. The direct exposure was largest for FineWeb (**28.04%** of pairs with FineWeb queries) and smallest for CodeParrot (**4.02%** of pairs with CodeParrot queries). This gives the attention screen an overall pretraining signal and a narrower direct mechanism for improving MBPP Easy.
 
 Cropping was substantial, especially for Python files. **87.81%** of packed CodeParrot targets came from cropped files, and **74.78%** of the 381,692 catalog files were longer than the row could hold. W29b adds a third arm that keeps shorter documents whole and carries long-file suffixes into later rows. Its CPU audit produced **16,777,216 targets with zero discarded source tokens and zero padding**.
@@ -57,12 +59,51 @@ All three full arms start from seed 42 and use four L40S ranks in one allocation
 
 All arms use W2's analytic `estimate_flops()`. The ledger charges the full configured context per position and forecasts **2,830,116,177,932,451,840** pretraining FLOPs and **2,999,941,072,080,076,800** FLOPs through SFT tail 100 per arm. The 16.18% estimate applies to logically allowed attention pairs. Physical FLOPs and wall time depend on the selected backend and mask overhead. Paired item and SFT-seed intervals condition on one pretrained base per arm and use the contemporaneous control.
 
-## Provenance and pending results
+## Provenance and results
 
 - Scratch root on Jed and Kuma is `/scratch/bche/cs433-pretrain-doc-packing-w29-d261b9`.
 - The base uses the frozen W2 corpus, mixture and tokenizer. Preparation verified their fingerprints and hashes, the reference ledger, and the deployed SFT trainer and evaluator. The CPU d14 check verified boundary isolation with active attention and smear weights, identical logits on the inference forward, equivalent single-document loss and the unchanged charge of 1,139,543,640 FLOPs per position.
-- W29b extended the still-pending four-GPU job `5237066` to a 13-hour limit and added the packing arm to the same allocation as the control and document-attention arms. SFT array `5237068` covers the control and attention arms. New array `5238751` covers packing with indices 6–8 for seeds 1, 2 and 42. Both arrays require successful completion of `5237066`. [Kuma job receipts](job-receipts.psv)
-- At the verification check, `5237066` was pending on priority and both SFT arrays were pending on dependency. The scheduler supplied no start estimate for the extended job. GPU pilot BPB, full-run BPB, three-seed recipe means, paired intervals and validation-selected peaks are pending.
+- Four-GPU job `5237066` (pilot + all three bases) completed (`0:0`, 06:28:04). SFT arrays `5237068` (`0–5`, control and document) and `5238751` (`6–8`, packing) all completed (`0:0`, 31–32 min each). [Kuma job receipts](job-receipts.psv)
+- Pilot masked mixture BPB moved from 4.090025 to 2.225061 over 16 updates.
+
+### Fixed held-out BPB with standard attention
+
+| Arm | FineWeb | FineMath | CodeParrot |
+|---|---:|---:|---:|
+| `control` | 1.029650 | 0.681590 | 0.444064 |
+| `document` | 1.031506 | 0.697903 | 0.447864 |
+| `packing` | 1.036429 | 0.720627 | 0.546246 |
+
+### Official validation (three-seed means, seeds 1, 2, 42)
+
+| Arm | Tail | Official | Arithmetic | GSM8K Easy | Python Math | MBPP Easy | Training FLOPs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `control` | 50 | 38.78% | 53.33% | 35.37% | 63.50% | 2.93% | 2.994339987181e+18 |
+| `control` | **75** | **38.42%** | 51.00% | 34.01% | 65.00% | 3.66% | 2.997140529630e+18 |
+| `control` | 100 | 36.74% | 46.33% | 34.24% | 62.00% | 4.40% | 2.999941072080e+18 |
+| `document` | 50 | 36.84% | 50.50% | 33.33% | 59.50% | 4.03% | 2.994339987181e+18 |
+| `document` | **75** | **36.62%** | 50.00% | 32.20% | 59.17% | 5.13% | 2.997140529630e+18 |
+| `document` | 100 | 36.29% | 46.17% | 34.92% | 59.67% | 4.40% | 2.999941072080e+18 |
+| `packing` | 50 | 35.14% | 49.50% | 27.44% | 58.50% | 5.13% | 2.994339987181e+18 |
+| `packing` | **75** | **34.83%** | 44.50% | 29.71% | 60.33% | 4.76% | 2.997140529630e+18 |
+| `packing` | 100 | 34.96% | 41.17% | 30.16% | 64.83% | 3.66% | 2.999941072080e+18 |
+
+### Paired candidate minus control differences in percentage points
+
+| Candidate | Tail | Official Δ | Item 95% CI | SFT seed 95% CI | Arithmetic Δ | GSM8K Easy Δ | Python Math Δ | MBPP Easy Δ |
+|---|---:|---:|---|---|---:|---:|---:|---:|
+| `document` | 50 | -1.94 | [-4.32, +0.47] | [-22.89, +19.00] | -2.83 | -2.04 | -4.00 | +1.10 |
+| `document` | **75** | **-1.80** | [-4.11, +0.59] | [-17.79, +14.20] | -1.00 | -1.81 | -5.83 | +1.47 |
+| `document` | 100 | -0.45 | [-2.76, +1.85] | [-17.58, +16.67] | -0.17 | +0.68 | -2.33 | +0.00 |
+| `packing` | 50 | -3.64 | [-5.95, -1.25] | [-19.52, +12.23] | -3.83 | -7.94 | -5.00 | +2.20 |
+| `packing` | **75** | **-3.59** | [-5.94, -1.27] | [-19.51, +12.32] | -6.50 | -4.31 | -4.67 | +1.10 |
+| `packing` | 100 | -1.79 | [-4.06, +0.53] | [-18.52, +14.95] | -5.17 | -4.08 | +2.83 | -0.73 |
+
+### Validation-selected peaks
+
+- `control`: best three-seed mean 38.78% at tail 50; best single checkpoint 42.13% at tail 50, seed 1.
+- `document`: best three-seed mean 36.84% at tail 50; best single checkpoint 40.22% at tail 50, seed 42.
+- `packing`: best three-seed mean 35.14% at tail 50; best single checkpoint 37.54% at tail 75, seed 42.
 
 ## Reproduction
 

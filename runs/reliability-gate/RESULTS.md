@@ -1,12 +1,12 @@
 # W34 reliability gate
 
-**Stacked SFT confirmed at tail 25. W21 warmdown annealing did not confirm at tail 75.** The stacked recipe scored **42.31% versus 37.59%** on seeds 3, 4 and 5, a **+4.72 pp** gain. The seed-123 W21 0/60/40 anneal scored **34.24% versus 38.35%** for its fresh matched control, a **−4.11 pp** change across SFT seeds 1, 2 and 42. The reported checkpoints use pretraining and SFT only.
+**Stacked scored 37.72% versus 36.73% for control at fixed tail 75 across six seeds (+0.99 pp).** The fresh seeds 3, 4 and 5 gave −1.57 pp at this repeat endpoint. The validation sweep selected tail 25, where stacked scored 41.80% versus 37.60% (+4.20 pp). The separate W21 anneal confirmation lost 4.11 pp at its primary tail-75 endpoint.
 
 ## SFT-only recovery on December 9
 
 Slurm cancelled RL-only recovery arrays `5243546` and `5243549` after the submission scope changed. The saved SFT weights from original array `5240271` are available for the stacked and control arms on all three fresh seeds. Array `5243558` uses the frozen official evaluator on the 1,416-update parent and tail update 25. Both are default-mode SFT lineages with no RL in their checkpoint ancestry. The audited totals are **2,988,738,902,281,420,800** and **2,991,539,444,731,084,800 FLOPs**, respectively.
 
-The fresh paired parent scores measure the effect before tail SFT. The earlier W28b pair's tail-25 official evaluations are the pre-RL starts recorded by W25b. They supply the matched tail-25 benchmark of **+3.99 pp**, paired item 95% CI **[+1.80, +6.22] pp**. The fresh stacked array's tail stopped at 25, so the primary tail-75 repeat remains unmeasured. [W28b](../sft-parent-d14b/RESULTS.md) · [W25b pre-RL evaluations](../rl-in-budget/RESULTS.md)
+The fresh paired parent scores measure the effect before tail SFT. The earlier W28b pair's tail-25 official evaluations are the pre-RL starts recorded by W25b. They supply the matched tail-25 benchmark of **+3.99 pp**, paired item 95% CI **[+1.80, +6.22] pp**. The recovery array stopped at tail 25. The full-tail repeat is reported below. [W28b](../sft-parent-d14b/RESULTS.md) · [W25b pre-RL evaluations](../rl-in-budget/RESULTS.md)
 
 **Stacked SFT confirmed at tail 25.** The new paired effect was **+4.72 pp** on SFT seeds 3, 4 and 5, exceeding half of the +3.99 pp effect on seeds 1, 2 and 42. At the parent checkpoint the paired change was **+0.55 pp**. The SFT-only evaluation array `5243558` completed all six tasks with exit code `0:0`. Its report verified the official 638-item evaluations, matched recipes, and zero RL and data-selection FLOPs in all twelve ledgers.
 
@@ -19,11 +19,20 @@ The final `gate.py --confirmations-only` collection reported the W21 tail-75 rev
 
 ## Full tails from the saved stacked and control parents
 
-The extension restarts the fixed final tail from the six saved parent checkpoints in array `5240271`. Both arms keep default mode, a fresh tail optimizer, a 150-update LR horizon, 100 actual updates, and the frozen 192-position SFT recipe. The official evaluations are at updates 25, 50, 75 and 100. The original checkpoints stay in their scratch root. The maximum full-lineage ledger is **2,999,941,072,080,076,800 FLOPs**.
+Array **5244031** reran the fixed 192-position tail from the six parents saved by array 5240271. Tasks 0–5 pair control and stacked in seed order 3, 4 and 5. The fresh optimizer retained the 150-update LR schedule and stopped at 100. The earlier group uses seeds 1, 2 and 42, with W25b's pre-RL receipts at tail 25 and W28b's receipts at 50, 75 and 100. All 48 scored lineages passed the strict ledger check. The maximum was **2,999,941,072,080,076,800 FLOPs**.
 
-The collector pools SFT seeds **1, 2, 42, 3, 4, and 5** with equal weight. The first trio's tail 25 comes from the official evaluation of the W28b checkpoints before RL, and its later tails come from W28b's original SFT runs. The second trio uses the extension's saved parent and newly trained full tail at all four endpoints. The report gives paired changes by trio and pooled, with intervals and stacked seed SD. For future stacked-recipe comparisons, pre-register the endpoint with the highest six-seed stacked mean minus one seed standard error. Break ties by higher mean and then by earlier update. This is a validation-based choice on these six seeds. The selection is pending collection of all six new lineages.
+| Tail | Stacked mean | Control mean | Stacked seed SD (pp) | Earlier paired Δ (pp) | Fresh paired Δ (pp) | Fresh item 95% CI (pp) | All-six paired Δ (pp) | All-six paired seed 95% CI (pp) | All-six paired item 95% CI (pp) | Stacked mean − SE |
+|---|---:|---:|---:|---:|---:|---|---:|---| --- |---:|
+| 25 | 41.80% | 37.60% | 2.27 | +3.99 | +4.40 | [+2.34, +6.48] | +4.20 | [+0.00, +8.39] | [+2.72, +5.72] | 40.87% |
+| 50 | 39.31% | 35.98% | 2.93 | +4.33 | +2.34 | [+0.19, +4.47] | +3.34 | [+0.30, +6.37] | [+1.73, +4.94] | 38.12% |
+| 75 | 37.72% | 36.73% | 3.53 | +3.54 | -1.57 | [-3.73, +0.60] | +0.99 | [-3.60, +5.57] | [-0.65, +2.59] | 36.28% |
+| 100 | 38.14% | 37.61% | 2.43 | +1.62 | -0.55 | [-2.70, +1.71] | +0.54 | [-4.53, +5.60] | [-1.10, +2.19] | 37.15% |
 
-Kuma array **5244031** uses one L40S per task, up to three tasks concurrently. Tasks 0 and 1 use seed 3, tasks 2 and 3 use seed 4, and tasks 4 and 5 use seed 5, with control followed by stacked in each block. The preflight verified the six saved parent lineages against their launch logs, the availability and lineage of the 24 earlier SFT receipts, and the strict compute ceiling. Slurm accepted the preflight and submission. All six tasks were pending on priority without a projected start at the live check. Run the read-only collector from any host with the Kuma alias:
+Tail 75 was the original repeat endpoint. The fresh group went from **+3.54 pp** in the earlier group to **−1.57 pp** on the repeat. The extension's fresh tail-25 paired effect was **+4.40 pp**, separate from the **+4.72 pp** in array 5243558's short-tail recovery. The pooled item interval uses 20,000 subset-stratified resamples of paired item outcomes across all six seeds.
+
+### Validation-based endpoint selection
+
+Tail 25 had the largest stacked mean minus one seed standard error (**40.87%**). Use tail 25 as the fixed endpoint for future stacked-recipe comparisons.
 
 ```powershell
 ssh kuma 'bash /scratch/bche/cs433-reliability-gate-tail-6c51aebd/extend-tail.sh collect'
