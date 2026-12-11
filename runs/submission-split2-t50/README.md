@@ -1,106 +1,56 @@
-# W52 split2-t50-r01 submission: how it was made (50.56%)
+# W59 split2-t50 submission
 
-**Score: 50.56% on the 638-item validation suite. FLOPs: 2,999,941,072,080,076,800 (strict cap 3e18). No RL.** The submitted policy uniformly averages two independently trained two-stage SFT branches built on top of one shared W2 d14 pretrained base (`w2`, step 4,737). Each branch runs a 708-update `stack512` parent on a 1,110-update horizon followed by a 50-update tail on a 150-update horizon, then [`runs/weight-averaging/export_split2.py`](../weight-averaging/export_split2.py) blends the two `tail/model_000050.pt` weights 50/50 in FP64. [`runs/experiment-split2-t50.sh`](../experiment-split2-t50.sh) rebuilds the full pipeline from scratch.
+**Official validation score is 52.4935% on 638 items.** Two independent SFT reruns from the same frozen W2 base produced byte-identical parents, tails, and final policy on different L40S nodes. The selected policy is `76b6c0d543090114a824473a2f3e85a8810d88480299d53972486e324e1a1fd6`. Its strict ledger is **2,999,941,072,080,076,800 FLOPs**, with 58,927,919,923,200 FLOPs of headroom and no RL or model-based data-selection compute. [W59 rerun audit](../repro-split2-t50/RESULTS.md)
 
-## How it was made
+| Official validation subset | Items | Accuracy |
+|---|---:|---:|
+| Arithmetic | 200 | 88.50% |
+| GSM8K Easy | 147 | 45.58% |
+| Python Math | 200 | 71.50% |
+| MBPP Easy | 91 | 4.40% |
+| **Overall, four subsets equally weighted** | **638** | **52.4935%** |
 
-### Step 1: Pretraining (2.830e18 FLOPs, 94.34% of the budget)
+## How the policy was made
 
-- **Model.** d14: 14 layers, width 896, 7 heads, context 1,024, sliding-window pattern `L`, vocab 32,768.
-- **Data.** Catalog sources built by `scripts.prepare_data --config configs/data/fullbudget-pretrain.json`:
-  - FineWeb, 4 shards (also trains the fixed tokenizer);
-  - FineMath-4+, 10 shards;
-  - CodeParrot-clean, 8 shards.
-- **Mixture.** `fineweb:0.2, finemath_fullbudget:0.4, codeparrot_fullbudget:0.4`.
-- **Schedule.** 4,737 updates of 512 × 1,024 tokens, matrix LR 0.02 (Muon), warmdown ratio 0.25, random initialization (`w2` base).
+1. **W2 pretraining.** Train a d14 Transformer from random seed-42 initialization for 4,737 updates on four L40S ranks. Use 1,024 positions, batch 512, 32 sequences per device per microbatch, matrix LR 0.02, cooldown ratio 0.25 and full attention. The nominal token mixture is 20% FineWeb, 40% FineMath-4+, and 40% CodeParrot-clean. The [catalog config](../../configs/data/fullbudget-pretrain.json) selects four FineWeb, ten FineMath-4+ and eight CodeParrot-clean shards. The fixed tokenizer is trained on the FineWeb source through `scripts.tok_train`. W59 reused this exact W2 checkpoint and tokenizer.
+2. **Two independent stack512 parents.** Starting from W2 with fresh optimizers, use parent seeds 52131 and 52132. Each parent trains 708 updates on the 1,110-update LR schedule, with 512 positions, batch 192, microbatch 12, LR fraction 0.8, and mixture `gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1`. The [parent wrapper](../submission-best/train_parent.py) rebuilds the complete-conversation view and installs packed-conversation isolation for attention, rotary positions and smear. It selected 7,100 GSM8K, 444 MBPP, 298,023 TinyGSM and 231,579 MetaMathQA training conversations before repetition.
+3. **Two independent tail-50 runs.** Each tail starts from its own parent with a fresh optimizer. Seeds 52133 and 52134 use standard packing with 192 positions, batch 512, microbatch 32, mixture `gsm8k:16,mbpp:8,tinygsm:0.125`, and a 50-update stop on a 150-update horizon. LR fraction is 0.4 and warmdown ratio is 0.5. Embedding, unembedding and matrix LRs are 0.3, 0.008 and 0.02, respectively. All four SFT stages use the strict deterministic wrapper on one L40S.
+4. **Uniform weight averaging.** The [exporter](../weight-averaging/export_split2.py) averages the two tail-50 state dictionaries in FP64 and casts each result back to the corresponding original dtype. The policy contains one model. The ledger unions the ingredient stages by UID and charges the shared W2 base once.
 
-### Step 2: Two independent SFT parents (2 × 708 updates, 2 × 7.931e16 FLOPs)
+| Stage | Count × updates | Training FLOPs |
+|---|---:|---:|
+| Shared W2 pretraining | 1 × 4,737 | 2,830,116,177,932,451,840 |
+| Independent stack512 parents | 2 × 708 | 158,622,724,348,968,960 |
+| Independent tail-50 runs | 2 × 50 | 11,202,169,798,656,000 |
+| **Total** | | **2,999,941,072,080,076,800** |
 
-- **Starting point.** Both branches start from the same step-4,737 W2 base with fresh optimizers and strict CUDA determinism.
-- **Seeds.** Branch 1 parent seed `52131`; branch 2 parent seed `52132`.
-- **Mixture.** `gsm8k:8, mbpp:16, tinygsm:2, metamathqa:1` (`tinygsm` capped at 300,000 rows).
-- **Row treatment ("stack512").** Selects conversations that fit completely within 512 positions ([`runs/submission-best/train_parent.py`](../submission-best/train_parent.py)) and masks attention at conversation boundaries ([`runs/sft-redesign/boundaries.py`](../sft-redesign/boundaries.py)).
-- **Schedule.** 512 positions, batch 192, microbatch 12, initial LR fraction 0.8, warmdown ratio 0.5, 708 updates on a 1,110-update cosine/linear LR horizon (`round(1,149 × 708 / 733) = 1,110`, scaled from W41b's 733/1,149 parent schedule).
+## Package receipts and hashes
 
-### Step 3: Two independent SFT tails (2 × 50 updates, 2 × 5.601e15 FLOPs)
+The promoted package is on Kuma at `/scratch/bche/results/submission/w59-split2-t50-r01/`. Its policy is a hard link to the W59 rerun A policy. Its LF runner is the candidate recipe, and its policy SHA, tokenizer and official solver configuration match the evaluated package. Jobs **5270765** on `kl003` and **5270767** on `kl019` independently produced the same hashes and official predictions. Both completed with exit status `0:0`.
 
-- **Starting point.** Each branch resumes from its own step-708 parent with a **fresh optimizer**.
-- **Seeds.** Branch 1 tail seed `52133`; branch 2 tail seed `52134`.
-- **Mixture.** `gsm8k:16, mbpp:8, tinygsm:0.125`.
-- **Schedule.** 192 positions, batch 512, microbatch 32, standard packing, initial LR fraction 0.4, warmdown ratio 0.5, embedding LR 0.3, unembedding LR 0.008, matrix LR 0.02, 50 updates on a 150-update horizon. Extending tail length from W41b's 25 updates to 50 updates uses the exact compute freed by shortening each parent from 733 to 708 updates (`2 × (733 + 25) = 2 × (708 + 50) = 1,516` total SFT updates).
+| Artifact | SHA-256 |
+|---|---|
+| Shared W2 base, step 4,737 | `bf3bae516215cf5765d26d295d948bb09bb540cac154b6dbb9c0af1f755a988e` |
+| Parent 1, seed 52131 | `4cba30de90b220f9bf4d7d63e019ba6925c11400081b355d13d6fe4af7f13dd2` |
+| Tail 1, seed 52133 | `faaf3f37d38b68954074157054cfdf0ba3cf3832a3a6f8755b0cfeb98d6a3fc1` |
+| Parent 2, seed 52132 | `47057993f50954558e7d2fd552f500dd09f7cb964fff3bbd49bf0e4b7896e0d8` |
+| Tail 2, seed 52134 | `455b3b6926993aa6f462869e5126d084954748b5176f8a4fffa4f336dc1e086c` |
+| Uniform FP64 soup | `76b6c0d543090114a824473a2f3e85a8810d88480299d53972486e324e1a1fd6` |
+| Tokenizer parameters | `38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459` |
+| Token byte counts | `39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996` |
 
-### Step 4: Uniform 50/50 weight soup (0 extra training FLOPs)
+- The official `scripts.evaluate --submission` receipt reports `OK, within budget` and scores this exact policy on all 638 validation items. [Evaluation log](evaluate.log) · [JSON receipt](evaluation.json)
+- Packaging verified seven catalog source manifests. The independent ledger check verified the UID union across both ingredient histories and the strict total. [Packaging log](make_submission.log) · [Ledger check](verify-ledger.log) · [Ingredients and stage hashes](ingredients.json)
+- The d14 FLOP estimator check used sequence length 256 and full attention. The archive export and repeat check record the identical policy hashes. The promoted Kuma package includes the verified `SHA256SUMS` manifest. [Estimator check](check_flops.log) · [Repeat check](export-check.log)
 
-- [`runs/weight-averaging/export_split2.py`](../weight-averaging/export_split2.py) averages `tail1/model_000050.pt` and `tail2/model_000050.pt` using FP64 accumulation before casting each tensor back to its original `bfloat16` dtype, and takes the UID union of the two branch ledgers so the shared W2 base is counted once and all four SFT stages are counted in full.
+## Earlier scores and reproducibility limits
 
-## Observed spread and ongoing confirmation
+The archived [W52 r01 package](split2-t50-r01.json) scored **50.5632%**. It used the historical adapted trainer, while the selected W59 package uses the current trainer with built-in seed and stop controls. The earliest observable loss divergence was parent 1's second logged update. The archived and current packers emitted the same first 33 microbatches and schedule progress for each seed. The exact numerical operation responsible for the difference remains unverified. The six-soup W2 split2-t50 research panel averaged **46.19%** with **3.24 pp** sample SD. The selected 52.4935% is a single validation-selected recipe instance with two execution repeats on the same base and seeds. [Six-soup panel](../weight-averaging/w52/w52b/RESULTS.md) · [Divergence audit](../repro-split2-t50/RESULTS.md)
 
-The W52 `split2-t50` recipe has **two completed soups so far**: `split2-t50-r01` (`50.56%`) and `split2-t50-r02` (`49.81%`), averaging **50.19% ± 0.53 pp** (`+2.43 pp` vs. W41b `split2`'s `47.76% ± 0.97 pp`). A **six-soup confirmation** is running in **W52b** (three W52 `split2-t50` confirmatory replicates plus three `s123` `split2-t50` replicates alongside tail-75 comparisons; see [`runs/weight-averaging/w52/w52b/RESULTS.md`](../weight-averaging/w52/w52b/RESULTS.md)). Full from-scratch GPU rebuild spread and hidden test-suite performance remain unmeasured.
-
-## Ledger
-
-| Count | Stage | Updates per stage | FLOPs per stage | Total FLOPs |
-|---:|---|---:|---:|---:|
-| 1 | Shared W2 pretraining (`d14`, step 4,737) | 4,737 | 2,830,116,177,932,451,840 | 2,830,116,177,932,451,840 |
-| 2 | Independent `stack512` SFT parents (`52131`, `52132`) | 708 | 79,311,362,174,484,480 | 158,622,724,348,968,960 |
-| 2 | Independent 192-pos SFT tails (`52133`, `52134`) | 50 | 5,601,084,899,328,000 | 11,202,169,798,656,000 |
-| **5** | **Total** | | | **2,999,941,072,080,076,800** |
-
----
-
-## Verification record
-
-The packaged submission lives at `/scratch/bche/results/submission/w52-split2-t50-r01/` on Kuma and reproduces **50.5632%** (`50.56`) on all 638 validation items under the strict `3e18` FLOP budget (`data_flops = 0.0`).
-
-| Artifact | Kuma location | SHA-256 |
-|---|---|---|
-| Packaged policy | `/scratch/bche/results/submission/w52-split2-t50-r01/policy/model_000000.pt` | `d20f404247b7d8b8433f48ea65a2f0d2b7c91948f2a9cebefad4be94b9e63e7b` |
-| Original W52 averaged checkpoint | `/scratch/bche/results/checkpoints/sft/weight-averaging-w52/split2-t50-r01/model_000000.pt` | `d20f404247b7d8b8433f48ea65a2f0d2b7c91948f2a9cebefad4be94b9e63e7b` |
-| Shared W2 base | `/scratch/bche/cs433-fullbudget-pretrain-a5c7c4a/d14/nanochat/base_checkpoints/d14/model_004737.pt` | `bf3bae516215cf5765d26d295d948bb09bb540cac154b6dbb9c0af1f755a988e` |
-| Parent 1 (`seed 52131`, step 708) | `/scratch/bche/cs433-weight-averaging-0d48585-w52/runs/split2-t50-r01/nanochat/chatsft_checkpoints/parent1/model_000708.pt` | `b0498e72d0e3f36fce2d8f90ff73bff54b5630e1c5451df2278955fda30e57b1` |
-| Tail 1 (`seed 52133`, step 50) | `/scratch/bche/cs433-weight-averaging-0d48585-w52/runs/split2-t50-r01/nanochat/chatsft_checkpoints/tail1/model_000050.pt` | `364249d757c4bf8d488931b2bfdb5edbeb2e86744b200f72922be80b71b84262` |
-| Parent 2 (`seed 52132`, step 708) | `/scratch/bche/cs433-weight-averaging-0d48585-w52/runs/split2-t50-r01/nanochat/chatsft_checkpoints/parent2/model_000708.pt` | `45a4b9d6dd147d2d0b8ad5d05437957144601729768edafcf966206446a86823` |
-| Tail 2 (`seed 52134`, step 50) | `/scratch/bche/cs433-weight-averaging-0d48585-w52/runs/split2-t50-r01/nanochat/chatsft_checkpoints/tail2/model_000050.pt` | `628159dc19a3774ded894d01deef57a263dd6cc9fec08bcdea4528fc2bb3d810` |
-| Packaged tokenizer | `policy/tokenizer/tokenizer.pkl` | `38d623aecdf3741068dc96b41bb5c0bac837d480b99cb2c14268a7b0ce90e459` |
-| Packaged token byte counts | `policy/tokenizer/token_bytes.pt` | `39a41bced1efd7f665e37c213136951d540daf04b0300e1387d85881fa85b996` |
-
-1. **Ledger union & FP64 export replay** ([`verify-ledger.log`](verify-ledger.log), [`export-check.log`](export-check.log)): verified that the archived soup's `meta_000000.json` stages equal the exact UID union of `tail1/meta_000050.json` and `tail2/meta_000050.json` (`5` unique stages, `2,999,941,072,080,076,800` FLOPs), and re-running [`runs/weight-averaging/export_split2.py`](../weight-averaging/export_split2.py) on the two tail-50 checkpoints reproduced `model_000000.pt` byte for byte (`d20f404247b7d8b8433f48ea65a2f0d2b7c91948f2a9cebefad4be94b9e63e7b`).
-2. **Submission packaging** ([`make_submission.log`](make_submission.log), [`submission.json`](submission.json), [`data_card.json`](data_card.json), [`data_manifest.json`](data_manifest.json), [`ingredients.json`](ingredients.json)): `python -m scripts.make_submission` accepted the five-stage ledger (`3.000e+18` FLOPs), matched all 7 catalog source manifests with zero warnings, and printed `status: OK, within budget`.
-3. **FLOP estimator check** ([`check_flops.log`](check_flops.log)): `python -m scripts.check_flops --depth 14 --max-seq-len 256 --window-pattern L` passed with relative errors of `0.00%` (train), `-1.87%` (prefill), and `0.00%` (decode).
-4. **Packaged validation evaluation** ([`evaluate.log`](evaluate.log), [`evaluation.json`](evaluation.json)): Kuma job `5269692` (`COMPLETED`, exit `0:0`, elapsed `00:00:41` on `kl005`) evaluated `/scratch/bche/results/submission/w52-split2-t50-r01/policy` in `33s` and matched the historical [W52 r01 evaluation](split2-t50-r01.json):
-
-| Validation subset | Accuracy |
-|---|---:|
-| Arithmetic (`math/arithmetic`, `n=200`) | 85.50% |
-| GSM8K Easy (`math/gsm8k_easy`, `n=147`) | 42.86% |
-| Python Math (`code/python_math`, `n=200`) | 69.50% |
-| MBPP Easy (`code/mbpp_easy`, `n=91`) | 4.40% |
-| **Final score (`n=638`)** | **50.56%** |
-
-```text
-              code/mbpp_easy:   4.40%  (n=91)
-            code/python_math:  69.50%  (n=200)
-             math/arithmetic:  85.50%  (n=200)
-             math/gsm8k_easy:  42.86%  (n=147)
-                 family code:  36.95%
-                 family math:  64.18%
-                 FINAL SCORE:  50.56
---------------------------------------------------------------------------------
-      inference tokens: mean 129 / max 573 per problem (allowance 16,384; inference FLOPs, not charged: 4.29e+10 per problem)
-            C_pretrain: 2.830e+18 FLOPs ( 94.34% of budget)
-                 C_SFT: 1.698e+17 FLOPs (  5.66% of budget)
-                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
-               C_total: 3.000e+18 FLOPs (100.00% of budget B=3.0e+18)
-                status: OK, within budget
-     C_data (not in B): 0.000e+00 FLOPs declared for data selection
-Evaluation time: 33s
-Wrote /scratch/bche/results/submission/w52-split2-t50-r01/evaluation.json
-```
-
-## From-scratch rebuild
-
-Run [`runs/experiment-split2-t50.sh`](../experiment-split2-t50.sh) from the repository root with four GPUs and a fresh `NANOCHAT_BASE_DIR`:
+The W59 SHA match covers SFT, averaging, and evaluation conditional on the frozen W2 weights. Kuma job `5272745` tests fresh W2 pretraining separately. A full grader run starts with data preparation, tokenizer training and four-rank pretraining. [Pretraining replay](../repro-split2-t50/pretrain/RESULTS.md)
 
 ```bash
-NPROC=4 NANOCHAT_BASE_DIR="$(mktemp -d)" SUBMISSION_DIR=submission-split2-t50 bash runs/experiment-split2-t50.sh
+NPROC=4 NANOCHAT_BASE_DIR="$(mktemp -d)" SUBMISSION_DIR=submission-split2-t50 bash runs/experiment.sh
+source .venv/bin/activate
+python -m scripts.evaluate --submission submission-split2-t50
 ```

@@ -1,9 +1,9 @@
-[policy] /scratch/bche/results/checkpoints/sft/weight-averaging-w52/split2-t50-r01 step 0: 5 ledger stages, 3.000e+18 training FLOPs
+[policy] /scratch/bche/cs433-repro-split2-t50-05d4dc2/rerun-a/nanochat/chatsft_checkpoints/split2-t50-r01 step 0: 5 ledger stages, 3.000e+18 training FLOPs
     - base_train: 2.830e+18 FLOPs (d14, step 4737)
-    -        sft: 7.931e+16 FLOPs (parent1, step 708)
-    -        sft: 5.601e+15 FLOPs (tail1, step 50)
-    -        sft: 7.931e+16 FLOPs (parent2, step 708)
-    -        sft: 5.601e+15 FLOPs (tail2, step 50)
+    -        sft: 7.931e+16 FLOPs (split2-t50-parent-1-s52131, step 708)
+    -        sft: 5.601e+15 FLOPs (split2-t50-tail-1-s52133, step 50)
+    -        sft: 7.931e+16 FLOPs (split2-t50-parent-2-s52132, step 708)
+    -        sft: 5.601e+15 FLOPs (split2-t50-tail-2-s52134, step 50)
 Data: 7 sources in the lineage, C_data = 0.000e+00 FLOPs (see data_manifest.json)
 Budget (inference is fixed and not charged):
             C_pretrain: 2.830e+18 FLOPs ( 94.34% of budget)
@@ -13,5 +13,5 @@ Budget (inference is fixed and not charged):
                 status: OK, within budget
      C_data (not in B): 0.000e+00 FLOPs declared for data selection
 
-Submission written to /scratch/bche/results/submission/w52-split2-t50-r01. Next, dry-run it on the validation suite (score + budget):
-    python -m scripts.evaluate --submission /scratch/bche/results/submission/w52-split2-t50-r01
+Submission written to /scratch/bche/cs433-repro-split2-t50-05d4dc2/rerun-a/submission. Next, dry-run it on the validation suite (score + budget):
+    python -m scripts.evaluate --submission /scratch/bche/cs433-repro-split2-t50-05d4dc2/rerun-a/submission

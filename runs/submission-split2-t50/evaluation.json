@@ -1,5 +1,5 @@
 {
-  "model": "/scratch/bche/results/submission/w52-split2-t50-r01/policy",
+  "model": "/scratch/bche/cs433-repro-split2-t50-05d4dc2/rerun-a/submission/policy",
   "config": {
     "num_samples": 1,
     "temperature": 0.0,
@@ -17,30 +17,30 @@
       },
       "code/python_math": {
         "n": 200,
-        "accuracy": 0.695
+        "accuracy": 0.715
       },
       "math/arithmetic": {
         "n": 200,
-        "accuracy": 0.855
+        "accuracy": 0.885
       },
       "math/gsm8k_easy": {
         "n": 147,
-        "accuracy": 0.42857142857142855
+        "accuracy": 0.4557823129251701
       }
     },
     "families": {
-      "code": 0.36947802197802193,
-      "math": 0.6417857142857143
+      "code": 0.37947802197802194,
+      "math": 0.6703911564625851
     },
-    "final_score": 0.5056318681318681,
+    "final_score": 0.5249345892203034,
     "num_problems": 638,
     "inference_tokens_per_problem": {
-      "mean": 128.75078369905955,
-      "max": 573,
+      "mean": 125.56896551724138,
+      "max": 597,
       "allowance": 16384,
       "over_allowance": 0
     },
-    "inference_flops_per_problem": 42882691918.73354
+    "inference_flops_per_problem": 41785920489.64263
   },
   "budget": {
     "budget_flops": 3e+18,

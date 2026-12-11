@@ -71,4 +71,4 @@ The gate submitted only `split2-t50-r03`. The three remaining arms finished scre
 | Δ vs W41b (pp) | +0.49 | +5.67 | +0.00 | −1.50 | −2.20 |
 | Paired item 95% CI (pp) | [−1.64, +2.68] | [+1.17, +10.17] | [−4.76, +4.76] | [−5.83, +3.00] | [−5.86, +1.10] |
 
-All three W2 tail-50 soups cleared 55% on Python Math. Their overall descriptive seed interval versus W41b was [−3.24, +3.14] pp. The overall item interval spans zero. W52b adds three fresh W2 tail-50 replicates and extends the comparison to seed-123 and tail-75 soups. [W52b](w52b/RESULTS.md)
+All three W2 tail-50 soups cleared 55% on Python Math. Their overall descriptive seed interval versus W41b was [−3.24, +3.14] pp. The overall item interval spans zero. The three fresh W52b replicates averaged 44.13%, bringing the six-soup mean to 46.19%. [W52b](w52b/RESULTS.md)

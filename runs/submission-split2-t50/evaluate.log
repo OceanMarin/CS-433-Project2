@@ -1,27 +1,25 @@
 Autodetected device type: cuda
-2026-12-10 23:08:07,358 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
-2026-12-10 23:08:07,361 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/bche/results/submission/w52-split2-t50-r01/policy with step 0
-2026-12-10 23:08:07,883 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
-Model: /scratch/bche/results/submission/w52-split2-t50-r01/policy | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Model: /scratch/bche/cs433-repro-split2-t50-05d4dc2/rerun-a/submission/policy | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
 Evaluating on 638 problems from data/val
-  [256/638] running accuracy 75.78% | 10s
-  [512/638] running accuracy 67.58% | 22s
-  [638/638] running accuracy 59.09% | 33s
+  [256/638] running accuracy 77.73% | 10s
+  [512/638] running accuracy 70.51% | 23s
+  [638/638] running accuracy 61.29% | 36s
 ================================================================================
               code/mbpp_easy:   4.40%  (n=91)
-            code/python_math:  69.50%  (n=200)
-             math/arithmetic:  85.50%  (n=200)
-             math/gsm8k_easy:  42.86%  (n=147)
-                 family code:  36.95%
-                 family math:  64.18%
-                 FINAL SCORE:  50.56
+            code/python_math:  71.50%  (n=200)
+             math/arithmetic:  88.50%  (n=200)
+             math/gsm8k_easy:  45.58%  (n=147)
+                 family code:  37.95%
+                 family math:  67.04%
+                 FINAL SCORE:  52.49
 --------------------------------------------------------------------------------
-      inference tokens: mean 129 / max 573 per problem (allowance 16,384; inference FLOPs, not charged: 4.29e+10 per problem)
+      inference tokens: mean 126 / max 597 per problem (allowance 16,384; inference FLOPs, not charged: 4.18e+10 per problem)
             C_pretrain: 2.830e+18 FLOPs ( 94.34% of budget)
                  C_SFT: 1.698e+17 FLOPs (  5.66% of budget)
                   C_RL: 0.000e+00 FLOPs (  0.00% of budget)
                C_total: 3.000e+18 FLOPs (100.00% of budget B=3.0e+18)
                 status: OK, within budget
      C_data (not in B): 0.000e+00 FLOPs declared for data selection
-Evaluation time: 33s
-Wrote /scratch/bche/results/submission/w52-split2-t50-r01/evaluation.json
+Evaluation time: 36s
+Wrote /scratch/bche/cs433-repro-split2-t50-05d4dc2/rerun-a/evaluation.json
+Wrote /scratch/bche/cs433-repro-split2-t50-05d4dc2/rerun-a/predictions.jsonl

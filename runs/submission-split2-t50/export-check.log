@@ -1,2 +1,2 @@
-/scratch/bche/cs433-submission-w52-split2-t50/rebuilt-soup/model_000000.pt: 2,999,941,072,080,076,800 training FLOPs across 5 unique stages
-Exact soup replay SHA-256 d20f404247b7d8b8433f48ea65a2f0d2b7c91948f2a9cebefad4be94b9e63e7b
+/scratch/bche/cs433-repro-split2-t50-05d4dc2/rerun-a/nanochat/chatsft_checkpoints/split2-t50-r01/model_000000.pt: 2,999,941,072,080,076,800 training FLOPs across 5 unique stages
+Independent reruns A and B verified matching model SHA-256 76b6c0d543090114a824473a2f3e85a8810d88480299d53972486e324e1a1fd6
