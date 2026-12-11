@@ -1,2 +1,9 @@
+# Keep published evidence byte-identical to its SCITAS export on every platform.
+results/pretraining/bases/** -text
+results/pretraining/data/** -text
+results/pretraining/*.csv text eol=lf
+runs/pretraining-*/**/*.sh text eol=lf
+runs/pretraining-*/*.sh text eol=lf
+runs/allocation_sweep.sh text eol=lf
 *.sh text eol=lf
 *.py text eol=lf
