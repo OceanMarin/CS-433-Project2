@@ -26,10 +26,10 @@ Within each replicate, all five arms share the exact same two shortened SFT line
 | Arm | Placement | Math RL tokens | Code RL tokens | SFT updates (removed) | Pre-RL FLOPs | Planned total FLOPs |
 |---|---|---:|---:|---:|---:|---:|
 | `no-rl-control` | Shortened `split2` soup (no RL) | 0 | 0 | 964 (552) | 2,938,105,094,791,495,680 | 2,938,105,094,791,495,680 |
-| `soup-then-rl-math` | Soup, then math RL | 40,000,000 | 0 | 964 (552) | 2,938,105,094,791,495,680 | 2,999,640,451,351,495,680 |
+| `soup-then-rl-math` | Soup, then math RL (2.5% RL margin) | 39,000,000 | 0 | 964 (552) | 2,938,105,094,791,495,680 | 2,998,102,067,437,495,680 |
 | `soup-then-rl-code` | Soup, then code RL | 0 | 40,000,000 | 964 (552) | 2,938,105,094,791,495,680 | 2,999,640,451,351,495,680 |
 | `soup-then-rl-mix` | Soup, then 50/50 RL | 20,000,000 | 20,000,000 | 964 (552) | 2,938,105,094,791,495,680 | 2,999,640,451,351,495,680 |
-| `rl-then-soup` | 2 × (10M math + 10M code RL), then soup | 20,000,000 | 20,000,000 | 964 (552) | 2,938,105,094,791,495,680 | 2,999,640,451,351,495,680 |
+| `rl-then-soup` | 2 × (9.75M math + 9.75M code RL), then soup (2.5% RL margin) | 19,500,000 | 19,500,000 | 964 (552) | 2,938,105,094,791,495,680 | 2,998,102,067,437,495,680 |
 
 - **Disjoint SFT seeds:** Replicate 1 (`r01`): `(53101, 53102)`; Replicate 2 (`r02`): `(53201, 53202)`; Replicate 3 (`r03`, gated): `(53301, 53302)`.
 - **RL pipeline:** Stock `scripts.chat_rl`, `nanochat/rl.py`, and `nanochat/rl_exclude.json` unchanged, using frozen `prepare_data --rl` artifacts from `/scratch/bche/cs433-rl-scout-f9839b8/nanochat/data/rl`.
@@ -44,10 +44,16 @@ Within each replicate, all five arms share the exact same two shortened SFT line
 
 | Job | Stage | Scope | State at submission |
 |---|---|---|---|
-| `5264670_[0-3%6]` | `sft-screen` | 4 strict shortened SFT branches (`r01`, `r02`) | Pending (Priority) |
-| `5264672_[0-1%6]` | `ctrl-screen` | Build, evaluate, and publish `no-rl-control-r0{1,2}` | Pending (`afterok:5264670`) |
-| `5264673_[0-7%6]` | `rl-screen` | 8 RL runs + midpoint & terminal evals (`r01`, `r02`) | Pending (`afterok:5264672`) |
-| `5264674` | `gate` | Evaluate 2-rep gate; submit `sft-r03` / `ctrl-r03` / `rl-r03` if eligible | Pending (`afterok:5264673`) |
+| `5264670_[0-3%6]` | `sft-screen` | 4 strict shortened SFT branches (`r01`, `r02`) | **COMPLETED (`0:0`)** |
+| `5264672_1` | `ctrl-screen` (initial) | `no-rl-control-r01` (`48.34%`) | **COMPLETED (`0:0`)** (`5264672_0` failed on 0-index lookup; `5264673`, `5264674` superseded) |
+| `5274585_[1]` | `ctrl-screen` (recovery) | Build, evaluate, and publish `no-rl-control-r02` (`39.20%`) | **COMPLETED (`0:0`)** |
+| `5274586_[1,2,5,6]` | `rl-screen` (partial) | `soup-then-rl-code-r0{1,2}` (`52.82%` / `53.10%`) & `soup-then-rl-mix-r0{1,2}` (`48.11%` / `41.90%`) | **COMPLETED (`0:0`)** (`0,3,4,7` failed strict `3e18` cap by `3.4e13–1.5e14`; `5274587` superseded) |
+| `5278912_[0,3,4,7%6]` | `rl-screen` (39M rerun) | `soup-then-rl-math-r0{1,2}` (`39M`) & `rl-then-soup-r0{1,2}` (`2 × 19.5M`) | Pending |
+| `5278913` | `gate` (rerun) | Evaluate 2-rep gate; submit `sft-r03` / `ctrl-r03` / `rl-r03` if eligible | Pending (`afterok:5278912`) |
+| `5279073` | `w53-pkg-eval` | Official `scripts.evaluate --submission` on `soup-then-rl-code-r02` (`53.10%`) | Pending |
+| `5279029_[0-7%6]` | `ext-sft` | 8 strict shortened SFT branches (`r04`–`r07`, seeds `53401`–`53702`) | Pending |
+| `5279030_[0-3%6]` | `ext-ctrl` | Build, evaluate, and publish `no-rl-control-r0{4..7}` | Pending (`afterok:5279029`) |
+| `5279031_[0-3%6]` | `ext-rl` | 4 `soup-then-rl-code` runs (`r04`–`r07`, `39M` code tokens, 2.5% RL margin) | Pending (`afterok:5279030`) |
 
 ```bash
 ssh kuma 'bash /scratch/bche/cs433-rl-soup-0d48585-w53/runner/collect.sh'

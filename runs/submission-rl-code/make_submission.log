@@ -1,0 +1,18 @@
+[policy] /scratch/bche/cs433-rl-soup-0d48585-w53/pkg/nanochat/chatrl_checkpoints/soup-then-rl-code-r02 step 841: 6 ledger stages, 2.998e+18 training FLOPs
+    - base_train: 2.830e+18 FLOPs (d14, step 4737)
+    -        sft: 5.119e+16 FLOPs (parent, step 457)
+    -        sft: 2.801e+15 FLOPs (tail, step 25)
+    -        sft: 5.119e+16 FLOPs (parent, step 457)
+    -        sft: 2.801e+15 FLOPs (tail, step 25)
+    -         rl: 6.034e+16 FLOPs (soup-then-rl-code-r02, step 841)
+Data: 9 sources in the lineage, C_data = 0.000e+00 FLOPs (see data_manifest.json)
+Budget (inference is fixed and not charged):
+            C_pretrain: 2.830e+18 FLOPs ( 94.34% of budget)
+                 C_SFT: 1.080e+17 FLOPs (  3.60% of budget)
+                  C_RL: 6.034e+16 FLOPs (  2.01% of budget)
+               C_total: 2.998e+18 FLOPs ( 99.95% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+
+Submission written to /scratch/bche/results/submission/w53-rl-code-r02. Next, dry-run it on the validation suite (score + budget):
+    python -m scripts.evaluate --submission /scratch/bche/results/submission/w53-rl-code-r02

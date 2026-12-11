@@ -279,7 +279,7 @@ def select_steps(rows, spec):
         available.remove(step)
         chosen.append((label, step))
     chosen.sort(key=lambda item: item[1])
-    ordered = [(label, step) for (_, label), (_, step) in zip(FRACTIONS, chosen)] + [("final", final)]
+    ordered = [(label, step) for (label, _), (_, step) in zip(FRACTIONS, chosen)] + [("final", final)]
     return [(label, step) for label, step in ordered if rows[step]["train_flops"] <= CAP]
 
 

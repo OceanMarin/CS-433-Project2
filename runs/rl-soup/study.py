@@ -41,10 +41,10 @@ SEED_BLOCKS = {
 }
 
 RL_ARMS = [
-    ("soup-then-rl-math", "soup_then_rl", RL_BUDGET_TOKENS, 0),
-    ("soup-then-rl-code", "soup_then_rl", 0, RL_BUDGET_TOKENS),
+    ("soup-then-rl-math", "soup_then_rl", 39_000_000, 0),
+    ("soup-then-rl-code", "soup_then_rl", 0, 40_000_000),
     ("soup-then-rl-mix", "soup_then_rl", HALF_RL_TOKENS, HALF_RL_TOKENS),
-    ("rl-then-soup", "rl_then_soup", BRANCH_RL_TOKENS, BRANCH_RL_TOKENS),
+    ("rl-then-soup", "rl_then_soup", 9_750_000, 9_750_000),
 ]
 
 GATE_ABS = Fraction(47, 100)
@@ -216,6 +216,8 @@ def prepare(root):
         })
     for rep in (1, 2, 3):
         for arm, kind, math_tok, code_tok in RL_ARMS:
+            total_tok = (math_tok + code_tok) * (2 if kind == "rl_then_soup" else 1)
+            arm_rl_flops = round(total_tok * COST_PER_TOKEN * unit_flops)
             rl_runs.append({
                 "replicate": rep,
                 "arm": arm,
@@ -223,10 +225,10 @@ def prepare(root):
                 "kind": kind,
                 "math": math_tok,
                 "code": code_tok,
-                "total_rl_tokens": RL_BUDGET_TOKENS,
+                "total_rl_tokens": total_tok,
                 "start_flops": SHORT_SOUP_FLOPS,
-                "planned_rl_flops": planned_rl_flops,
-                "planned_total_flops": SHORT_SOUP_FLOPS + planned_rl_flops,
+                "planned_rl_flops": arm_rl_flops,
+                "planned_total_flops": SHORT_SOUP_FLOPS + arm_rl_flops,
             })
 
     plan = {
@@ -779,9 +781,11 @@ def collect(root, plan):
     decisions = read(gate_file) if gate_file.exists() else {}
 
     print("# W53 RL on top of the split2 soup\n")
-    print(f"- **RL budget:** {RL_BUDGET_TOKENS:,} tokens (`plan_budget` cost "
+    print(f"- **RL budget:** 40,000,000 tokens (`soup-then-rl-code`, `soup-then-rl-mix`; `plan_budget` cost "
           f"{plan['planned_rl_flops']:,} FLOPs = {100 * plan['planned_rl_flops'] / CAP:.2f}% of B at "
-          f"{1.35 * plan['unit_flops']:,.0f} FLOPs/token; `estimate_flops()` = {plan['unit_flops']:,}).")
+          f"{1.35 * plan['unit_flops']:,.0f} FLOPs/token) and 39,000,000 tokens (`soup-then-rl-math`, "
+          f"`rl-then-soup`: 2.5% safety margin for measured ~1.548e9 FLOPs/token rate and 4-boundary overshoot); "
+          f"`estimate_flops()` = {plan['unit_flops']:,}.")
     print(f"- **SFT funding:** Shortened both `stack512` parents from `733` to `{PARENT_UPDATES}` updates "
           f"(horizon `{PARENT_HORIZON}`), removing `{SFT_UPDATES_REMOVED}` SFT updates (`{SFT_UPDATES_REMOVED * RATE:,}` FLOPs) "
           f"while keeping both `{TAIL_UPDATES}`-update tails.")

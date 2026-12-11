@@ -1,0 +1,111 @@
+{
+  "team": "bche",
+  "notes": "Standard-pipeline catalog sources only, with automatic decontamination. W2 pretraining uses random initialization and a 20/40/40 FineWeb/FineMath/CodeParrot mixture (4,737 updates). Two independent SFT branches from that base use seeds 53201 and 53202, each with a 457-update 512-position complete-conversation parent (horizon 716, isolated packing) and a 25-update 192-position tail (horizon 150), trained under strict CUDA determinism. Their 50/50 uniform parameter average (no-rl-control-r02, 2.9381e18 FLOPs) is then trained with the stock scripts.chat_rl pipeline on code RL tokens only (TinyGSM + MBPP, 40M requested / 40,014,516 measured tokens, 841 updates). The 6-stage ledger counts the shared base once, all four SFT stages in full, and the measured RL rollout + policy-gradient FLOPs in full (2,998,445,168,526,137,856 FLOPs <= 3e18). Model-based data selection FLOPs are zero.",
+  "sources": [
+    {
+      "name": "codeparrot_fullbudget",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 8
+      },
+      "train_docs": 381692,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Eight CodeParrot-clean shards supply 40% of the nominal W2 pretraining mixture."
+    },
+    {
+      "name": "finemath_fullbudget",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "finemath",
+        "num_shards": 10
+      },
+      "train_docs": 1044790,
+      "contaminated_removed": 10,
+      "data_flops": 0.0,
+      "how_used": "Ten FineMath-4+ shards supply 40% of the nominal W2 pretraining mixture."
+    },
+    {
+      "name": "fineweb",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 4
+      },
+      "train_docs": 4182360,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Four FineWeb shards train the fixed BPE tokenizer and supply 20% of the nominal W2 pretraining mixture."
+    },
+    {
+      "name": "mbpp",
+      "kind": "rl",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 420,
+      "contaminated_removed": 32,
+      "data_flops": 0.0,
+      "how_used": "In SFT, repeat complete 512-position parent rows 16 times and the built SFT source eight times in the tail; in code RL, used via the fixed prepare_data --rl stream (excluding rl_exclude.json)."
+    },
+    {
+      "name": "tinygsm",
+      "kind": "rl",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 50000
+      },
+      "train_docs": 50000,
+      "contaminated_removed": 55,
+      "data_flops": 0.0,
+      "how_used": "In SFT, cap at 300,000 rows (2x complete rows in parent, 12.5% in tail); in code RL, 50,000 fixed RL problems via prepare_data --rl (excluding rl_exclude.json)."
+    },
+    {
+      "name": "gsm8k",
+      "kind": "sft",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7100,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "In each SFT branch, repeat complete 512-position parent rows eight times and the full built SFT training source 16 times in the tail."
+    },
+    {
+      "name": "mbpp",
+      "kind": "sft",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 446,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "In SFT, repeat complete 512-position parent rows 16 times and the built SFT source eight times in the tail; in code RL, used via the fixed prepare_data --rl stream (excluding rl_exclude.json)."
+    },
+    {
+      "name": "metamathqa",
+      "kind": "sft",
+      "spec": {
+        "registry": "metamathqa"
+      },
+      "train_docs": 233209,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "One pass over complete 512-position rows during each branch's SFT parent."
+    },
+    {
+      "name": "tinygsm",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 300000
+      },
+      "train_docs": 300000,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "In SFT, cap at 300,000 rows (2x complete rows in parent, 12.5% in tail); in code RL, 50,000 fixed RL problems via prepare_data --rl (excluding rl_exclude.json)."
+    }
+  ],
+  "data_flops": 0.0
+}

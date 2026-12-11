@@ -1,0 +1,19 @@
+=== 1. Mid-run strict 3e18 cap check across all saved code-RL checkpoints ===
+  soup-then-rl-code-r01 step= 200 | code_tokens= 9,731,647 | C_RL=14,860,506,313,041,944 | total=2,952,965,601,104,537,600 (98.432%) | <= 3e18: OK
+  soup-then-rl-code-r01 step= 400 | code_tokens=19,285,555 | C_RL=29,278,918,247,407,040 | total=2,967,384,013,038,902,784 (98.913%) | <= 3e18: OK
+  soup-then-rl-code-r01 step= 600 | code_tokens=28,799,710 | C_RL=43,565,738,620,027,776 | total=2,981,670,833,411,523,584 (99.389%) | <= 3e18: OK
+  soup-then-rl-code-r01 step= 800 | code_tokens=38,330,523 | C_RL=57,803,717,809,426,192 | total=2,995,908,812,600,922,112 (99.864%) | <= 3e18: OK
+  soup-then-rl-code-r01 step= 836 | code_tokens=40,034,524 | C_RL=60,355,255,321,255,912 | total=2,998,460,350,112,751,616 (99.949%) | <= 3e18: OK
+  soup-then-rl-code-r02 step= 200 | code_tokens= 9,612,184 | C_RL=14,731,952,107,690,520 | total=2,952,837,046,899,186,176 (98.428%) | <= 3e18: OK
+  soup-then-rl-code-r02 step= 400 | code_tokens=19,141,168 | C_RL=29,117,201,089,451,840 | total=2,967,222,295,880,947,712 (98.907%) | <= 3e18: OK
+  soup-then-rl-code-r02 step= 600 | code_tokens=28,603,839 | C_RL=43,300,404,091,626,112 | total=2,981,405,498,883,121,664 (99.380%) | <= 3e18: OK
+  soup-then-rl-code-r02 step= 800 | code_tokens=38,078,150 | C_RL=57,451,465,577,270,800 | total=2,995,556,560,368,766,464 (99.852%) | <= 3e18: OK
+  soup-then-rl-code-r02 step= 841 | code_tokens=40,014,516 | C_RL=60,340,073,734,642,040 | total=2,998,445,168,526,137,856 (99.948%) | <= 3e18: OK
+
+=== 2. Packaged policy strict ledger and SHA-256 verification ===
+  Packaged file: model_000841.pt (SHA-256: c3cdb4c96aeccbca428a4d4138083437442f7e071144f2f78b1a837a8b5b56bb)
+  C_pretrain:    2,830,116,177,932,451,840
+  C_SFT:         107,988,916,859,043,840 (4 stages: 457+25+457+25 = 964 updates)
+  C_RL:          60,340,073,734,642,040 (measured: rollout=10,953,893,319,883,640 + PG=49,386,180,414,758,400; 40,014,516 code tokens)
+  C_total:       2,998,445,168,526,137,856 (99.9482% of 3e18; headroom 1,554,831,473,862,144 FLOPs)
+  Strict <= 3e18 (no tolerance): OK
