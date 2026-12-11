@@ -1,0 +1,321 @@
+\documentclass[10pt,conference,compsocconf]{IEEEtran}
+\usepackage{booktabs,graphicx,amsmath}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\newcommand{\todo}[1]{\textbf{TODO:} #1}
+\title{Allocating a Fixed Training Budget Across Two Fine-Tuning Lineages}
+\author{CS-433 Project 2, Option A\\\todo{Insert team names and EPFL emails.}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We train a shared Transformer and split supervised fine-tuning (SFT)
+across two independent lineages under a strict $3\times10^{18}$ FLOP
+cap. The submitted uniform weight average scores 52.49\% on 638 public
+validation items at 2,999,941,072,080,076,800 FLOPs. Two SFT executions
+from the same frozen base reproduced the weights and predictions byte
+for byte. The selected checkpoint is one realization: six historical
+tail-50 soups averaged 46.19\%, while six tail-25 soups averaged 47.53\%.
+The tail-25 advantage was 1.34 percentage points (paired item 95\% CI
+$[-0.19,+2.86]$). Averaging often improved accuracy, but some soups
+failed to produce compilable Python.
+\end{abstract}
+
+\section{Evaluation and selection}
+The official solver produces one greedy response per problem with up to
+512 generated tokens. The score equally weights Arithmetic (200 items),
+GSM8K Easy (147), Python Math (200), and MBPP Easy (91). The course
+baseline scores 8.87\% at 35.2\% of the budget~\cite{course}, so our
+nearer comparisons share the base and solver. Model soups average
+fine-tuned weights into one inference model~\cite{soups}. Each
+ingredient's training counts toward the cap, so splitting changes the
+SFT allocation.
+
+We screened independent and same-parent averages and checked promising
+variants with paired item contrasts and new seeds. We selected the
+highest verified package among the evaluated candidates. The current
+tail-50 package scores 52.49\%, while the archived W52 realization on
+the same seeds scored 50.56\%. The two 52.49\% reruns represent one
+seed block. The six-soup means describe recipe variability in the
+historical execution path, and the higher observed recipe mean belongs
+to tail 25 (Table~\ref{tab:results})~\cite{package,panel,confirmation}.
+Checkpoint selection used public validation.
+
+\section{Training and compute}
+\textbf{W2 pretraining.} W2 is a randomly initialized 14-layer,
+width-896 Transformer with seven attention heads, full attention, and
+the fixed 32,768-token BPE tokenizer. The nominal mixture is 20\%
+FineWeb, 40\% FineMath-4+, and 40\% CodeParrot-clean. Four L40S ranks
+train 4,737 updates at context 1,024 and global batch 512
+(microbatch 32 per rank), with matrix LR 0.02 and warmdown 0.25.
+
+\textbf{Two stack512 parents.} Both start from W2 with fresh optimizers.
+Only complete conversations that fit within 512 positions enter the
+parent pool. Packed conversation boundaries block cross-row attention
+and smear, and reset rotary positions. With assistant-target masking,
+batch 192, microbatch 12, and initial LR fraction 0.8, each parent stops
+at 708 updates on a 1,110-update horizon scaled from 2,220/1,416.
+
+\textbf{Short tails and averaging.} Each tail uses a fresh optimizer,
+standard packing, 192 positions, batch 512, microbatch 32, and
+50 updates on a 150-update horizon. The initial LR fraction is 0.4,
+and embedding, unembedding, and matrix LRs are 0.3, 0.008, and 0.02.
+Parent/tail seeds are 52131/52133 and 52132/52134. We take the uniform
+mean of the two tail state dictionaries in FP64 and cast back to the
+original dtype. The ledger unions their stage IDs, charging shared W2
+once and all four SFT stages in full. Each SFT update costs
+112,021,697,986,560 FLOPs for 98,304 positions.
+
+\begin{table}[!t]
+\caption{Submitted compute. Shares use the strict cap $B$.}
+\label{tab:compute}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Stage & FLOPs & Share of $B$ \\
+\midrule
+$C_{\rm pretrain}$ & 2,830,116,177,932,451,840 & 94.3372\% \\
+Two SFT parents & 158,622,724,348,968,960 & 5.2874\% \\
+Two SFT tails & 11,202,169,798,656,000 & 0.3734\% \\
+$C_{\rm SFT}$ subtotal & 169,824,894,147,624,960 & 5.6608\% \\
+$C_{\rm RL}$ & 0 & 0\% \\
+\midrule
+$C_{\rm train}$ & 2,999,941,072,080,076,800 & 99.9980\% \\
+$C_{\rm data}$ (declared) & 0 & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:compute} uses the package card and exact stage
+receipts~\cite{package}. Headroom is 58,927,919,923,200 FLOPs.
+RL consumed zero math and zero code tokens.
+Through December 11 at 03:19 CET, Slurm recorded 958.77 allocated
+GPU-hours for \texttt{bche} under \texttt{cs-433}, including
+evaluation, failed jobs, and elapsed time on active jobs. Separately,
+the committed ledgers support an estimated $2.47\times10^{20}$ FLOPs of
+exploration after counting shared bases once and removing the
+submitted lineage ($2.50\times10^{20}$ FLOPs including it).
+This estimate covers evidenced training stages and completed panels
+with documented ledgers~\cite{accounting}.
+
+\begin{table*}[!t]
+\caption{Validation accuracies in percent and contrasts in percentage
+points. The selected package contributes one seed block. Recipe
+means use disjoint seeds within each panel.}
+\label{tab:results}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Panel & $n$ & Overall & SD (pp) & Arithmetic & GSM8K Easy & Python Math & MBPP Easy \\
+\midrule
+Selected tail-50 package & 1 & 52.49 & -- & 88.50 & 45.58 & 71.50 & 4.40 \\
+W2 tail-25 (W41b + three fresh) & 6 & 47.53 & 2.39 & 68.25 & 45.46 & 68.33 & 8.06 \\
+W2 tail-50 (W52 + W52b) & 6 & 46.19 & 3.24 & 66.75 & 42.29 & 68.75 & 6.96 \\
+Tail-25 minus tail-50 (pp) & & +1.34 & & +1.50 & +3.17 & $-0.42$ & +1.10 \\
+Paired item 95\% CI (pp) & & $[-0.19,+2.86]$ & & $[-1.58,+4.58]$ &
+$[-0.23,+6.58]$ & $[-3.42,+2.67]$ & $[-1.65,+4.03]$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Ablations}
+The paired item intervals use 20,000 resamples of shared validation IDs
+within each subset. They condition on the observed seed panels and frozen bases.
+Soup SD describes variability over seeds.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{interpolation.pdf}
+\caption{Equal weighting peaks on the tested interpolation grid in
+all three recipe means. The points are committed historical means.}
+\label{fig:interp}
+\end{figure}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{tail-length.pdf}
+\caption{Budget-matched W2 soups. Tail 25/50 use six soups each,
+tail 75 uses three, and tail 35/100/150 use two each. Each additional
+tail update replaces a parent update per lineage.}
+\label{fig:tail}
+\end{figure}
+
+\textbf{Single lineage and tail count.} A six-seed W2 stack512
+single-lineage panel averaged 42.80\%. The original W41b split2
+trio reached 47.76\% with shorter parents per lineage~\cite{w41b}.
+This comparison changes both allocation and averaging. Within the W41b
+pairs, the ingredients averaged 39.70\% and their midpoint improved by
+8.05 pp~\cite{interp}. A six-parent average improved by 5.28 pp over
+its ingredients (item CI $[+2.68,+7.91]$), at $3.799\times10^{18}$
+FLOPs (scouting only, not submittable)~\cite{w41b}. On the same W2
+parent, one to four tails scored
+42.80/43.38/43.27/42.70\%. Four vs.\ one changed by $-0.10$ pp
+(CI $[-1.23,+1.03]$). On s123 with a different parent horizon, the
+same-parent means were 45.03/46.65/46.88/47.22\%. Four vs.\ one gained
+2.19 pp (item CI $[+0.98,+3.39]$, seed CI $[-1.51,+5.90]$)~\cite{tails}.
+The largest per-soup gain from selecting another interpolation weight
+was 1.01 pp (CI $[-1.50,+3.47]$), consistent with retaining $w=0.5$
+(Fig.~\ref{fig:interp}).
+
+\textbf{Tail length.} Three fresh tail-25 soups averaged 47.30\%.
+Three fresh tail-50 soups averaged 44.13\%, down 4.12 pp
+(CI $[-6.19,-2.09]$) from the original tail-50 trio, largely on
+Arithmetic~\cite{confirmation,panel}. W2 tail 75 scored 44.76\%
+($-1.43$ pp vs.\ six-soup tail 50, CI $[-3.33,+0.44]$). At tail
+35/100/150 the screen means were 46.71/47.72/43.17\%
+(Fig.~\ref{fig:tail}). Tail 150 trailed the original three tail-50
+soups by 5.08 pp (CI $[-7.57,-2.63]$)~\cite{length}.
+In W57's same-parent \texttt{tails3} screen, the default tail
+(25 updates, 150-update horizon, initial LR fraction 0.4) had the
+highest observed mean at 48.01\%. The five alternatives scored
+46.02--47.54\%. The two-tail, 50-update variant trailed by 1.99 pp
+(paired item CI $[-3.62,-0.40]$ and paired seed CI
+$[-2.68,-1.30]$)~\cite{tailhp}.
+
+\textbf{Base and shared trunk.} Across six soups, s123 tail 25
+averaged 46.87\%, $-0.89$ pp vs.\ the original W2 trio
+(CI $[-3.10,+1.33]$). The s123 tail-50 panel scored 43.01\%,
+$-3.18$ pp vs.\ six W2 tail-50 soups (CI $[-5.26,-1.08]$)~\cite{transfer,panel}.
+Sharing the first 700 updates before branching changed tail-50 means
+by $+4.86$ pp on s123 (CI $[+2.78,+6.94]$) and $-2.04$ pp on W2
+(CI $[-4.24,+0.14]$), compared with each base's independent control.
+Neither controls nor trunk soups crossed the 55\% Python Math flag
+in that study~\cite{collapse}.
+
+\textbf{Other interventions.} On s123, Magicoder-low scored 42.20\%
+against 43.92\% for the matched control at tail 75 ($-1.72$ pp,
+CI $[-3.37,-0.10]$)~\cite{tails}. A heterogeneous Magicoder tail
+raised MBPP Easy by 3.30 pp (CI $[+1.10,+5.86]$), with $-1.50$ pp
+overall (CI $[-2.99,-0.01]$)~\cite{hetero}. Soft-QK improved pilot BPB
+(0.835549 vs.\ 0.838942), then missed its downstream gate on three
+SFT seeds. At tail 25 it scored 38.37\% vs.\ W2's 39.12\%
+($-0.75$ pp, CI $[-2.96,+1.44]$). At tail 75 the delta was
+$-0.11$ pp (CI $[-2.35,+2.12]$). On the three complete original seeds,
+\texttt{combo-all} (stack512-short, Magicoder, and higher GSM8K
+exposure) scored 37.24\% at tail 25, $-5.39$ pp relative to
+stack512-short (CI $[-7.79,-3.08]$). A failed late-seed job leaves
+the full six-seed contrast incomplete~\cite{other}.
+% Numbers regenerated read-only on Kuma from the W35 sft_report.py report
+% and W48 report.py collect entrypoints, using the documented setup scripts.
+
+\section{Failure analysis and data card}
+\textbf{Python Math.} A collapsed s123 split2 midpoint scored 21.00\%
+despite ingredients at 70.00\% and 61.50\%. It lost 69 of 97 items both
+ingredients passed, and 126/200 outputs had syntax or indentation errors.
+A W2 four-tail soup scored 30.00\% with 116 indentation failures.
+The audit inspects extracted programs. Within the s123 split2 family,
+weight distance did not separate the failed pair. A retrospective
+compile canary caught all 25 severe held-out collapses and flagged
+10 of 194 others. Its prospective catalog check had no positive cases.
+All six W2 tail-25 and all six W2 tail-50 soups cleared 55\%
+Python Math~\cite{collapse,confirmation,panel}.
+
+\textbf{Decontamination.} Standard preparation removed 10 FineMath,
+5 MBPP, and 1 TinyGSM documents. An independent audit scanned
+6,244,899 training documents across 11 sources, including the
+submission builds. It found zero residual normalized exact-question,
+13-gram problem-text, or MBPP function-plus-assert overlaps under
+its tests. Bare arithmetic expressions appeared for 109/200 items.
+Excluding those items moved the original W41b three-soup mean from
+47.76\% to 47.79\%. This sensitivity check covers that panel and the
+public suite~\cite{contamination}.
+
+\textbf{MBPP memorization.} The submitted soup passes 4/91 on MBPP
+Easy. In a separate 374-task catalog diagnostic it passes 257/349
+SFT-seen items (73.64\%) and 2/25 SFT-held-out items (8.00\%).
+The 69.25\% catalog aggregate is dominated by seen items, consistent
+with memorization. The soup cut truncation (33.0 to 23), syntax errors
+(15.5 to 7), and runtime errors (33.5 to 27) versus the ingredient
+average. Wrong logic and runtime errors explain 20/23 failures on
+the held-out catalog tasks~\cite{mbpp}.
+
+\begin{table}[!t]
+\caption{Packaged data card. Train counts precede the complete-row
+parent filter. Drops are validation overlaps.}
+\label{tab:data}
+\centering\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Source & Train docs & Drops & Usage \\
+\midrule
+FineWeb & 4,182,360 & 0 & BPE, 4 shards, 20\% \\
+FineMath-4+ & 1,044,790 & 10 & 10 shards, 40\% \\
+CodeParrot-clean & 381,692 & 0 & 8 shards, 40\% \\
+GSM8K & 7,100 & 0 & Parent $8\times$, tail $16\times$ \\
+MBPP & 446 & 5 & Parent $16\times$, tail $8\times$ \\
+TinyGSM & 300,000 & 1 & Parent $2\times$, tail 12.5\% \\
+MetaMathQA & 233,209 & 0 & Parent $1\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:data} summarizes the seven packaged sources and their
+usage. The standard pipeline builds, deduplicates, and decontaminates
+the catalog. TinyGSM is capped at 300,000 and the tail takes the first
+12.5\% of that build. The parent pool retains 7,100 GSM8K, 444 MBPP,
+298,023 TinyGSM, and 231,579 MetaMathQA complete rows before repetition.
+Source fingerprints and notes are in the package~\cite{package}.
+
+\section{Reproduction and open studies}
+Run from the repository root. The canonical runner builds the catalog
+and tokenizer, pretrains W2, trains both SFT lineages, and packages the
+averaged policy. Use the locked Python environment for evaluation.
+\begin{verbatim}
+export NPROC=4
+export NANOCHAT_BASE_DIR="$(mktemp -d)"
+bash runs/experiment.sh
+source .venv/bin/activate
+python -m scripts.evaluate \
+  --submission submission-split2-t50
+\end{verbatim}
+
+Two W59 reruns on separate L40S nodes matched both parent and tail
+weight files, the selected policy (SHA-256 prefix
+\texttt{76b6c0d54309}), and all saved predictions. Strict deterministic
+Torch algorithms, math SDPA, and fixed seeds govern SFT. The archived
+W52 path diverges at parent 1 update 2 despite matching the first
+33 packed input/target microbatches and LR progress. The numerical
+cause remains unresolved. The byte check covers SFT and export on
+frozen W2. A fresh four-rank pretraining replay is tracked
+separately~\cite{repro}.
+
+\textbf{Draft result slots.}
+\begin{itemize}
+\item \todo{W53--W55. Add RL-over-soup, dose/target, and cut-pretraining
+RL contrasts and ledgers.}
+\item \todo{W47. Add matched downstream architecture results.}
+\item \todo{W57b. Add the data-disjoint lineage comparison for split2-t50.}
+\item \todo{W60b. Add incremental MBPP intervention outcomes.}
+\end{itemize}
+
+\begin{thebibliography}{16}
+\raggedright
+\bibitem{course} EPFL CS-433, \emph{Build Your Own LLM}, Project 2
+handout and official baseline README, 2026.
+\bibitem{soups} M. Wortsman et al., \emph{Model soups: averaging weights of
+multiple fine-tuned models improves accuracy without increasing
+inference time}, ICML, 2022. \href{https://arxiv.org/abs/2203.05482}{arXiv:2203.05482}.
+\bibitem{package} Submission receipts and data card,
+\path{runs/submission-split2-t50/}.
+\bibitem{accounting} Slurm and committed-ledger compute audit,
+\path{runs/compute-accounting/RESULTS.md}.
+\bibitem{panel} W52b, \path{runs/weight-averaging/w52/w52b/RESULTS.md}.
+\bibitem{confirmation} W41b extension,
+\path{runs/weight-averaging/w41b/extension/RESULTS.md}.
+\bibitem{w41b} W41b, \path{runs/weight-averaging/w41b/RESULTS.md}.
+\bibitem{interp} Interpolation grid, \path{runs/soup-interp/RESULTS.md}.
+\bibitem{tails} W50/W50b, \path{runs/s123-push/RESULTS.md}.
+\bibitem{tailhp} W57, \path{runs/soup-tail-hparams/RESULTS.md}.
+\bibitem{length} Tail-length sweep, \path{runs/soup-tail-length/RESULTS.md}.
+\bibitem{transfer} W51, \path{runs/weight-averaging/w51/RESULTS.md}.
+\bibitem{collapse} Collapse and trunk audits, \path{runs/soup-collapse/}.
+\bibitem{hetero} Heterogeneous tails, \path{runs/soup-hetero/RESULTS.md}.
+\bibitem{other} W35 screen jobs 5259751/5259753 and W48 job 5252661,
+read-only study collectors documented in
+\path{runs/pretrain-architecture/RESULTS.md} and
+\path{runs/sft-combo-w48/RESULTS.md}.
+\bibitem{contamination} W58, \path{runs/decontamination/RESULTS.md}.
+\bibitem{mbpp} W60, \path{runs/mbpp-analysis/RESULTS.md}.
+\bibitem{repro} W59 determinism and pretraining replay,
+\path{runs/repro-split2-t50/}.
+\end{thebibliography}
+\end{document}
