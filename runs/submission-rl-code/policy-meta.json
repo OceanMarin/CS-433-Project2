@@ -1,0 +1,136 @@
+{
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 14,
+    "n_head": 7,
+    "n_kv_head": 7,
+    "n_embd": 896,
+    "window_pattern": "L"
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "5f1be83b063645f6b727eea89ee88c0c",
+        "stage": "base_train",
+        "flops": 2.830116177932452e+18,
+        "finished_at": "2026-12-07T23:10:23+00:00",
+        "run": "dummy",
+        "model_tag": "d14",
+        "step": 4737,
+        "tokens": 2483552256,
+        "mixture": {
+          "fineweb": 0.2,
+          "finemath_fullbudget": 0.4,
+          "codeparrot_fullbudget": 0.4
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath_fullbudget": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27",
+            "codeparrot_fullbudget": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71"
+          }
+        }
+      },
+      {
+        "uid": "cf3d32cb504444f094483d3e48baf78a",
+        "stage": "sft",
+        "flops": 5.119391597985792e+16,
+        "finished_at": "2026-12-10T18:50:12+00:00",
+        "run": "dummy",
+        "model_tag": "parent",
+        "step": 457,
+        "tokens": 44924928,
+        "mixture": "gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1",
+        "parent": "base:w2:4737",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98",
+            "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579"
+          }
+        }
+      },
+      {
+        "uid": "f76512eef6ba41fa942de2a6e27a0066",
+        "stage": "sft",
+        "flops": 2800542449664000.0,
+        "finished_at": "2026-12-10T18:51:36+00:00",
+        "run": "dummy",
+        "model_tag": "tail",
+        "step": 25,
+        "tokens": 2457600,
+        "mixture": "gsm8k:16,mbpp:8,tinygsm:0.125",
+        "parent": "sft:parent:457",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98"
+          }
+        }
+      },
+      {
+        "uid": "ffe43cfd5a6d4a0485506dad512edf30",
+        "stage": "sft",
+        "flops": 5.119391597985792e+16,
+        "finished_at": "2026-12-10T18:53:06+00:00",
+        "run": "dummy",
+        "model_tag": "parent",
+        "step": 457,
+        "tokens": 44924928,
+        "mixture": "gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1",
+        "parent": "base:w2:4737",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98",
+            "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579"
+          }
+        }
+      },
+      {
+        "uid": "9a05658e7d34471787abd79db911570e",
+        "stage": "sft",
+        "flops": 2800542449664000.0,
+        "finished_at": "2026-12-10T18:54:31+00:00",
+        "run": "dummy",
+        "model_tag": "tail",
+        "step": 25,
+        "tokens": 2457600,
+        "mixture": "gsm8k:16,mbpp:8,tinygsm:0.125",
+        "parent": "sft:parent:457",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98"
+          }
+        }
+      },
+      {
+        "uid": "78eabb829dd84d739e6ab6bb38c7749f",
+        "stage": "rl",
+        "flops": 6.034007373464204e+16,
+        "finished_at": "2026-12-11T08:19:02+00:00",
+        "run": "dummy",
+        "model_tag": "soup-then-rl-code-r02",
+        "step": 841,
+        "rollout_flops": 1.095389331988364e+16,
+        "math_tokens": 0.0,
+        "code_tokens": 40014516.0,
+        "data": {
+          "rl": {
+            "tinygsm": "063b14ebd41271d7864b6ee92792b0f76bc4bb74729040fb49559e7cb0309eac",
+            "mbpp": "8261ef1acc2f7790fd286425fe61614cc118791fea6c8a88fb424415e6da0f82"
+          }
+        },
+        "parent": "sft:no-rl-control-r02:0"
+      }
+    ],
+    "train_flops": 2.998445168526138e+18
+  }
+}

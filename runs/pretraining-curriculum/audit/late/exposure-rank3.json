@@ -1,0 +1,57 @@
+{
+  "arm": "late",
+  "rank": 3,
+  "world_size": 4,
+  "steps": 2457,
+  "device_batch": 32,
+  "sequence_length": 1024,
+  "microbatches_per_update": 4,
+  "microbatches": {
+    "fineweb": 5896,
+    "finemath": 3932
+  },
+  "target_positions": {
+    "fineweb": 193200128,
+    "finemath": 128843776
+  },
+  "phase_exposure": [
+    {
+      "updates": 1229,
+      "microbatches": {
+        "fineweb": 3932,
+        "finemath": 984
+      },
+      "target_positions": {
+        "fineweb": 128843776,
+        "finemath": 32243712
+      }
+    },
+    {
+      "updates": 1228,
+      "microbatches": {
+        "fineweb": 1964,
+        "finemath": 2948
+      },
+      "target_positions": {
+        "fineweb": 64356352,
+        "finemath": 96600064
+      }
+    }
+  ],
+  "source_state": {
+    "fineweb": {
+      "pq_idx": 8,
+      "rg_idx": 123,
+      "epoch": 1
+    },
+    "finemath": {
+      "pq_idx": 0,
+      "rg_idx": 183,
+      "epoch": 2
+    }
+  },
+  "packed_input_target_sha256": {
+    "fineweb": "90dc03ea70e4af1f373063f79154f6fe9e55446755aa2415d2c8dc647b0d3d91",
+    "finemath": "b13bd2b259c4393163ba374ac76219d7f490f0e50cfd36d96c8ba11b841b641a"
+  }
+}

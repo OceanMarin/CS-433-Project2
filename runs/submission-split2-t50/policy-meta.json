@@ -1,0 +1,137 @@
+{
+  "step": 0,
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 14,
+    "n_head": 7,
+    "n_kv_head": 7,
+    "n_embd": 896,
+    "window_pattern": "L"
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "5f1be83b063645f6b727eea89ee88c0c",
+        "stage": "base_train",
+        "flops": 2.830116177932452e+18,
+        "finished_at": "2026-12-07T23:10:23+00:00",
+        "run": "dummy",
+        "model_tag": "d14",
+        "step": 4737,
+        "tokens": 2483552256,
+        "mixture": {
+          "fineweb": 0.2,
+          "finemath_fullbudget": 0.4,
+          "codeparrot_fullbudget": 0.4
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath_fullbudget": "b28693092798b4045978ccf7f4df8547d141cbdd929361cbfce5c455ac55cf27",
+            "codeparrot_fullbudget": "2f2a7185e74a6ce13cc5cebdd5abf4fdda0fe7502454b05bae3795df364bbf71"
+          }
+        }
+      },
+      {
+        "uid": "0f3fc5e186de483ca604792b74b08238",
+        "stage": "sft",
+        "flops": 7.931136217448448e+16,
+        "finished_at": "2026-12-11T00:31:06+00:00",
+        "run": "dummy",
+        "model_tag": "split2-t50-parent-1-s52131",
+        "step": 708,
+        "tokens": 69599232,
+        "mixture": "gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1",
+        "parent": "base:w2:4737",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98",
+            "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579"
+          }
+        }
+      },
+      {
+        "uid": "5c99a8e1905c434c957b5cfa8f047320",
+        "stage": "sft",
+        "flops": 5601084899328000.0,
+        "finished_at": "2026-12-11T00:33:32+00:00",
+        "run": "dummy",
+        "model_tag": "split2-t50-tail-1-s52133",
+        "step": 50,
+        "tokens": 4915200,
+        "mixture": "gsm8k:16,mbpp:8,tinygsm:0.125",
+        "parent": "sft:split2-t50-parent-1-s52131:708",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98"
+          }
+        }
+      },
+      {
+        "uid": "c638936fd3464c5d862241e785936d1a",
+        "stage": "sft",
+        "flops": 7.931136217448448e+16,
+        "finished_at": "2026-12-11T00:52:49+00:00",
+        "run": "dummy",
+        "model_tag": "split2-t50-parent-2-s52132",
+        "step": 708,
+        "tokens": 69599232,
+        "mixture": "gsm8k:8,mbpp:16,tinygsm:2,metamathqa:1",
+        "parent": "base:w2:4737",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98",
+            "metamathqa": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579"
+          }
+        }
+      },
+      {
+        "uid": "866d0e11950448b787ba517f3ed2d8e6",
+        "stage": "sft",
+        "flops": 5601084899328000.0,
+        "finished_at": "2026-12-11T00:54:42+00:00",
+        "run": "dummy",
+        "model_tag": "split2-t50-tail-2-s52134",
+        "step": 50,
+        "tokens": 4915200,
+        "mixture": "gsm8k:16,mbpp:8,tinygsm:0.125",
+        "parent": "sft:split2-t50-parent-2-s52132:708",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm": "d9fe02320b57694573f7332666c095707f0cfd6512d6636bc3e64663d12ceb98"
+          }
+        }
+      }
+    ],
+    "train_flops": 2999941072080076800
+  },
+  "weight_average": {
+    "recipe": "split2",
+    "sha256": "76b6c0d543090114a824473a2f3e85a8810d88480299d53972486e324e1a1fd6",
+    "train_flops_exact": 2999941072080076800,
+    "ingredients": [
+      {
+        "path": "/scratch/bche/cs433-repro-split2-t50-05d4dc2/rerun-a/nanochat/chatsft_checkpoints/split2-t50-tail-1-s52133/model_000050.pt",
+        "sha256": "faaf3f37d38b68954074157054cfdf0ba3cf3832a3a6f8755b0cfeb98d6a3fc1",
+        "weight_numerator": 1,
+        "weight_denominator": 2
+      },
+      {
+        "path": "/scratch/bche/cs433-repro-split2-t50-05d4dc2/rerun-a/nanochat/chatsft_checkpoints/split2-t50-tail-2-s52134/model_000050.pt",
+        "sha256": "455b3b6926993aa6f462869e5126d084954748b5176f8a4fffa4f336dc1e086c",
+        "weight_numerator": 1,
+        "weight_denominator": 2
+      }
+    ]
+  }
+}

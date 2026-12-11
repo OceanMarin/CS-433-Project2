@@ -1,0 +1,1754 @@
+{
+  "scores": {
+    "front": {
+      "base": {
+        "summary": {
+          "subsets": {
+            "code/mbpp_easy": {
+              "n": 91,
+              "accuracy": 0.0
+            },
+            "code/python_math": {
+              "n": 200,
+              "accuracy": 0.0
+            },
+            "math/arithmetic": {
+              "n": 200,
+              "accuracy": 0.02
+            },
+            "math/gsm8k_easy": {
+              "n": 147,
+              "accuracy": 0.02040816326530612
+            }
+          },
+          "families": {
+            "code": 0.0,
+            "math": 0.02020408163265306
+          },
+          "final_score": 0.01010204081632653,
+          "num_problems": 638,
+          "inference_tokens_per_problem": {
+            "mean": 556.1598746081505,
+            "max": 802,
+            "allowance": 16384,
+            "over_allowance": 0
+          },
+          "inference_flops_per_problem": 128192878933.01567
+        },
+        "ledger": {
+          "stages": [
+            {
+              "data": {
+                "pretrain": {
+                  "finemath": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+                  "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+                }
+              },
+              "finished_at": "2026-12-07T17:50:26+00:00",
+              "flops": 9.968570500739236e+17,
+              "init_from": null,
+              "mixture": {
+                "finemath": 0.4,
+                "fineweb": 0.6
+              },
+              "model_tag": "d12",
+              "run": "dummy",
+              "stage": "base_train",
+              "step": 2457,
+              "tokens": 1288175616,
+              "uid": "1392dae3e5ff42fca3f8e4c69b38e4ce"
+            }
+          ],
+          "train_flops": 9.968570500739236e+17
+        }
+      },
+      "sft": {
+        "summary": {
+          "subsets": {
+            "code/mbpp_easy": {
+              "n": 91,
+              "accuracy": 0.02197802197802198
+            },
+            "code/python_math": {
+              "n": 200,
+              "accuracy": 0.36
+            },
+            "math/arithmetic": {
+              "n": 200,
+              "accuracy": 0.03
+            },
+            "math/gsm8k_easy": {
+              "n": 147,
+              "accuracy": 0.08163265306122448
+            }
+          },
+          "families": {
+            "code": 0.19098901098901097,
+            "math": 0.05581632653061224
+          },
+          "final_score": 0.12340266875981161,
+          "num_problems": 638,
+          "inference_tokens_per_problem": {
+            "mean": 173.6253918495298,
+            "max": 648,
+            "allowance": 16384,
+            "over_allowance": 0
+          },
+          "inference_flops_per_problem": 38939818300.51411
+        },
+        "ledger": {
+          "stages": [
+            {
+              "data": {
+                "pretrain": {
+                  "finemath": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+                  "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+                }
+              },
+              "finished_at": "2026-12-07T17:50:26+00:00",
+              "flops": 9.968570500739236e+17,
+              "init_from": null,
+              "mixture": {
+                "finemath": 0.4,
+                "fineweb": 0.6
+              },
+              "model_tag": "d12",
+              "run": "dummy",
+              "stage": "base_train",
+              "step": 2457,
+              "tokens": 1288175616,
+              "uid": "1392dae3e5ff42fca3f8e4c69b38e4ce"
+            },
+            {
+              "data": {
+                "sft": {
+                  "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+                  "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+                  "smoltalk": "68317451f44f37d45d52f12f55f98c65e91dac25763859561b9896b30c74a0bb",
+                  "tinygsm": "43de51a8a38ac33bfb14b5d566c893bc031a7ac620902ba3e3d7d7c81ec7f29a"
+                }
+              },
+              "finished_at": "2026-12-07T17:54:50+00:00",
+              "flops": 5.964102008989286e+16,
+              "mixture": "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+              "model_tag": "d12",
+              "parent": "base:d12:None",
+              "run": "dummy",
+              "stage": "sft",
+              "step": 147,
+              "tokens": 77070336,
+              "uid": "c2cff24005b94ce48884610deb137e4f"
+            }
+          ],
+          "train_flops": 1.0564980701638164e+18
+        }
+      }
+    },
+    "late": {
+      "base": {
+        "summary": {
+          "subsets": {
+            "code/mbpp_easy": {
+              "n": 91,
+              "accuracy": 0.0
+            },
+            "code/python_math": {
+              "n": 200,
+              "accuracy": 0.0
+            },
+            "math/arithmetic": {
+              "n": 200,
+              "accuracy": 0.03
+            },
+            "math/gsm8k_easy": {
+              "n": 147,
+              "accuracy": 0.027210884353741496
+            }
+          },
+          "families": {
+            "code": 0.0,
+            "math": 0.02860544217687075
+          },
+          "final_score": 0.014302721088435374,
+          "num_problems": 638,
+          "inference_tokens_per_problem": {
+            "mean": 554.0,
+            "max": 802,
+            "allowance": 16384,
+            "over_allowance": 0
+          },
+          "inference_flops_per_problem": 127687700777.22884
+        },
+        "ledger": {
+          "stages": [
+            {
+              "data": {
+                "pretrain": {
+                  "finemath": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+                  "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+                }
+              },
+              "finished_at": "2026-12-07T17:52:49+00:00",
+              "flops": 9.968570500739236e+17,
+              "init_from": null,
+              "mixture": {
+                "finemath": 0.4,
+                "fineweb": 0.6
+              },
+              "model_tag": "d12",
+              "run": "dummy",
+              "stage": "base_train",
+              "step": 2457,
+              "tokens": 1288175616,
+              "uid": "9468b0b95e254e55b11c98f4b91c5631"
+            }
+          ],
+          "train_flops": 9.968570500739236e+17
+        }
+      },
+      "sft": {
+        "summary": {
+          "subsets": {
+            "code/mbpp_easy": {
+              "n": 91,
+              "accuracy": 0.03296703296703297
+            },
+            "code/python_math": {
+              "n": 200,
+              "accuracy": 0.28
+            },
+            "math/arithmetic": {
+              "n": 200,
+              "accuracy": 0.045
+            },
+            "math/gsm8k_easy": {
+              "n": 147,
+              "accuracy": 0.08163265306122448
+            }
+          },
+          "families": {
+            "code": 0.1564835164835165,
+            "math": 0.06331632653061224
+          },
+          "final_score": 0.10989992150706437,
+          "num_problems": 638,
+          "inference_tokens_per_problem": {
+            "mean": 186.79310344827587,
+            "max": 624,
+            "allowance": 16384,
+            "over_allowance": 0
+          },
+          "inference_flops_per_problem": 41942547637.918495
+        },
+        "ledger": {
+          "stages": [
+            {
+              "data": {
+                "pretrain": {
+                  "finemath": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+                  "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+                }
+              },
+              "finished_at": "2026-12-07T17:52:49+00:00",
+              "flops": 9.968570500739236e+17,
+              "init_from": null,
+              "mixture": {
+                "finemath": 0.4,
+                "fineweb": 0.6
+              },
+              "model_tag": "d12",
+              "run": "dummy",
+              "stage": "base_train",
+              "step": 2457,
+              "tokens": 1288175616,
+              "uid": "9468b0b95e254e55b11c98f4b91c5631"
+            },
+            {
+              "data": {
+                "sft": {
+                  "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+                  "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+                  "smoltalk": "68317451f44f37d45d52f12f55f98c65e91dac25763859561b9896b30c74a0bb",
+                  "tinygsm": "43de51a8a38ac33bfb14b5d566c893bc031a7ac620902ba3e3d7d7c81ec7f29a"
+                }
+              },
+              "finished_at": "2026-12-07T17:56:14+00:00",
+              "flops": 5.964102008989286e+16,
+              "mixture": "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+              "model_tag": "d12",
+              "parent": "base:d12:None",
+              "run": "dummy",
+              "stage": "sft",
+              "step": 147,
+              "tokens": 77070336,
+              "uid": "3289d41f98cc4838817b59d6b65bcd2c"
+            }
+          ],
+          "train_flops": 1.0564980701638164e+18
+        }
+      }
+    },
+    "mixed": {
+      "base": {
+        "summary": {
+          "subsets": {
+            "code/mbpp_easy": {
+              "n": 91,
+              "accuracy": 0.0
+            },
+            "code/python_math": {
+              "n": 200,
+              "accuracy": 0.0
+            },
+            "math/arithmetic": {
+              "n": 200,
+              "accuracy": 0.01
+            },
+            "math/gsm8k_easy": {
+              "n": 147,
+              "accuracy": 0.027210884353741496
+            }
+          },
+          "families": {
+            "code": 0.0,
+            "math": 0.018605442176870747
+          },
+          "final_score": 0.009302721088435374,
+          "num_problems": 638,
+          "inference_tokens_per_problem": {
+            "mean": 556.1598746081505,
+            "max": 802,
+            "allowance": 16384,
+            "over_allowance": 0
+          },
+          "inference_flops_per_problem": 128192878933.01567
+        },
+        "ledger": {
+          "stages": [
+            {
+              "data": {
+                "pretrain": {
+                  "finemath": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+                  "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+                }
+              },
+              "finished_at": "2026-12-07T10:48:22+00:00",
+              "flops": 9.968570500739236e+17,
+              "init_from": null,
+              "mixture": {
+                "finemath": 0.4,
+                "fineweb": 0.6
+              },
+              "model_tag": "d12",
+              "run": "dummy",
+              "stage": "base_train",
+              "step": 2457,
+              "tokens": 1288175616,
+              "uid": "947d4d93893444bfbbfed33cba9bdae9"
+            }
+          ],
+          "train_flops": 9.968570500739236e+17
+        }
+      },
+      "sft": {
+        "summary": {
+          "subsets": {
+            "code/mbpp_easy": {
+              "n": 91,
+              "accuracy": 0.01098901098901099
+            },
+            "code/python_math": {
+              "n": 200,
+              "accuracy": 0.35
+            },
+            "math/arithmetic": {
+              "n": 200,
+              "accuracy": 0.045
+            },
+            "math/gsm8k_easy": {
+              "n": 147,
+              "accuracy": 0.047619047619047616
+            }
+          },
+          "families": {
+            "code": 0.1804945054945055,
+            "math": 0.04630952380952381
+          },
+          "final_score": 0.11340201465201465,
+          "num_problems": 638,
+          "inference_tokens_per_problem": {
+            "mean": 187.3244514106583,
+            "max": 586,
+            "allowance": 16384,
+            "over_allowance": 0
+          },
+          "inference_flops_per_problem": 42086049736.250786
+        },
+        "ledger": {
+          "stages": [
+            {
+              "data": {
+                "pretrain": {
+                  "finemath": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+                  "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+                }
+              },
+              "finished_at": "2026-12-07T10:48:22+00:00",
+              "flops": 9.968570500739236e+17,
+              "init_from": null,
+              "mixture": {
+                "finemath": 0.4,
+                "fineweb": 0.6
+              },
+              "model_tag": "d12",
+              "run": "dummy",
+              "stage": "base_train",
+              "step": 2457,
+              "tokens": 1288175616,
+              "uid": "947d4d93893444bfbbfed33cba9bdae9"
+            },
+            {
+              "data": {
+                "sft": {
+                  "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+                  "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+                  "smoltalk": "68317451f44f37d45d52f12f55f98c65e91dac25763859561b9896b30c74a0bb",
+                  "tinygsm": "43de51a8a38ac33bfb14b5d566c893bc031a7ac620902ba3e3d7d7c81ec7f29a"
+                }
+              },
+              "finished_at": "2026-12-07T10:52:39+00:00",
+              "flops": 5.964102008989286e+16,
+              "mixture": "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+              "model_tag": "d12",
+              "parent": "base:d12:None",
+              "run": "dummy",
+              "stage": "sft",
+              "step": 147,
+              "tokens": 77070336,
+              "uid": "b39ea458958145e689327634641ca636"
+            }
+          ],
+          "train_flops": 1.0564980701638164e+18
+        }
+      }
+    },
+    "best": {
+      "base": {
+        "summary": {
+          "subsets": {
+            "code/mbpp_easy": {
+              "n": 91,
+              "accuracy": 0.0
+            },
+            "code/python_math": {
+              "n": 200,
+              "accuracy": 0.0
+            },
+            "math/arithmetic": {
+              "n": 200,
+              "accuracy": 0.03
+            },
+            "math/gsm8k_easy": {
+              "n": 147,
+              "accuracy": 0.013605442176870748
+            }
+          },
+          "families": {
+            "code": 0.0,
+            "math": 0.021802721088435374
+          },
+          "final_score": 0.010901360544217687,
+          "num_problems": 638,
+          "inference_tokens_per_problem": {
+            "mean": 556.1598746081505,
+            "max": 802,
+            "allowance": 16384,
+            "over_allowance": 0
+          },
+          "inference_flops_per_problem": 128192878933.01567
+        },
+        "ledger": {
+          "stages": [
+            {
+              "data": {
+                "pretrain": {
+                  "codeparrot": "22f719bf4f29a0a958f22345d932714720bfa545559d970f3c5ac4220df5fa3d",
+                  "finemath": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+                  "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+                }
+              },
+              "finished_at": "2026-12-07T11:36:39+00:00",
+              "flops": 9.968570500739236e+17,
+              "init_from": null,
+              "mixture": {
+                "codeparrot": 0.4,
+                "finemath": 0.4,
+                "fineweb": 0.2
+              },
+              "model_tag": "d12",
+              "run": "dummy",
+              "stage": "base_train",
+              "step": 2457,
+              "tokens": 1288175616,
+              "uid": "cd243ecc59f64488804f18485711b5d7"
+            }
+          ],
+          "train_flops": 9.968570500739236e+17
+        }
+      },
+      "sft": {
+        "summary": {
+          "subsets": {
+            "code/mbpp_easy": {
+              "n": 91,
+              "accuracy": 0.02197802197802198
+            },
+            "code/python_math": {
+              "n": 200,
+              "accuracy": 0.345
+            },
+            "math/arithmetic": {
+              "n": 200,
+              "accuracy": 0.04
+            },
+            "math/gsm8k_easy": {
+              "n": 147,
+              "accuracy": 0.061224489795918366
+            }
+          },
+          "families": {
+            "code": 0.18348901098901096,
+            "math": 0.05061224489795918
+          },
+          "final_score": 0.11705062794348507,
+          "num_problems": 638,
+          "inference_tokens_per_problem": {
+            "mean": 166.57366771159874,
+            "max": 665,
+            "allowance": 16384,
+            "over_allowance": 0
+          },
+          "inference_flops_per_problem": 37342175646.545456
+        },
+        "ledger": {
+          "stages": [
+            {
+              "data": {
+                "pretrain": {
+                  "codeparrot": "22f719bf4f29a0a958f22345d932714720bfa545559d970f3c5ac4220df5fa3d",
+                  "finemath": "2cd302154afc1b83ad264cef2eab58b323314c8a9f0c9dc3f139d2a213fbd0f1",
+                  "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98"
+                }
+              },
+              "finished_at": "2026-12-07T11:36:39+00:00",
+              "flops": 9.968570500739236e+17,
+              "init_from": null,
+              "mixture": {
+                "codeparrot": 0.4,
+                "finemath": 0.4,
+                "fineweb": 0.2
+              },
+              "model_tag": "d12",
+              "run": "dummy",
+              "stage": "base_train",
+              "step": 2457,
+              "tokens": 1288175616,
+              "uid": "cd243ecc59f64488804f18485711b5d7"
+            },
+            {
+              "data": {
+                "sft": {
+                  "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+                  "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+                  "smoltalk": "68317451f44f37d45d52f12f55f98c65e91dac25763859561b9896b30c74a0bb",
+                  "tinygsm": "43de51a8a38ac33bfb14b5d566c893bc031a7ac620902ba3e3d7d7c81ec7f29a"
+                }
+              },
+              "finished_at": "2026-12-07T11:40:01+00:00",
+              "flops": 5.964102008989286e+16,
+              "mixture": "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1",
+              "model_tag": "d12",
+              "parent": "base:d12:None",
+              "run": "dummy",
+              "stage": "sft",
+              "step": 147,
+              "tokens": 77070336,
+              "uid": "c12fd467421245608a60e6f39441e244"
+            }
+          ],
+          "train_flops": 1.0564980701638164e+18
+        }
+      }
+    }
+  },
+  "fineweb_bpb": {
+    "front": {
+      "fineweb_heldout_bpb": 1.038429347410095,
+      "training_mixture_heldout_bpb": 0.9911053409080879,
+      "fingerprint": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+      "model": "base:d12:2457",
+      "step": 2457,
+      "world_size": 4,
+      "device_batch_size": 32,
+      "seq_len": 1024,
+      "eval_steps": 80,
+      "eval_token_positions": 10485760,
+      "nats_by_global_batch": [
+        430520.78125,
+        436598.625,
+        426161.78125,
+        428606.6875,
+        434807.1875,
+        424353.90625,
+        429142.125,
+        429162.625,
+        431475.34375,
+        418623.03125,
+        426705.78125,
+        432658.65625,
+        429814.78125,
+        424445.1875,
+        437245.0625,
+        427482.03125,
+        435283.65625,
+        416655.65625,
+        425314.5625,
+        422701.84375,
+        426785.375,
+        427529.625,
+        418274.0625,
+        420672.375,
+        428088.4375,
+        432679.59375,
+        423977.25,
+        414551.625,
+        420520.78125,
+        422354.75,
+        433014.125,
+        428431.5625,
+        427721.53125,
+        424094.875,
+        429262.28125,
+        436630.875,
+        424426.4375,
+        427022.46875,
+        419634.21875,
+        425273.9375,
+        428150.9375,
+        423355.5,
+        428613.53125,
+        420452.75,
+        424657.53125,
+        431770.125,
+        415615.03125,
+        421856.3125,
+        419321.25,
+        427679.9375,
+        435347.75,
+        426386.34375,
+        422764.46875,
+        425746.1875,
+        423368.21875,
+        438625.625,
+        415759.375,
+        420132.71875,
+        424571.71875,
+        432318.8125,
+        429559.71875,
+        407005.625,
+        428624.40625,
+        416174.1875,
+        418807.21875,
+        414544.46875,
+        435179.4375,
+        431209.375,
+        447346.4375,
+        438444.0625,
+        425860.375,
+        430060.125,
+        423672.9375,
+        421971.53125,
+        436136.5,
+        420085.1875,
+        421989.75,
+        403947.375,
+        434246.40625,
+        415660.4375
+      ],
+      "bytes_by_global_batch": [
+        612456,
+        596370,
+        596262,
+        591912,
+        602039,
+        590191,
+        592332,
+        592467,
+        594040,
+        593545,
+        582116,
+        593979,
+        592910,
+        581005,
+        591607,
+        602812,
+        594561,
+        590740,
+        596138,
+        589294,
+        583498,
+        593205,
+        592703,
+        599556,
+        593845,
+        583593,
+        592580,
+        595699,
+        597660,
+        586333,
+        587572,
+        586027,
+        592026,
+        591741,
+        590110,
+        590531,
+        587802,
+        594335,
+        594377,
+        596148,
+        591911,
+        585228,
+        593607,
+        595115,
+        594237,
+        588017,
+        585269,
+        590979,
+        589475,
+        590664,
+        592282,
+        584488,
+        598391,
+        595557,
+        596788,
+        589865,
+        576270,
+        589635,
+        591246,
+        601518,
+        596830,
+        593356,
+        587052,
+        592810,
+        588366,
+        592943,
+        603444,
+        596660,
+        593687,
+        578413,
+        601439,
+        590302,
+        587439,
+        590607,
+        595670,
+        581325,
+        589655,
+        588964,
+        588864,
+        590982
+      ],
+      "ordered_token_digests_by_rank": [
+        "005980348c3508131303fb63f690a3c2055726ad6f7c7fd26009530c9613579a",
+        "d1ba1f579acab3581d328b6d7398ef7a92eb4bb90566998cbb4515dd73ba3a0e",
+        "01f118fde8c43d8537f7509b3da71e8d93815be9dbb7c29028e6e872bd88c970",
+        "fddf09b187aab7e59ef4b572d902a941d9936aacf5ba4fb713732bdfb07f40d1"
+      ]
+    },
+    "late": {
+      "fineweb_heldout_bpb": 1.0494681262457821,
+      "training_mixture_heldout_bpb": 0.9945544672180516,
+      "fingerprint": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+      "model": "base:d12:2457",
+      "step": 2457,
+      "world_size": 4,
+      "device_batch_size": 32,
+      "seq_len": 1024,
+      "eval_steps": 80,
+      "eval_token_positions": 10485760,
+      "nats_by_global_batch": [
+        435322.5625,
+        440642.40625,
+        429843.78125,
+        432939.75,
+        439100.375,
+        428707.0,
+        434111.71875,
+        434568.75,
+        436429.09375,
+        423483.625,
+        431753.59375,
+        436836.125,
+        435009.375,
+        429114.25,
+        441611.40625,
+        432462.84375,
+        441112.25,
+        421771.84375,
+        429294.15625,
+        426844.53125,
+        431566.4375,
+        431695.8125,
+        422404.5,
+        424934.46875,
+        432769.6875,
+        436890.375,
+        428648.5625,
+        418149.125,
+        425169.875,
+        427083.0,
+        437746.125,
+        433112.90625,
+        431550.0,
+        428373.46875,
+        433892.34375,
+        441486.375,
+        429245.75,
+        430851.96875,
+        423730.5625,
+        429665.5,
+        432251.90625,
+        427060.3125,
+        432039.6875,
+        424393.0625,
+        428854.8125,
+        435613.53125,
+        419619.0,
+        425956.8125,
+        423656.40625,
+        432554.875,
+        438941.5625,
+        431342.875,
+        427445.0,
+        429891.75,
+        428040.90625,
+        442808.0625,
+        420409.15625,
+        424136.625,
+        428951.71875,
+        437242.375,
+        434538.5,
+        411856.875,
+        432954.375,
+        420861.34375,
+        424116.5,
+        419311.75,
+        440130.84375,
+        435957.53125,
+        452186.625,
+        442424.9375,
+        429928.46875,
+        435225.21875,
+        428144.125,
+        427109.8125,
+        441640.90625,
+        425329.75,
+        426755.375,
+        408824.53125,
+        439215.9375,
+        420415.34375
+      ],
+      "bytes_by_global_batch": [
+        612456,
+        596370,
+        596262,
+        591912,
+        602039,
+        590191,
+        592332,
+        592467,
+        594040,
+        593545,
+        582116,
+        593979,
+        592910,
+        581005,
+        591607,
+        602812,
+        594561,
+        590740,
+        596138,
+        589294,
+        583498,
+        593205,
+        592703,
+        599556,
+        593845,
+        583593,
+        592580,
+        595699,
+        597660,
+        586333,
+        587572,
+        586027,
+        592026,
+        591741,
+        590110,
+        590531,
+        587802,
+        594335,
+        594377,
+        596148,
+        591911,
+        585228,
+        593607,
+        595115,
+        594237,
+        588017,
+        585269,
+        590979,
+        589475,
+        590664,
+        592282,
+        584488,
+        598391,
+        595557,
+        596788,
+        589865,
+        576270,
+        589635,
+        591246,
+        601518,
+        596830,
+        593356,
+        587052,
+        592810,
+        588366,
+        592943,
+        603444,
+        596660,
+        593687,
+        578413,
+        601439,
+        590302,
+        587439,
+        590607,
+        595670,
+        581325,
+        589655,
+        588964,
+        588864,
+        590982
+      ],
+      "ordered_token_digests_by_rank": [
+        "005980348c3508131303fb63f690a3c2055726ad6f7c7fd26009530c9613579a",
+        "d1ba1f579acab3581d328b6d7398ef7a92eb4bb90566998cbb4515dd73ba3a0e",
+        "01f118fde8c43d8537f7509b3da71e8d93815be9dbb7c29028e6e872bd88c970",
+        "fddf09b187aab7e59ef4b572d902a941d9936aacf5ba4fb713732bdfb07f40d1"
+      ]
+    },
+    "mixed": {
+      "fineweb_heldout_bpb": 1.0295840372926366,
+      "training_mixture_heldout_bpb": 0.9827340583658595,
+      "fingerprint": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+      "model": "base:d12:2457",
+      "step": 2457,
+      "world_size": 4,
+      "device_batch_size": 32,
+      "seq_len": 1024,
+      "eval_steps": 80,
+      "eval_token_positions": 10485760
+    },
+    "best": {
+      "bytes_by_global_batch": [
+        612456,
+        596370,
+        596262,
+        591912,
+        602039,
+        590191,
+        592332,
+        592467,
+        594040,
+        593545,
+        582116,
+        593979,
+        592910,
+        581005,
+        591607,
+        602812,
+        594561,
+        590740,
+        596138,
+        589294,
+        583498,
+        593205,
+        592703,
+        599556,
+        593845,
+        583593,
+        592580,
+        595699,
+        597660,
+        586333,
+        587572,
+        586027,
+        592026,
+        591741,
+        590110,
+        590531,
+        587802,
+        594335,
+        594377,
+        596148,
+        591911,
+        585228,
+        593607,
+        595115,
+        594237,
+        588017,
+        585269,
+        590979,
+        589475,
+        590664,
+        592282,
+        584488,
+        598391,
+        595557,
+        596788,
+        589865,
+        576270,
+        589635,
+        591246,
+        601518,
+        596830,
+        593356,
+        587052,
+        592810,
+        588366,
+        592943,
+        603444,
+        596660,
+        593687,
+        578413,
+        601439,
+        590302,
+        587439,
+        590607,
+        595670,
+        581325,
+        589655,
+        588964,
+        588864,
+        590982
+      ],
+      "device_batch_size": 32,
+      "eval_token_positions": 10485760,
+      "fineweb_fingerprint": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+      "fineweb_heldout_bpb": 1.0840428693357147,
+      "model": "base:d12:2457",
+      "nats_by_global_batch": [
+        448532.1875,
+        454701.3125,
+        444737.0625,
+        447675.6875,
+        451887.4375,
+        443528.25,
+        447630.9375,
+        450122.78125,
+        451618.1875,
+        436413.8125,
+        445742.28125,
+        451648.75,
+        449164.6875,
+        442933.4375,
+        457086.0625,
+        446028.3125,
+        454868.9375,
+        435384.78125,
+        444058.59375,
+        441418.6875,
+        446479.5625,
+        446583.28125,
+        437373.375,
+        440918.375,
+        447853.9375,
+        451224.25,
+        442276.0625,
+        432292.9375,
+        439374.0625,
+        442063.125,
+        452517.0,
+        448009.0,
+        446254.125,
+        442551.8125,
+        448275.96875,
+        455208.4375,
+        442762.375,
+        444846.84375,
+        437932.40625,
+        445104.84375,
+        445887.0,
+        440255.0,
+        447211.625,
+        438514.0,
+        443238.5625,
+        449669.75,
+        431166.59375,
+        439582.75,
+        436771.25,
+        447348.1875,
+        453510.125,
+        444802.1875,
+        440708.5625,
+        443724.09375,
+        443549.9375,
+        458527.46875,
+        432892.4375,
+        438928.8125,
+        443826.75,
+        451129.25,
+        448888.3125,
+        424701.65625,
+        447403.46875,
+        434806.875,
+        438029.4375,
+        433259.03125,
+        453844.625,
+        450716.375,
+        465783.125,
+        456764.59375,
+        443251.5625,
+        448888.6875,
+        441304.625,
+        442626.8125,
+        456300.1875,
+        439003.1875,
+        440866.1875,
+        423123.53125,
+        452479.46875,
+        434587.4375
+      ],
+      "ordered_token_digests_by_rank": [
+        "005980348c3508131303fb63f690a3c2055726ad6f7c7fd26009530c9613579a",
+        "d1ba1f579acab3581d328b6d7398ef7a92eb4bb90566998cbb4515dd73ba3a0e",
+        "01f118fde8c43d8537f7509b3da71e8d93815be9dbb7c29028e6e872bd88c970",
+        "fddf09b187aab7e59ef4b572d902a941d9936aacf5ba4fb713732bdfb07f40d1"
+      ],
+      "seq_len": 1024,
+      "step": 2457,
+      "world_size": 4
+    }
+  },
+  "official_score_differences": {
+    "front - late": {
+      "base": {
+        "delta": -0.004200680272108843,
+        "ci95": [
+          -0.013154761904761903,
+          0.004651360544217687
+        ]
+      },
+      "sft": {
+        "delta": 0.013502747252747253,
+        "ci95": [
+          -0.014463697017268443,
+          0.04135269492412349
+        ]
+      }
+    },
+    "front - mixed": {
+      "base": {
+        "delta": 0.0007993197278911566,
+        "ci95": [
+          -0.008052721088435374,
+          0.009651360544217688
+        ]
+      },
+      "sft": {
+        "delta": 0.010000654107796967,
+        "ci95": [
+          -0.01829931972789116,
+          0.03850405546834118
+        ]
+      }
+    },
+    "late - mixed": {
+      "base": {
+        "delta": 0.005,
+        "ci95": [
+          -0.006003401360544218,
+          0.01645408163265306
+        ]
+      },
+      "sft": {
+        "delta": -0.0035020931449502874,
+        "ci95": [
+          -0.03081478937728938,
+          0.02399964024071158
+        ]
+      }
+    },
+    "front - best": {
+      "base": {
+        "delta": -0.0007993197278911566,
+        "ci95": [
+          -0.009651360544217688,
+          0.008052721088435374
+        ]
+      },
+      "sft": {
+        "delta": 0.0063520408163265304,
+        "ci95": [
+          -0.021599293563579276,
+          0.03444794937205651
+        ]
+      }
+    },
+    "late - best": {
+      "base": {
+        "delta": 0.003401360544217687,
+        "ci95": [
+          -0.00760204081632653,
+          0.014753401360544219
+        ]
+      },
+      "sft": {
+        "delta": -0.007150706436420723,
+        "ci95": [
+          -0.03595959249084249,
+          0.022137967687074798
+        ]
+      }
+    }
+  },
+  "front_minus_late_fineweb_bpb": {
+    "delta": -0.011038778835687277,
+    "ci95": [
+      -0.011435035380598632,
+      -0.010619359761874208
+    ]
+  },
+  "exposure": {
+    "target_positions": {
+      "front": {
+        "fineweb": 772800512,
+        "finemath": 515375104
+      },
+      "late": {
+        "fineweb": 772800512,
+        "finemath": 515375104
+      }
+    },
+    "rank_source_target_deltas": [
+      {
+        "rank": 0,
+        "source": "fineweb",
+        "front_minus_late": 0
+      },
+      {
+        "rank": 0,
+        "source": "finemath",
+        "front_minus_late": 0
+      },
+      {
+        "rank": 1,
+        "source": "fineweb",
+        "front_minus_late": 0
+      },
+      {
+        "rank": 1,
+        "source": "finemath",
+        "front_minus_late": 0
+      },
+      {
+        "rank": 2,
+        "source": "fineweb",
+        "front_minus_late": 0
+      },
+      {
+        "rank": 2,
+        "source": "finemath",
+        "front_minus_late": 0
+      },
+      {
+        "rank": 3,
+        "source": "fineweb",
+        "front_minus_late": 0
+      },
+      {
+        "rank": 3,
+        "source": "finemath",
+        "front_minus_late": 0
+      }
+    ],
+    "mismatched_rank_source_digests": [],
+    "exact_packed_stream_match": true,
+    "audits": {
+      "front": [
+        {
+          "arm": "front",
+          "rank": 0,
+          "world_size": 4,
+          "steps": 2457,
+          "device_batch": 32,
+          "sequence_length": 1024,
+          "microbatches_per_update": 4,
+          "microbatches": {
+            "fineweb": 5896,
+            "finemath": 3932
+          },
+          "target_positions": {
+            "fineweb": 193200128,
+            "finemath": 128843776
+          },
+          "phase_exposure": [
+            {
+              "updates": 1228,
+              "microbatches": {
+                "fineweb": 1964,
+                "finemath": 2948
+              },
+              "target_positions": {
+                "fineweb": 64356352,
+                "finemath": 96600064
+              }
+            },
+            {
+              "updates": 1229,
+              "microbatches": {
+                "fineweb": 3932,
+                "finemath": 984
+              },
+              "target_positions": {
+                "fineweb": 128843776,
+                "finemath": 32243712
+              }
+            }
+          ],
+          "source_state": {
+            "fineweb": {
+              "pq_idx": 8,
+              "rg_idx": 92,
+              "epoch": 1
+            },
+            "finemath": {
+              "pq_idx": 0,
+              "rg_idx": 172,
+              "epoch": 2
+            }
+          },
+          "packed_input_target_sha256": {
+            "fineweb": "23a443eace5fd3b5863a17e8c5ad8fa9892d658893c101544c6663ea0e1a750e",
+            "finemath": "7b627480bc141ec09e5cb740e3cc3dc16db365de56d9895a47e45aec703fcac1"
+          }
+        },
+        {
+          "arm": "front",
+          "rank": 1,
+          "world_size": 4,
+          "steps": 2457,
+          "device_batch": 32,
+          "sequence_length": 1024,
+          "microbatches_per_update": 4,
+          "microbatches": {
+            "fineweb": 5896,
+            "finemath": 3932
+          },
+          "target_positions": {
+            "fineweb": 193200128,
+            "finemath": 128843776
+          },
+          "phase_exposure": [
+            {
+              "updates": 1228,
+              "microbatches": {
+                "fineweb": 1964,
+                "finemath": 2948
+              },
+              "target_positions": {
+                "fineweb": 64356352,
+                "finemath": 96600064
+              }
+            },
+            {
+              "updates": 1229,
+              "microbatches": {
+                "fineweb": 3932,
+                "finemath": 984
+              },
+              "target_positions": {
+                "fineweb": 128843776,
+                "finemath": 32243712
+              }
+            }
+          ],
+          "source_state": {
+            "fineweb": {
+              "pq_idx": 8,
+              "rg_idx": 97,
+              "epoch": 1
+            },
+            "finemath": {
+              "pq_idx": 0,
+              "rg_idx": 173,
+              "epoch": 2
+            }
+          },
+          "packed_input_target_sha256": {
+            "fineweb": "14846984e7233d8497964ee1816a4012062d808ffe871cf77b4bfd31ed7d4480",
+            "finemath": "fe06be2d86eb52325abca5b19747d725f70dafafc035bf4deace746b14b8868e"
+          }
+        },
+        {
+          "arm": "front",
+          "rank": 2,
+          "world_size": 4,
+          "steps": 2457,
+          "device_batch": 32,
+          "sequence_length": 1024,
+          "microbatches_per_update": 4,
+          "microbatches": {
+            "fineweb": 5896,
+            "finemath": 3932
+          },
+          "target_positions": {
+            "fineweb": 193200128,
+            "finemath": 128843776
+          },
+          "phase_exposure": [
+            {
+              "updates": 1228,
+              "microbatches": {
+                "fineweb": 1964,
+                "finemath": 2948
+              },
+              "target_positions": {
+                "fineweb": 64356352,
+                "finemath": 96600064
+              }
+            },
+            {
+              "updates": 1229,
+              "microbatches": {
+                "fineweb": 3932,
+                "finemath": 984
+              },
+              "target_positions": {
+                "fineweb": 128843776,
+                "finemath": 32243712
+              }
+            }
+          ],
+          "source_state": {
+            "fineweb": {
+              "pq_idx": 8,
+              "rg_idx": 98,
+              "epoch": 1
+            },
+            "finemath": {
+              "pq_idx": 0,
+              "rg_idx": 174,
+              "epoch": 2
+            }
+          },
+          "packed_input_target_sha256": {
+            "fineweb": "c07d4469c9c11ccb25ecb2586886a1665dd898a9f79524444f10e14a2254462e",
+            "finemath": "26317b34726d6fa03b0049a1ba9f38dadcaf55384dc8826fc6755a6fcb0740c2"
+          }
+        },
+        {
+          "arm": "front",
+          "rank": 3,
+          "world_size": 4,
+          "steps": 2457,
+          "device_batch": 32,
+          "sequence_length": 1024,
+          "microbatches_per_update": 4,
+          "microbatches": {
+            "fineweb": 5896,
+            "finemath": 3932
+          },
+          "target_positions": {
+            "fineweb": 193200128,
+            "finemath": 128843776
+          },
+          "phase_exposure": [
+            {
+              "updates": 1228,
+              "microbatches": {
+                "fineweb": 1964,
+                "finemath": 2948
+              },
+              "target_positions": {
+                "fineweb": 64356352,
+                "finemath": 96600064
+              }
+            },
+            {
+              "updates": 1229,
+              "microbatches": {
+                "fineweb": 3932,
+                "finemath": 984
+              },
+              "target_positions": {
+                "fineweb": 128843776,
+                "finemath": 32243712
+              }
+            }
+          ],
+          "source_state": {
+            "fineweb": {
+              "pq_idx": 8,
+              "rg_idx": 123,
+              "epoch": 1
+            },
+            "finemath": {
+              "pq_idx": 0,
+              "rg_idx": 183,
+              "epoch": 2
+            }
+          },
+          "packed_input_target_sha256": {
+            "fineweb": "90dc03ea70e4af1f373063f79154f6fe9e55446755aa2415d2c8dc647b0d3d91",
+            "finemath": "b13bd2b259c4393163ba374ac76219d7f490f0e50cfd36d96c8ba11b841b641a"
+          }
+        }
+      ],
+      "late": [
+        {
+          "arm": "late",
+          "rank": 0,
+          "world_size": 4,
+          "steps": 2457,
+          "device_batch": 32,
+          "sequence_length": 1024,
+          "microbatches_per_update": 4,
+          "microbatches": {
+            "fineweb": 5896,
+            "finemath": 3932
+          },
+          "target_positions": {
+            "fineweb": 193200128,
+            "finemath": 128843776
+          },
+          "phase_exposure": [
+            {
+              "updates": 1229,
+              "microbatches": {
+                "fineweb": 3932,
+                "finemath": 984
+              },
+              "target_positions": {
+                "fineweb": 128843776,
+                "finemath": 32243712
+              }
+            },
+            {
+              "updates": 1228,
+              "microbatches": {
+                "fineweb": 1964,
+                "finemath": 2948
+              },
+              "target_positions": {
+                "fineweb": 64356352,
+                "finemath": 96600064
+              }
+            }
+          ],
+          "source_state": {
+            "fineweb": {
+              "pq_idx": 8,
+              "rg_idx": 92,
+              "epoch": 1
+            },
+            "finemath": {
+              "pq_idx": 0,
+              "rg_idx": 172,
+              "epoch": 2
+            }
+          },
+          "packed_input_target_sha256": {
+            "fineweb": "23a443eace5fd3b5863a17e8c5ad8fa9892d658893c101544c6663ea0e1a750e",
+            "finemath": "7b627480bc141ec09e5cb740e3cc3dc16db365de56d9895a47e45aec703fcac1"
+          }
+        },
+        {
+          "arm": "late",
+          "rank": 1,
+          "world_size": 4,
+          "steps": 2457,
+          "device_batch": 32,
+          "sequence_length": 1024,
+          "microbatches_per_update": 4,
+          "microbatches": {
+            "fineweb": 5896,
+            "finemath": 3932
+          },
+          "target_positions": {
+            "fineweb": 193200128,
+            "finemath": 128843776
+          },
+          "phase_exposure": [
+            {
+              "updates": 1229,
+              "microbatches": {
+                "fineweb": 3932,
+                "finemath": 984
+              },
+              "target_positions": {
+                "fineweb": 128843776,
+                "finemath": 32243712
+              }
+            },
+            {
+              "updates": 1228,
+              "microbatches": {
+                "fineweb": 1964,
+                "finemath": 2948
+              },
+              "target_positions": {
+                "fineweb": 64356352,
+                "finemath": 96600064
+              }
+            }
+          ],
+          "source_state": {
+            "fineweb": {
+              "pq_idx": 8,
+              "rg_idx": 97,
+              "epoch": 1
+            },
+            "finemath": {
+              "pq_idx": 0,
+              "rg_idx": 173,
+              "epoch": 2
+            }
+          },
+          "packed_input_target_sha256": {
+            "fineweb": "14846984e7233d8497964ee1816a4012062d808ffe871cf77b4bfd31ed7d4480",
+            "finemath": "fe06be2d86eb52325abca5b19747d725f70dafafc035bf4deace746b14b8868e"
+          }
+        },
+        {
+          "arm": "late",
+          "rank": 2,
+          "world_size": 4,
+          "steps": 2457,
+          "device_batch": 32,
+          "sequence_length": 1024,
+          "microbatches_per_update": 4,
+          "microbatches": {
+            "fineweb": 5896,
+            "finemath": 3932
+          },
+          "target_positions": {
+            "fineweb": 193200128,
+            "finemath": 128843776
+          },
+          "phase_exposure": [
+            {
+              "updates": 1229,
+              "microbatches": {
+                "fineweb": 3932,
+                "finemath": 984
+              },
+              "target_positions": {
+                "fineweb": 128843776,
+                "finemath": 32243712
+              }
+            },
+            {
+              "updates": 1228,
+              "microbatches": {
+                "fineweb": 1964,
+                "finemath": 2948
+              },
+              "target_positions": {
+                "fineweb": 64356352,
+                "finemath": 96600064
+              }
+            }
+          ],
+          "source_state": {
+            "fineweb": {
+              "pq_idx": 8,
+              "rg_idx": 98,
+              "epoch": 1
+            },
+            "finemath": {
+              "pq_idx": 0,
+              "rg_idx": 174,
+              "epoch": 2
+            }
+          },
+          "packed_input_target_sha256": {
+            "fineweb": "c07d4469c9c11ccb25ecb2586886a1665dd898a9f79524444f10e14a2254462e",
+            "finemath": "26317b34726d6fa03b0049a1ba9f38dadcaf55384dc8826fc6755a6fcb0740c2"
+          }
+        },
+        {
+          "arm": "late",
+          "rank": 3,
+          "world_size": 4,
+          "steps": 2457,
+          "device_batch": 32,
+          "sequence_length": 1024,
+          "microbatches_per_update": 4,
+          "microbatches": {
+            "fineweb": 5896,
+            "finemath": 3932
+          },
+          "target_positions": {
+            "fineweb": 193200128,
+            "finemath": 128843776
+          },
+          "phase_exposure": [
+            {
+              "updates": 1229,
+              "microbatches": {
+                "fineweb": 3932,
+                "finemath": 984
+              },
+              "target_positions": {
+                "fineweb": 128843776,
+                "finemath": 32243712
+              }
+            },
+            {
+              "updates": 1228,
+              "microbatches": {
+                "fineweb": 1964,
+                "finemath": 2948
+              },
+              "target_positions": {
+                "fineweb": 64356352,
+                "finemath": 96600064
+              }
+            }
+          ],
+          "source_state": {
+            "fineweb": {
+              "pq_idx": 8,
+              "rg_idx": 123,
+              "epoch": 1
+            },
+            "finemath": {
+              "pq_idx": 0,
+              "rg_idx": 183,
+              "epoch": 2
+            }
+          },
+          "packed_input_target_sha256": {
+            "fineweb": "90dc03ea70e4af1f373063f79154f6fe9e55446755aa2415d2c8dc647b0d3d91",
+            "finemath": "b13bd2b259c4393163ba374ac76219d7f490f0e50cfd36d96c8ba11b841b641a"
+          }
+        }
+      ]
+    }
+  },
+  "bootstrap": {
+    "draws": 20000,
+    "seed": 42,
+    "fineweb_block_batches": 8
+  }
+}
