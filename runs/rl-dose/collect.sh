@@ -3,7 +3,7 @@ set -euo pipefail
 source "$(dirname "$0")/setup.sh"
 
 ids=()
-for stage in stage0 stage1 stage2 stage3; do
+for stage in stage0 stage1 stage1r stage2 stage3; do
     if [[ -s $root/$stage.job-id ]]; then
         ids+=("$(cat "$root/$stage.job-id")")
     fi

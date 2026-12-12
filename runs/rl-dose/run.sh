@@ -39,8 +39,8 @@ run_rl_arm() {
     check_gpu "$out"
     export NANOCHAT_BASE_DIR=$out/nanochat
     mkdir -p "$NANOCHAT_BASE_DIR/chatsft_checkpoints/tail25"
-    ln -sT "$root/nanochat/tokenizer" "$NANOCHAT_BASE_DIR/tokenizer"
-    ln -sT "$root/nanochat/data" "$NANOCHAT_BASE_DIR/data"
+    ln -sfn "$root/nanochat/tokenizer" "$NANOCHAT_BASE_DIR/tokenizer"
+    ln -sfn "$root/nanochat/data" "$NANOCHAT_BASE_DIR/data"
     ln -sf "$tail_dir/nanochat/chatsft_checkpoints/tail25/model_000025.pt" "$NANOCHAT_BASE_DIR/chatsft_checkpoints/tail25/model_000025.pt"
     ln -sf "$tail_dir/nanochat/chatsft_checkpoints/tail25/meta_000025.json" "$NANOCHAT_BASE_DIR/chatsft_checkpoints/tail25/meta_000025.json"
 
@@ -80,8 +80,8 @@ case "$stage" in
         check_gpu "$out"
         export NANOCHAT_BASE_DIR=$out/nanochat
         mkdir -p "$NANOCHAT_BASE_DIR/chatsft_checkpoints"
-        ln -sT "$root/nanochat/tokenizer" "$NANOCHAT_BASE_DIR/tokenizer"
-        ln -sT "$root/nanochat/data" "$NANOCHAT_BASE_DIR/data"
+        ln -sfn "$root/nanochat/tokenizer" "$NANOCHAT_BASE_DIR/tokenizer"
+        ln -sfn "$root/nanochat/data" "$NANOCHAT_BASE_DIR/data"
         if [[ $base == w2 ]]; then
             parent_src=$w38_orig/runs/w2-stack512-s$seed/nanochat/chatsft_checkpoints/parent
         else

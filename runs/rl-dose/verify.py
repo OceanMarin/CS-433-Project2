@@ -85,7 +85,7 @@ def check_evaluation(json_path, pred_path, expected_flops):
     report = read_json(json_path)
     assert report["config"] == OFFICIAL_CONFIG, json_path
     assert report["suite"] == "data/val", json_path
-    assert int(report["budget"]["train_flops"]) == int(expected_flops), (json_path, report["budget"]["train_flops"], expected_flops)
+    assert int(report["budget"]["total_flops"]) == int(expected_flops), (json_path, report["budget"]["total_flops"], expected_flops)
     rows = [json.loads(line) for line in Path(pred_path).read_text(encoding="utf-8").splitlines() if line]
     assert len(rows) == sum(SUBSETS.values()), pred_path
     seen = {}
