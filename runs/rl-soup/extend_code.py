@@ -103,5 +103,8 @@ if __name__ == "__main__":
             study.run_ctrl(root, ext_plan, int(args[0]))
         elif action == "rl":
             study.run_rl(root, ext_plan, int(args[0]))
+        elif action == "rl-final-only":
+            from collect_all import run_rl_final_only
+            run_rl_final_only(root, ext_plan, int(args[0]))
         else:
             raise ValueError(action)

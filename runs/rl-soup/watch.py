@@ -95,45 +95,23 @@ def watch(session, interval):
             errors = 0
             now = datetime.datetime.now().isoformat(timespec="seconds")
             print(f"[{now}] {len(done)} score receipts, {len(states)} Slurm states. Jobs: {jobs}", flush=True)
-            failures = {f"{job} {state} ({code})" for job, (state, code) in states.items() if state in FAILED}
+            r05_job = jobs.get("ext-rl-r05.job-id")
+            failures = {f"{job} {state} ({code})" for job, (state, code) in states.items()
+                        if state in FAILED and (not r05_job or job.startswith(r05_job))}
             dep_fail = {f"{job} {st} ({reason})" for job, (st, reason) in queue.items()
-                        if "DependencyNeverSatisfied" in reason}
+                        if "DependencyNeverSatisfied" in reason and (not r05_job or job.startswith(r05_job))}
             all_failures = failures | dep_fail
             events = []
             if all_failures - sent:
                 events.append("Slurm failure: " + ", ".join(sorted(all_failures - sent)) + ".")
-            pkg_job = jobs.get("pkg/eval.job-id")
-            pkg_complete = pkg_job is not None and states.get(pkg_job) == ("COMPLETED", "0:0")
-            pkg_event = f"pkg {pkg_job}"
-            if pkg_complete and pkg_event not in sent:
-                events.append(f"Packaged submission evaluation {pkg_job} COMPLETED.")
-            gate_job = jobs.get("gate.job-id")
-            gate_complete = gate_job is not None and states.get(gate_job) == ("COMPLETED", "0:0")
-            gate_event = f"gate {gate_job}"
-            if gate_complete and gate_event not in sent:
-                labels = ", ".join(sorted(eligible or set())) or "none"
-                events.append(f"Gate {gate_job} completed. Eligible third replicates: {labels}.")
-            ext_done = extended <= done
-            ext_event = "ext-complete"
-            if ext_done and ext_event not in sent:
-                events.append("All 4 extension replicates (r04-r07) are complete.")
-            expected = set(screened) | extended
-            if eligible:
-                expected.add("no-rl-control-r03")
-                expected.update(eligible)
-            complete = gate_complete and eligible is not None and expected <= done
+            expected = set(screened) | extended | {"no-rl-control-r03", "soup-then-rl-code-r03", "soup-then-rl-mix-r03", "rl-then-soup-r03"}
+            complete = expected <= done
             if complete:
-                events.append("All required W53 evaluations and publication receipts are complete.")
+                events.append("All required W53 evaluations and publication receipts (including r05) are complete.")
             if events:
                 try:
                     wake(session, "W53 watcher update. " + " ".join(events) + f" Scratch root {ROOT}.")
                     sent.update(all_failures)
-                    if pkg_complete:
-                        sent.add(pkg_event)
-                    if gate_complete:
-                        sent.add(gate_event)
-                    if ext_done:
-                        sent.add(ext_event)
                 except Exception as exc:
                     print(f"[{now}] wake failed: {exc}", flush=True)
             if complete:

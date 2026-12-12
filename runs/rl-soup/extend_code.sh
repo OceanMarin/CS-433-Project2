@@ -49,5 +49,26 @@ case ${1:?Pass prepare, run, or submit} in
         submit_ext ext-rl "${rl_opts[@]}" --array=0-3%6 --wrap="bash $runner/extend_code.sh run rl" \
             --dependency="afterok:$(cat "$root/ext-ctrl.job-id")"
         ;;
+    rerun-r05)
+        sed -i 's/\r$//' "$runner/extend_code.py" "$runner/extend_code.sh" "$runner/collect_all.py"
+        sha256sum --quiet -c "$root/inputs.sha256"
+        test -f "$root/results/no-rl-control-r05.done"
+        rm -rf "$root/runs/soup-then-rl-code-r05" "$root/results/soup-then-rl-code-r05"*
+        sha256sum "$runner/extend_code.py" "$runner/extend_code.sh" "$runner/collect_all.py" \
+            "$root/extend-plan.json" "$root/source.sha256" > "$root/extend.sha256"
+        sha256sum --quiet -c "$root/extend.sha256"
+        bash -n "$runner/extend_code.sh"
+        if [[ -f "$root/ext-rl.job-id" ]]; then
+            mv "$root/ext-rl.job-id" "$root/ext-rl.job-id.superseded-r05"
+        fi
+        rl_6h_opts=(-A cs-433 --qos=academic -p l40s --gres=gpu:1 -c8 --mem=40G --time=06:00:00)
+        sbatch --test-only "${rl_6h_opts[@]}" --array=1 --wrap="bash $runner/extend_code.sh run rl-final-only"
+        job=$(sbatch --parsable -A cs-433 --qos=academic -p l40s -N1 -n1 --job-name="w53-ext-rl-r05" \
+            --output="$root/logs/ext-rl-r05-%A_%a.out" --error="$root/logs/ext-rl-r05-%A_%a.err" \
+            "${rl_6h_opts[@]}" --array=1 --wrap="bash $runner/extend_code.sh run rl-final-only")
+        job=${job%%;*}
+        printf '%s\n' "$job" > "$root/ext-rl-r05.job-id"
+        printf 'ext-rl-r05 %s\n' "$job"
+        ;;
     *) exit 2 ;;
 esac
