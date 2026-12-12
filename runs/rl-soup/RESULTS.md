@@ -1,12 +1,12 @@
 # W53 RL on top of the split2 soup
 
-**Verdict (r05 rerun pending).** **`soup-then-rl-code`** (40M/39M code-only RL on top of the shortened `split2` soup) is the clear winner across all tested placements and mixtures:
-- **Extension panel so far (`r01, r02, r04, r06, r07`, `n = 5`; `r05` pending `5284382`):** **51.38%** overall (SD **1.59 pp**) vs matched `no-rl-control` **44.55%** (**+6.83 pp**, paired item 95% CI **[+5.30, +8.35]**) and vs W41b `split2` **47.76%** (**+3.63 pp**, paired item 95% CI **[+1.57, +5.72]**).
-- **All 6 completed `soup-then-rl-code` replicates (`r01, r02, r03, r04, r06, r07`, `n = 6`):** **51.10%** overall (SD **1.58 pp**) vs matched `no-rl-control` **44.09%** (**+7.01 pp**, paired item 95% CI **[+5.55, +8.47]**) and vs W41b `split2` **47.76%** (**+3.34 pp**, paired item 95% CI **[+1.29, +5.40]**).
-- **Packaged submission (`soup-then-rl-code-r02`, `53.10%`):** Verified via `scripts.evaluate --submission` (job `5279073`) at **53.10%** (`OK, within budget`, **2,998,445,168,526,137,856** FLOPs measured, `scripts.check_flops` passed). Evidence in [../submission-rl-code/README.md](../submission-rl-code/README.md).
+**Verdict.** **`soup-then-rl-code`** (40M/39M code-only RL on top of the shortened `split2` soup) is the clear winner across all tested placements and mixtures, beating both the matched no-RL shortened soup and the full-SFT W41b `split2` baseline (`47.76%`):
+- **Six-soup extension panel (`r01, r02, r04, r05, r06, r07`, `n = 6`):** **51.72%** overall (SD **1.65 pp**) vs matched `no-rl-control` **45.01%** (SD **3.31 pp**, paired Δ **+6.71 pp**, item 95% CI **[+5.32, +8.09]**) and vs W41b `split2` **47.76%** (**+3.97 pp**, item 95% CI **[+1.99, +5.95]**).
+- **All 7 completed `soup-then-rl-code` replicates (`r01`–`r07`, incl. gated `r03`, `n = 7`):** **51.43%** overall (SD **1.69 pp**) vs matched `no-rl-control` **44.55%** (SD **3.26 pp**, paired Δ **+6.88 pp**, item 95% CI **[+5.54, +8.21]**) and vs W41b `split2` **47.76%** (**+3.67 pp**, item 95% CI **[+1.70, +5.65]**).
+- **Packaged submission (`soup-then-rl-code-r02`, `53.10%`):** Verified via `scripts.evaluate --submission` (job `5279073`) at **53.10%** (`OK, within budget`, **2,998,445,168,526,137,856** FLOPs measured, `scripts.check_flops` passed). Note `r05` (`53.42%`) landed later during the extension rerun. Evidence in [../submission-rl-code/README.md](../submission-rl-code/README.md).
 - **Other arms (`r01`–`r03`):** `no-rl-control` (`n = 7`) **44.55% ± 3.26 pp** (`-3.20 pp` vs W41b); `soup-then-rl-math` (`n = 2`, screened out) **44.37% ± 5.10 pp** (`+0.60 pp` vs control, `-3.39 pp` vs W41b); `soup-then-rl-mix` (`n = 3`) **44.96% ± 3.10 pp** (`+1.85 pp` vs control, `-2.79 pp` vs W41b); `rl-then-soup` (`n = 3`) **45.81% ± 2.95 pp** (`+2.69 pp` vs control, `-1.95 pp` vs W41b).
-- **Mechanism:** Code-only RL on the soup lifts Arithmetic calculator invocation from **69.1%** (`967/1,400`, `no-rl-control`) to **92.1%** (`1,105/1,200`) and doubles negative-result subtraction accuracy (**26.8% → 52.1%**), lifting Arithmetic accuracy from **66.67% → 84.00%** (`+17.33 pp`), while also improving GSM8K Easy (`+6.01 pp`), Python Math (`+2.50 pp`), and MBPP Easy (`+2.20 pp`) over the matched shortened soup.
-- **Mid-run strict `3e18` cap check:** Every saved checkpoint across all 6 completed `soup-then-rl-code` runs (`steps 200, 400, 600, 800, final`; 30 checkpoints total) remained strictly `<= 3e18`.
+- **Mechanism:** Code-only RL on the soup lifts Arithmetic calculator invocation from **69.1%** (`967/1,400`, `no-rl-control`) to **92.6%** (`1,297/1,400`) and doubles negative-result subtraction accuracy (**26.8% → 54.8%**), lifting Arithmetic accuracy from **67.71% → 84.86%** (`+17.14 pp` across `n = 7`), while also improving GSM8K Easy (`+5.73 pp`), Python Math (`+3.07 pp`), and MBPP Easy (`+1.57 pp`) over the matched shortened soup.
+- **Mid-run strict `3e18` cap check:** Every saved checkpoint across all 7 completed `soup-then-rl-code` runs (`steps 200, 400, 600, 800, final`; 35 checkpoints total) remained strictly `<= 3e18`.
 
 ## Design and RL budget (`scripts.plan_budget`)
 
@@ -45,7 +45,7 @@
 | soup-then-rl-code | 3 | mid (~20M) | 49.24% | 81.50% | 42.18% | 64.50% | 8.79% | — | — | 2,967,638,115,890,333,696 | — |
 | soup-then-rl-code | 4 | final | 49.30% | 73.50% | 44.90% | 70.00% | 8.79% | 0 | 39,044,624 | 2,997,062,212,072,134,656 | 1,509,993,214 |
 | soup-then-rl-code | 4 | mid (~20M) | 49.67% | 76.00% | 44.90% | 69.00% | 8.79% | — | — | 2,967,428,341,395,064,320 | — |
-| soup-then-rl-code | 5 | final | Pending (`5284382`, 6h rerun) | — | — | — | — | — | — | — | — |
+| soup-then-rl-code | 5 | final | 53.42% | 90.00% | 42.18% | 76.00% | 5.49% | 0 | 39,023,892 | 2,997,082,016,706,603,008 | 1,511,302,920 |
 | soup-then-rl-code | 6 | final | 51.15% | 89.00% | 44.90% | 63.00% | 7.69% | 0 | 39,008,303 | 2,996,935,470,074,127,872 | 1,508,150,080 |
 | soup-then-rl-code | 6 | mid (~20M) | 50.10% | 89.00% | 41.50% | 60.00% | 9.89% | — | — | 2,967,603,801,523,055,104 | — |
 | soup-then-rl-code | 7 | final | 50.54% | 76.50% | 48.98% | 69.00% | 7.69% | 0 | 39,016,493 | 2,997,037,692,344,970,752 | 1,510,453,478 |
@@ -71,12 +71,12 @@ Paired item 95% intervals use 20,000 stratified bootstrap resamples with equal s
 |---|---|---|---:|---:|---:|---:|---|---:|---:|---|
 | `no-rl-control` | 1–7 (`n=7`) | Overall | 44.55% | 3.26 | — | — | — | 47.76% | -3.20 | [-5.08, -1.31] |
 | `soup-then-rl-math` | 1,2 (`n=2`) | Overall | 44.37% | 5.10 | 43.77% | +0.60 | [-1.50, +2.75] | 47.76% | -3.39 | [-5.84, -0.90] |
-| `soup-then-rl-code` (ext panel so far) | 1,2,4,6,7 (`n=5`) | Overall | **51.38%** | 1.59 | 44.55% | **+6.83** | [+5.30, +8.35] | 47.76% | **+3.63** | [+1.57, +5.72] |
-| `soup-then-rl-code` (all completed) | 1,2,3,4,6,7 (`n=6`) | Overall | **51.10%** | 1.58 | 44.09% | **+7.01** | [+5.55, +8.47] | 47.76% | **+3.34** | [+1.29, +5.40] |
-| `soup-then-rl-code` (all completed) | 1,2,3,4,6,7 (`n=6`) | Arithmetic | 84.00% | 8.20 | 66.67% | +17.33 | [+14.67, +20.08] | 69.83% | +14.17 | [+10.33, +18.08] |
-| `soup-then-rl-code` (all completed) | 1,2,3,4,6,7 (`n=6`) | GSM8K Easy | 44.67% | 2.81 | 38.66% | +6.01 | [+2.72, +9.41] | 43.76% | +0.91 | [-3.85, +5.67] |
-| `soup-then-rl-code` (all completed) | 1,2,3,4,6,7 (`n=6`) | Python Math | 67.67% | 2.94 | 65.17% | +2.50 | [-0.50, +5.58] | 69.00% | -1.33 | [-5.75, +3.00] |
-| `soup-then-rl-code` (all completed) | 1,2,3,4,6,7 (`n=6`) | MBPP Easy | 8.06% | 2.92 | 5.86% | +2.20 | [-0.18, +4.76] | 8.42% | -0.37 | [-3.66, +2.93] |
+| `soup-then-rl-code` (6-soup ext panel) | 1,2,4,5,6,7 (`n=6`) | Overall | **51.72%** | 1.65 | 45.01% | **+6.71** | [+5.32, +8.09] | 47.76% | **+3.97** | [+1.99, +5.95] |
+| `soup-then-rl-code` (all 7 reps) | 1–7 (`n=7`) | Overall | **51.43%** | 1.69 | 44.55% | **+6.88** | [+5.54, +8.21] | 47.76% | **+3.67** | [+1.70, +5.65] |
+| `soup-then-rl-code` (all 7 reps) | 1–7 (`n=7`) | Arithmetic | 84.86% | 7.82 | 67.71% | +17.14 | [+14.57, +19.79] | 69.83% | +15.02 | [+11.26, +18.86] |
+| `soup-then-rl-code` (all 7 reps) | 1–7 (`n=7`) | GSM8K Easy | 44.31% | 2.73 | 38.58% | +5.73 | [+2.72, +8.75] | 43.76% | +0.55 | [-4.08, +5.12] |
+| `soup-then-rl-code` (all 7 reps) | 1–7 (`n=7`) | Python Math | 68.86% | 4.14 | 65.79% | +3.07 | [+0.43, +5.79] | 69.00% | -0.14 | [-4.29, +4.02] |
+| `soup-then-rl-code` (all 7 reps) | 1–7 (`n=7`) | MBPP Easy | 7.69% | 2.84 | 6.12% | +1.57 | [-0.78, +4.08] | 8.42% | -0.73 | [-3.92, +2.35] |
 | `soup-then-rl-mix` | 1–3 (`n=3`) | Overall | 44.96% | 3.10 | 43.11% | +1.85 | [-0.08, +3.81] | 47.76% | -2.79 | [-5.22, -0.40] |
 | `rl-then-soup` | 1–3 (`n=3`) | Overall | 45.81% | 2.95 | 43.11% | +2.69 | [+1.12, +4.28] | 47.76% | -1.95 | [-4.17, +0.27] |
 
@@ -86,17 +86,18 @@ Paired item 95% intervals use 20,000 stratified bootstrap resamples with equal s
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `no-rl-control` | 7 | 67.71% | 967/1,400 (69.1%) | 1,115 | 1,115 | 91.4% | 14.8% | 81/168 | 26.8% |
 | `soup-then-rl-math` | 2 | 68.00% | 289/400 (72.2%) | 322 | 322 | 87.2% | 18.0% | 31/48 | 16.7% |
-| `soup-then-rl-code` | 6 | 84.00% | 1,105/1,200 (92.1%) | 1,282 | 1,282 | 89.0% | 25.3% | 120/144 | 52.1% |
+| `soup-then-rl-code` | 7 | 84.86% | 1,297/1,400 (92.6%) | 1,546 | 1,546 | 89.4% | 28.2% | 143/168 | 54.8% |
 | `soup-then-rl-mix` | 3 | 65.50% | 404/600 (67.3%) | 449 | 449 | 87.1% | 20.9% | 41/72 | 15.3% |
 | `rl-then-soup` | 3 | 71.67% | 427/600 (71.2%) | 455 | 455 | 91.8% | 22.0% | 43/72 | 30.6% |
 
 ## Mid-run `3e18` cap audit (`soup-then-rl-code`)
 
-All 30 saved checkpoints across `r01, r02, r03, r04, r06, r07` (`steps 200, 400, 600, 800, final`) stayed strictly `<= 3e18`:
+All 35 saved checkpoints across `r01`–`r07` (`steps 200, 400, 600, 800, final`) stayed strictly `<= 3e18`:
 - `r01`: `98.432% → 98.913% → 99.389% → 99.864% → 99.949%` (`2,998,460,350,112,751,616`)
 - `r02`: `98.428% → 98.907% → 99.380% → 99.852% → 99.948%` (`2,998,445,168,526,137,856`)
 - `r03`: `98.438% → 98.921% → 99.401% → 99.877% → 99.955%` (`2,998,653,647,804,123,648`)
 - `r04`: `98.434% → 98.914% → 99.390% → 99.866% → 99.902%` (`2,997,062,212,072,134,656`)
+- `r05`: `98.438% → 98.922% → 99.401% → 99.879% → 99.903%` (`2,997,082,016,706,603,008`)
 - `r06`: `98.434% → 98.920% → 99.399% → 99.876% → 99.898%` (`2,996,935,470,074,127,872`)
 - `r07`: `98.432% → 98.913% → 99.388% → 99.863% → 99.901%` (`2,997,037,692,344,970,752`)
 
@@ -115,7 +116,7 @@ All 30 saved checkpoints across `r01, r02, r03, r04, r06, r07` (`steps 200, 400,
 | `5283931`, `5283932`, `5283933_[9,10,11]` | `r03` (gated) | `r03` SFT, `no-rl-control-r03`, and passing RL arms | COMPLETED (`0:0`) |
 | `5279029`, `5279030` | `ext-sft`, `ext-ctrl` | `r04`–`r07` SFT branches and `no-rl-control-r0{4..7}` | COMPLETED (`0:0`) |
 | `5279031_[0,2,3]` | `ext-rl` | `soup-then-rl-code-r0{4,6,7}` (`39M` code RL) | COMPLETED (`0:0`; `5279031_1` `TIMEOUT` at `3:30:18`) |
-| `5284382_[1]` | `ext-rl-r05` | `soup-then-rl-code-r05` (`39M` code RL, `6h` limit, final only) | **Pending** |
+| `5284382_1` | `ext-rl-r05` | `soup-then-rl-code-r05` (`39M` code RL, `6h` limit, final only) | COMPLETED (`0:0`, `02:16:21` on `kl011`) |
 | `5279073` | `w53-pkg-eval` | Official `scripts.evaluate --submission` (`53.10%`) | COMPLETED (`0:0`) |
 
 ```bash

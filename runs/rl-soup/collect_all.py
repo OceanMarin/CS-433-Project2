@@ -223,8 +223,13 @@ def main(root):
     print("\n## `soup-then-rl-code` panel summaries\n")
     ext_reps = [r for r in (1, 2, 4, 5, 6, 7) if ("soup-then-rl-code", r) in loaded]
     all_code_reps = sorted(r for (a, r) in loaded if a == "soup-then-rl-code")
+    ext_title = (
+        "Six-soup extension panel (r01, r02, r04-r07)"
+        if len(ext_reps) == 6
+        else "Extension panel so far (r01, r02, r04-r07; r05 pending)"
+    )
     for title, reps in (
-        ("Extension panel so far (r01, r02, r04-r07 completed; r05 pending)", ext_reps),
+        (ext_title, ext_reps),
         ("All completed soup-then-rl-code replicates (incl. gated r03)", all_code_reps),
     ):
         if not reps:

@@ -63,4 +63,4 @@ Every saved intermediate and terminal checkpoint of `soup-then-rl-code-r01` and 
 ## From-scratch runner and extension status
 
 - From-scratch runner: [experiment.sh](experiment.sh) (uses `NPROC=4` for W2 pretraining and strict deterministic SFT + averaging + stock `chat_rl`, then `evaluate` and `make_submission`).
-- Extension panel for six-soup mean: 4 additional `soup-then-rl-code` replicates (`r04`–`r07`, fresh seed blocks `53401`–`53702`, `39,000,000` code RL tokens = 2.5% RL safety margin) and their matched `no-rl-control`s are queued on Kuma (`ext-sft` `5279029`, `ext-ctrl` `5279030`, `ext-rl` `5279031`).
+- Extension panel for six-soup mean: 4 additional `soup-then-rl-code` replicates (`r04`–`r07`, fresh seed blocks `53401`–`53702`, `39,000,000` code RL tokens = 2.5% RL safety margin) and their matched `no-rl-control`s completed (`ext-sft` `5279029`, `ext-ctrl` `5279030`, `ext-rl` `5279031_[0,2,3]`, `ext-rl-r05` `5284382_1`), giving a six-soup mean (`r01, r02, r04`–`r07`) of **51.72%** (`+6.71 pp` vs matched control, `+3.97 pp` vs W41b `split2`; see [../rl-soup/RESULTS.md](../rl-soup/RESULTS.md)).
