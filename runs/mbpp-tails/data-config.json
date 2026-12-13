@@ -1,0 +1,17 @@
+{
+  "sft": {
+    "mbpp_384": {
+      "registry": "mbpp",
+      "filter": "filters:fit_384"
+    },
+    "tinygsm_384": {
+      "registry": "tinygsm",
+      "filter": "filters:fit_384"
+    },
+    "magicoder_short": {
+      "registry": "magicoder",
+      "filter": "filters:magicoder_short",
+      "max_docs": 2000
+    }
+  }
+}
