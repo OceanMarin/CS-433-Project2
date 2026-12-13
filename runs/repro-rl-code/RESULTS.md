@@ -60,3 +60,40 @@ The saved measured totals at updates 200, 400, 600, 800, and terminal were withi
 - **A isolates the RL-stage difference.** It enters stock RL from byte-identical soup weights. The printed reward and token counts agree at RL step 1. At step 2, A logs reward 0.418 and 96,000 rounded cumulative code tokens, while the archive logs 0.414 and 95,400. There are no first-step tensor or rollout receipts, so the exact operation that first diverges is unobserved.
 - **B diverges in its first SFT parent.** All three logs record loss 0.524966 at the first update. B records 0.602160 at the second update while A and the archive record 0.602164. B starts RL from different soup weights, and its rounded reward/token log differs at step 1. Its RL run cannot isolate a same-soup RL effect.
 - **RL sampling has explicit seeds.** The fixed code stream uses seed 1234, and sampling seeds are derived from item ID and update. The A result shows that those seeds and identical start weights still permit observed end-to-end RL divergence. The available logs do not identify whether a kernel, runtime timing, or another numerical path caused it. Both replays ran on L40S with driver 560.35.03, on different nodes.
+
+## Cold-start base
+
+**Complete.** The canonical policy stage scored **48.9615%** on the 638-item official validation suite from the rebuilt W2 checkpoint, 4.14 pp below the archived W53 r02 package. Kuma job `5310078` completed in 2 h 48 min 59 s on one L40S on `kl007`. The run used the step-4,737 W2 checkpoint rebuilt by job `5272745` and reused the prepared corpus and tokenizer. [W2 pretraining replay](../repro-split2-t50/pretrain/RESULTS.md)
+
+The run used both original SFT seed lineages, the 457-update parents and 25-update tails, the FP64 soup, and the stock 40M code-token RL target. The final package was the sole evaluation. Scratch root `/scratch/bche/cs433-repro-rl-code-cold-356db031`, with the audit at `run/audit.json` and the official evaluation at `run/nanochat/evaluation.json`.
+
+| Subset | Correct / items | Accuracy |
+|---|---:|---:|
+| Arithmetic | 159 / 200 | 79.50% |
+| GSM8K Easy | 58 / 147 | 39.46% |
+| Python Math | 134 / 200 | 67.00% |
+| MBPP Easy | 9 / 91 | 9.89% |
+| **Official equal-subset mean** | **638 items** | **48.9615%** |
+
+The terminal checkpoint used 40,027,040 code tokens and zero math tokens over 837 updates. Measured RL FLOPs were 60,503,224,154,428,072, including 11,081,271,185,722,792 rollout FLOPs. The base contributed 2,830,116,177,932,451,840 FLOPs and SFT contributed 107,988,916,859,043,840 FLOPs. Both the stored cumulative ledger and the sum of the measured stage entries passed the strict cap at every saved checkpoint. The terminal sum of stage entries was **2,998,608,318,945,923,752 FLOPs**, with **1,391,681,054,076,248 FLOPs** of headroom. The official evaluator read the rounded stored cumulative ledger and reported within budget.
+
+| Saved RL step | Cumulative code tokens | Recorded total FLOPs | Sum of stage entries |
+|---:|---:|---:|---:|
+| 200 | 9,690,045 | 2,952,971,382,226,571,264 | 2,952,971,382,226,571,288 |
+| 400 | 19,263,430 | 2,967,456,360,726,494,208 | 2,967,456,360,726,494,272 |
+| 600 | 28,765,677 | 2,981,732,548,782,785,536 | 2,981,732,548,782,785,536 |
+| 800 | 38,272,278 | 2,995,977,529,480,993,280 | 2,995,977,529,480,993,040 |
+| 837 | 40,027,040 | 2,998,608,318,945,923,584 | 2,998,608,318,945,923,752 |
+
+| Stage | SHA-256 |
+|---|---|
+| Rebuilt W2 base | `356db031070201814bd33ed0441b5e7f8dc93dca468f9d2d598f3a2391cbd697` |
+| Parent 53201 | `8fb8bcf7194274863eb16aa685e0cb7f2b5e04b1a2c2c7eaa9167c51e61cdd91` |
+| Tail 53201 | `b08492f645439cb84dd87ad47bf684bdaea95cdf797981408786b3b37bff8a0d` |
+| Parent 53202 | `e34ce5ecb4e8fd058c4f6b0066b90bf24249232b4d3bc31dedf789fbf2c8284d` |
+| Tail 53202 | `18fd3f859e5781806554d1bd952a53d1a3412996a40d1f81b39841bb4103545f` |
+| Starting soup | `6861ba35c92475f4b4d37e50476c283155e0560dd89a5edb68521e14dab58d2f` |
+| Final packaged policy | `c2e58214be7719883b192254dc42b76e7a1668a43473115f8a41e4048c38d6e9` |
+| Official predictions | `4c78fc3e7a01e120c75195c914facd1445c1acb20bfef78039486185549389f7` |
+
+This is one end-to-end policy outcome on a rebuilt base. It changes the starting weights and includes the SFT and RL variation observed in the archived-base replays. The seven-replicate historical code-RL mean is 51.43% (SD 1.69 pp). [W53 panel](../rl-soup/RESULTS.md)
