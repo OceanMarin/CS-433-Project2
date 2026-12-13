@@ -73,7 +73,7 @@ run_policy() {
     # RL FLOPs accumulate monotonically, so its final ledger also bounds earlier steps.
     final_step=$(python runs/repro-rl-code/audit.py budget "$rl_dir")
     python -m scripts.make_submission --model "rl:$rl_tag:$final_step" \
-        --runner runs/experiment-rl-code.sh --data-card runs/submission-rl-code/data_card.json \
+        --runner runs/experiment.sh --data-card runs/submission-rl-code/data_card.json \
         --out "$SUBMISSION_DIR"
     python -m scripts.evaluate --submission "$SUBMISSION_DIR" \
         --output "$NANOCHAT_BASE_DIR/evaluation.json" --save-outputs "$NANOCHAT_BASE_DIR/predictions.jsonl"

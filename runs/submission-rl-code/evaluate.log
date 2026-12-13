@@ -1,10 +1,10 @@
+2026-12-12 23:22:19,857 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 23:22:19,864 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/bche/results/submission/w53-rl-code-r02/policy with step 841
+2026-12-12 23:22:20,503 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
 Autodetected device type: cuda
-2026-12-11 15:36:33,638 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
-2026-12-11 15:36:33,641 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/bche/results/submission/w53-rl-code-r02/policy with step 841
-2026-12-11 15:36:34,278 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
 Model: /scratch/bche/results/submission/w53-rl-code-r02/policy | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
 Evaluating on 638 problems from data/val
-  [256/638] running accuracy 73.83% | 9s
+  [256/638] running accuracy 73.83% | 8s
   [512/638] running accuracy 68.16% | 24s
   [638/638] running accuracy 60.66% | 37s
 ================================================================================
@@ -24,4 +24,5 @@ Evaluating on 638 problems from data/val
                 status: OK, within budget
      C_data (not in B): 0.000e+00 FLOPs declared for data selection
 Evaluation time: 37s
-Wrote /scratch/bche/results/submission/w53-rl-code-r02/evaluation.json
+Wrote /scratch/bche/cs433-w53-canonical-ctx_03d59f13e1fa/evaluation.json
+Wrote /scratch/bche/cs433-w53-canonical-ctx_03d59f13e1fa/predictions.jsonl

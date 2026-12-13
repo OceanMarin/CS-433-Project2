@@ -2,7 +2,7 @@
 
 The single submitted policy runs stock `scripts.chat_rl` on code RL tokens only (`40,014,516` measured tokens over `841` steps) starting from the 50/50 uniform parameter average (`no-rl-control-r02`) of two independent shortened `stack512` SFT branches (`457`-update parent + `25`-update tail, seeds `53201` and `53202`) on the frozen W2 `d14:4737` base.
 
-The [official packaged evaluation](evaluation.json) reproduced **53.10%** (`53.1011%`) on all 638 validation problems under `scripts.evaluate --submission` (`Kuma` job `5279073`, completed in `37s` on one L40S, status **`OK, within budget`**).
+The [official packaged evaluation](evaluation.json) reproduced **53.10%** (`53.1011%`) on all 638 validation problems under `scripts.evaluate --submission`. After repackaging with the [canonical runner](../experiment.sh), Kuma job `5287335` completed on one L40S in 1 min 32 s with **`OK, within budget`** and the same subset scores. The policy, tokenizer, model metadata and data manifests matched the original package byte for byte.
 
 | Artifact | Location | SHA-256 / Status |
 |---|---|---|
@@ -62,5 +62,5 @@ Every saved intermediate and terminal checkpoint of `soup-then-rl-code-r01` and 
 
 ## From-scratch runner and extension status
 
-- From-scratch runner: [experiment.sh](experiment.sh) (uses `NPROC=4` for W2 pretraining and strict deterministic SFT + averaging + stock `chat_rl`, then `evaluate` and `make_submission`).
+- From-scratch runner: the packaged [experiment.sh](experiment.sh) matches [runs/experiment.sh](../experiment.sh) byte for byte. It uses `NPROC=4` for W2 pretraining, strict deterministic SFT, uniform averaging, and stock `chat_rl`. It checks the measured ledger before packaging and then evaluates the package.
 - Extension panel for six-soup mean: 4 additional `soup-then-rl-code` replicates (`r04`–`r07`, fresh seed blocks `53401`–`53702`, `39,000,000` code RL tokens = 2.5% RL safety margin) and their matched `no-rl-control`s completed (`ext-sft` `5279029`, `ext-ctrl` `5279030`, `ext-rl` `5279031_[0,2,3]`, `ext-rl-r05` `5284382_1`), giving a six-soup mean (`r01, r02, r04`–`r07`) of **51.72%** (`+6.71 pp` vs matched control, `+3.97 pp` vs W41b `split2`; see [../rl-soup/RESULTS.md](../rl-soup/RESULTS.md)).

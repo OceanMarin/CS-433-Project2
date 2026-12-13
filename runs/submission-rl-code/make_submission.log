@@ -14,5 +14,5 @@ Budget (inference is fixed and not charged):
                 status: OK, within budget
      C_data (not in B): 0.000e+00 FLOPs declared for data selection
 
-Submission written to /scratch/bche/results/submission/w53-rl-code-r02. Next, dry-run it on the validation suite (score + budget):
-    python -m scripts.evaluate --submission /scratch/bche/results/submission/w53-rl-code-r02
+Submission written to /scratch/bche/cs433-w53-canonical-ctx_03d59f13e1fa/staged. Next, dry-run it on the validation suite (score + budget):
+    python -m scripts.evaluate --submission /scratch/bche/cs433-w53-canonical-ctx_03d59f13e1fa/staged
