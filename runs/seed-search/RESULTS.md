@@ -19,17 +19,20 @@
 | 01 | 69101/69102 | 5335882 | kl012 | Verified (step 834, 40,044,629 tok)* | 79.50% | 43.54% | 63.50% | 9.89% | 49.1069% | 2,998,452,238,316,197,640 | `eab7730b85225b7a378d1bd6a2ac3f9a5514190dac4f2d58de3ac3bfcc138037` | Below gate |
 | 02 | 69201/69202 | 5335883 | kl012 | Verified (step 835, 40,003,710 tok)* | 91.00% | 44.90% | 70.00% | 6.59% | 53.1228% | 2,998,417,227,820,847,064 | `7f3257255dd03c9e0f3d4d0ec2d4746d5b434348b0d0db61213f7c36e16bb702` | Below gate |
 | 03 | 69301/69302 | 5335884 | kl012 | Verified (step 832, 40,022,591 tok)* | 83.00% | 42.86% | 71.00% | 8.79% | 51.4121% | 2,998,468,965,858,908,792 | `fef57ed9a21f84cfe8086a24d475a3bcc3c4732ab820b565022954336bb6db17` | Below gate |
-| 04 | 69401/69402 | 5338948 | — | PENDING | — | — | — | — | — | — | — | Pending |
-| 05 | 69501/69502 | 5338949 | — | PENDING | — | — | — | — | — | — | — | Pending |
-| 06 | 69601/69602 | 5338950 | — | PENDING | — | — | — | — | — | — | — | Pending |
+| 04 | 69401/69402 | 5338948 | kl011 | COMPLETED (step 831, 40,030,465 tok) | 84.00% | 39.46% | 74.50% | 6.59% | 51.1373% | 2,998,361,441,490,845,464 | `9bb3a70a9da51dfe2273405d69019911bdea300b917a17f7c9fe936113a882de` | Below gate |
+| 05 | 69501/69502 | 5338949 | kl019 | COMPLETED (step 833, 40,036,319 tok) | 95.00% | 40.14% | 68.00% | 6.59% | 52.4324% | 2,998,492,563,446,551,008 | `fea26961c2579b928281cccdb5a2fd3108c75a5f6af7718ce3a5a3daeb7eca6a` | Below gate |
+| 06 | 69601/69602 | 5338950 | kl018 | COMPLETED (step 837, 40,009,536 tok) | 82.50% | 42.18% | 71.00% | 7.69% | 50.8423% | 2,998,362,984,539,119,912 | `9966717752a9a4c0161b92c9808cc57f17da9a42df32fea3571444f2b9a68ac2` | Below gate |
+| 07 | 69701/69702 | 5341725 | — | PENDING | — | — | — | — | — | — | — | Pending |
+| 08 | 69801/69802 | 5341765 | — | PENDING | — | — | — | — | — | — | — | Pending |
+| 09 | 69901/69902 | 5341958 | — | PENDING | — | — | — | — | — | — | — | Pending |
 
 \* Jobs `5335882`–`5335884` completed full SFT, FP64 soup, stock 40M code-token RL, strict budget audit, packaging, official `--submission` evaluation, and `selection/512.json` SHA verification (~4 h 15 min on `kl012`). Their Slurm exit code `1:0` occurred only inside post-eval `study.py verify` due to a spurious check on `data_manifest.json["problems"]`, which lists the 3 absent pretrain source manifests because frozen-base runs symlink SFT/RL data only. Removing that check allowed `study.py verify` to pass cleanly on all three pairs without rerunning compute; `study.py` and `source.sha256` were updated atomically before wave 2 starts.
 
-### Summary so far (3 completed pairs)
+### Summary so far (6 completed pairs)
 
 - **Best so far**: Pair 02 (`69201/69202`) at **53.1228%** (Arithmetic 91.00%, GSM8K Easy 44.90%, Python Math 70.00%, MBPP Easy 6.59%). Below the 54.10% gate and below the MBPP Easy 8.19% floor.
-- **Mean across pairs 01–03**: **51.21%** (matches the historical 7-replicate W53 mean of 51.43%).
-- **Strict budget**: All 3 pairs passed ≤ 3.0×10¹⁸ FLOPs at every saved RL step (200, 400, 600, 800, terminal).
+- **Mean across pairs 01–06**: **51.34%**.
+- **Strict budget**: All 6 completed pairs passed ≤ 3.0×10¹⁸ FLOPs at every saved RL step (200, 400, 600, 800, terminal).
 
 ## Prior attempts and failures
 
