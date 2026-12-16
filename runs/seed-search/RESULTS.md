@@ -12,7 +12,7 @@
 - **Remote root**: `/scratch/bche/cs433-seed-search-cdac593-w69` (migrated from `/work/cs-433/team_test/bche/cs433-seed-search-cdac593-w69` with identical pinned repo, harness, and input hashes).
 - **Cluster policy**: Kuma `--qos=academic -p l40s`, at most 3 GPUs active (1 GPU/job), no node exclusions beyond Slurm-drained nodes, last submission cutoff `2026-12-16 12:00 CET`, Slurm `--deadline=2026-12-16T18:00:00`.
 
-## Results (active search on `/scratch/bche`)
+## Results (completed search on `/scratch/bche`)
 
 | Pair | Seeds | Slurm job | Node | State | Arithmetic | GSM8K Easy | Python Math | MBPP Easy | Official | Measured ledger (FLOPs) | Policy SHA-256 | Gate |
 |---:|---|---:|---|---|---:|---:|---:|---:|---:|---:|---|---|
@@ -28,16 +28,26 @@
 | 10 | 70001/70002 | 5343739 | kl006 | COMPLETED (step 834, 40,038,246 tok) | 66.00% | 40.82% | 67.00% | 9.89% | 45.9266% | 2,998,594,420,615,043,208 | `cc5b28dec938764caeac8616b33c291187612481322e7af6f6e25b5782ffc578` | Below gate |
 | 11 | 70101/70102 | 5343808 | kl008 | COMPLETED (step 833, 40,024,895 tok) | 85.00% | 44.90% | 68.50% | 5.49% | 50.9731% | 2,998,442,137,792,022,496 | `5e3bee0a23c002eebf41f1242d9f4ddb90729413105bcb35211659648f386a80` | Below gate |
 | 12 | 70201/70202 | 5344258 | kl009 | COMPLETED (step 837, 40,023,080 tok) | 70.00% | 44.90% | 67.50% | 7.69% | 47.5226% | 2,998,500,012,581,617,832 | `1059aa13e4099867c7e66897f3b7feadbeee268771642b55b5b295cd4f76e5fe` | Below gate |
-| 13 | 70301/70302 | 5348618 | — | PENDING | — | — | — | — | — | — | — | Pending |
-| 14 | 70401/70402 | 5348634 | — | PENDING | — | — | — | — | — | — | — | Pending |
+| 13 | 70301/70302 | 5348618 | kl019 | COMPLETED (step 831, 40,004,471 tok) | 75.00% | 42.18% | 67.50% | 7.69% | 48.0923% | 2,998,454,442,331,311,128 | `ab118fe5d60b2bb360127bb7db2f2e76e6f7f367e663ef2605d73cb4226ba634` | Below gate |
+| 14 | 70401/70402 | 5348634 | kl019 | COMPLETED (step 835, 40,004,213 tok) | 89.00% | 44.22% | 63.00% | 9.89% | 51.5269% | 2,998,390,279,817,695,448 | `d74b5f09a41e3ca06d049f7741680bf6665d6dba5b1e4587bcbc9fbda9cb422e` | Below gate |
+| 15 | 70501/70502 | 5348669 | kl016 | COMPLETED (step 835, 40,002,240 tok) | 73.00% | 43.54% | 70.50% | 3.30% | 47.5835% | 2,998,426,031,889,372,504 | `81c1d4cbe4f52b42ec3f6175817b91f6c1ad81a5293fd8574afcf42b19ecb08d` | Below gate |
 
 \* Jobs `5335882`–`5335884` completed full SFT, FP64 soup, stock 40M code-token RL, strict budget audit, packaging, official `--submission` evaluation, and `selection/512.json` SHA verification (~4 h 15 min on `kl012`). Their Slurm exit code `1:0` occurred only inside post-eval `study.py verify` due to a spurious check on `data_manifest.json["problems"]`, which lists the 3 absent pretrain source manifests because frozen-base runs symlink SFT/RL data only. Removing that check allowed `study.py verify` to pass cleanly on all three pairs without rerunning compute; `study.py` and `source.sha256` were updated atomically before wave 2 starts.
 
-### Summary so far (12 completed pairs)
+### Final summary (15 completed pairs; search complete)
 
-- **Best so far**: Pair 09 (`69901/69902`) at **53.2783%** (Arithmetic 93.00%, GSM8K Easy 44.22%, Python Math 71.50%, MBPP Easy 4.40%). Below the 54.10% gate and below the MBPP Easy 8.19% floor.
-- **Mean across pairs 01–12**: **50.68%**.
-- **Strict budget**: All 12 completed pairs passed ≤ 3.0×10¹⁸ FLOPs at every saved RL step (200, 400, 600, 800, terminal).
+- **Decision**: **0 / 15 pairs qualified** under the pre-registered switch rule (`official ≥ 54.10%`, `Arithmetic ≥ 80.00%`, and no subset > 5.00 pp below the 53.10% package). Keep `runs/submission-rl-code/` (53.1011%) and `runs/experiment.sh` (seeds `53201`/`53202`) unchanged.
+- **Official score distribution (n = 15)**: mean **50.36%** (SD **2.20 pp**), median **50.97%**, range **45.93%–53.28%** (vs archived W53 r02 at 53.1011% and historical 7-replicate W53 mean 51.43%).
+- **Top two pairs**:
+  - Pair 09 (`69901/69902`, `5341958`): **53.2783%** (Arithmetic 93.00%, GSM8K Easy 44.22%, Python Math 71.50%, MBPP Easy 4.40%) — +0.18 pp above archive, fails ≥ 54.10% gate and MBPP Easy ≥ 8.19% floor.
+  - Pair 02 (`69201/69202`, `5335883`): **53.1228%** (Arithmetic 91.00%, GSM8K Easy 44.90%, Python Math 70.00%, MBPP Easy 6.59%) — +0.02 pp above archive, fails ≥ 54.10% gate and MBPP Easy ≥ 8.19% floor.
+- **Subset summary across all 15 pairs** (mean ± SD, min–max):
+  - Arithmetic: **83.00%** ± 8.73 pp (66.00%–95.00%; archive 84.00%)
+  - GSM8K Easy: **42.63%** ± 2.13 pp (38.10%–44.90%; archive 44.22%)
+  - Python Math: **68.77%** ± 2.96 pp (63.00%–74.50%; archive 71.00%)
+  - MBPP Easy: **7.03%** ± 2.07 pp (3.30%–9.89%; archive 13.19%)
+- **Strict budget**: All 15 pairs passed the strict ≤ 3.0×10¹⁸ FLOPs audit at every saved RL step (200, 400, 600, 800, terminal 831–837). Terminal measured stage-sum ledgers ranged from **2,998,361,441,490,845,464** to **2,998,594,420,615,043,208** FLOPs (minimum strict headroom **1,405,579,384,956,792** FLOPs).
+- **Cutoff & cleanup**: Submission cutoff `2026-12-16 12:00 CET` enforced cleanly (`cutoff` marker set; no jobs submitted after 12:00 CET). All 15 submitted jobs finished before `15:00 CET` (well ahead of the `18:00 CET` deadline), `squeue -u bche` is empty, `source.sha256` verified (`SHA_OK`), and the detached watcher exited cleanly.
 
 ## Prior attempts and failures
 
