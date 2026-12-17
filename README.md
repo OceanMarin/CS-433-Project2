@@ -1,10 +1,35 @@
 # CS-433 Project 2, Option A: Compute-Limited LLM Training for Math & Code
 
-## Team research
+## Submission (tag `v1.0-submission`)
 
-Which pretraining choices improve math and code scores after supervised fine-tuning? Start with the [research questions and findings](results/pretraining/README.md), including the matched comparison under Marin's SFT recipe.
+**Submitted model:** d14 (399M parameters) pretrained from scratch, two SFT branches averaged 50/50, then code-only RL with the stock `scripts.chat_rl`. Validation score **53.10%** (mean over seven replicates of the recipe: 51.43%). The full ledger is **2.998e18 FLOPs (99.95% of B)**, with declared C_data = 0.
 
-[Training recipes](results/pretraining/methods.md) · [Evaluation index](results/pretraining/runs.csv) · [Base checkpoint index](results/pretraining/checkpoints.csv)
+| Stage | Setting | FLOPs |
+|---|---|---:|
+| Pretraining | d14, 4,737 updates, batch 512 x 1,024, FineWeb/FineMath/CodeParrot 20/40/40 | 2.830e18 |
+| SFT (x2, seeds 53201/53202) | 457-update 512-position parent (GSM8K:MBPP:TinyGSM:MetaMathQA = 8:16:2:1), then 25-update 192-position tail (16:8:0.125) | 1.080e17 |
+| Weight averaging | uniform FP64 average of the two tails | 0 |
+| RL | code domain only, 40,014,516 tokens, 841 updates, 0 math tokens | 6.034e16 |
+
+**Rebuild from scratch** (from the repository root, on L40S GPUs; pretraining uses `NPROC` ranks, SFT and RL use one GPU):
+
+```bash
+NPROC=4 bash runs/experiment.sh
+```
+
+The runner prepares catalog data, trains the fixed tokenizer, pretrains, trains both SFT branches, averages them, runs RL, checks the strict 3e18 ledger, packages with `scripts.make_submission` and evaluates the package. The fixed files (evaluator, solver, engine, tokenizer, optimizer, `chat_rl.py`, `nanochat/rl.py`, `rl_exclude.json`) are unmodified. SFT uses the starter `chat_sft.py` with seed, stop-update and boundary-isolated packing wrappers in `runs/sft-redesign/`, `runs/sft-calculator/` and `runs/repro-rl-code/compat/`.
+
+Stock RL is not byte-deterministic, so a rebuild reproduces the ledger and data fingerprints but not the exact weights: two replays scored 50.80% and 50.43% ([runs/repro-rl-code](runs/repro-rl-code/RESULTS.md)).
+
+**Where to look**
+
+- [runs/submission-rl-code/](runs/submission-rl-code/README.md): package receipts, data card, ledger, `check_flops` and `evaluate --submission` logs
+- [runs/rl-soup/](runs/rl-soup/RESULTS.md), [runs/rl-placement/](runs/rl-placement/RESULTS.md), [runs/rl-soup-520/](runs/rl-soup-520/RESULTS.md): RL ablations and budget allocation
+- [runs/soup-interp/](runs/soup-interp/RESULTS.md), [runs/sft-redesign/](runs/sft-redesign/RESULTS.md): weight averaging and SFT packing
+- [runs/pretrain-size/](runs/pretrain-size/RESULTS.md), [runs/pretrain-mixture-full/](runs/pretrain-mixture-full/RESULTS.md), [results/pretraining/](results/pretraining/README.md): model size and data mixture
+- [runs/seed-search/](runs/seed-search/RESULTS.md), [runs/pretrain-seeds/](runs/pretrain-seeds/RESULTS.md): run-to-run variance
+
+Raw per-problem model outputs from the pretraining sweeps are omitted from this tag to keep it small; they are on the `striiike/experiment-records` branch.
 
 ## Course project
 
