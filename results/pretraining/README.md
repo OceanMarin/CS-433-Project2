@@ -80,7 +80,7 @@ The bases below received 2,457 pretraining updates under the same compute budget
 
 Replacing 40% of FineWeb with FineMath at matrix LR 0.02 gained 1.68 percentage points under fixed-147 and 2.79 under sl192. The paired 95% item interval for the latter gain was −0.33 to +5.89 points. Halving the pretraining matrix LR on the same 60/40 mixture reversed the ranking across SFT recipes. For the transfer comparison the effective SFT matrix LR was matched across all five sl192 runs.
 
-Marin's archived sl192 scored 26.02%. Our replay on his earlier 2,394-step FineWeb base scored 25.75%. Its lead over the 2,457-step short-cooldown base was 0.115 points (paired 95% interval −3.311 to +3.510). [Original evaluation](../../sl192.json) · [Replay, matched optimizer settings and full ranking](../../runs/pretraining-cooldown/marin-integration/ranking/RANKING.md)
+Marin's archived sl192 scored 26.02%. Our replay on his earlier 2,394-step FineWeb base scored 25.75%. Its lead over the 2,457-step short-cooldown base was 0.115 points (paired 95% interval −3.311 to +3.510). [Replay, matched optimizer settings and full ranking](../../runs/pretraining-cooldown/marin-integration/ranking/RANKING.md)
 
 ## How should a fixed training budget be split?
 
