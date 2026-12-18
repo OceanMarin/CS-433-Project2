@@ -10,6 +10,7 @@ CS-433 Project 2 (Option A). We train a math-and-Python language model from scra
 | Recipe mean over 7 replicates | 51.43% (SD 1.69) |
 | Training compute | 2.998e18 FLOPs (99.95% of B) |
 | Declared C_data | 0 |
+| Weights (submitted package) | [huggingface.co/makisekurisu123/cs433-p2-d14-rl-code](https://huggingface.co/makisekurisu123/cs433-p2-d14-rl-code) |
 
 | Stage | Setting | FLOPs | Share of B |
 |---|---|---:|---:|
